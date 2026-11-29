@@ -1,0 +1,132 @@
+{
+  "state": "pass",
+  "utc": "2026-11-29T16:49:03.951415+00:00",
+  "kernel_sha256": "6831aca7a150b8daefdb14cec38bfc4e32655f2827cd2ff7171a1fe83819c01c",
+  "plan_sha256": "62b68ea01aa3803bc5cc778c33d61b78af20be87c66663c76ba2c79c483e408d",
+  "parity": "Exact for all audited outcomes and tape splits.",
+  "mix_compute_speedup": 5.139163360831888,
+  "pair_compute_speedup": 3.2511307784674313,
+  "samples": [
+    {
+      "depth": 1,
+      "candidate_offset": 102316,
+      "old_seconds": 0.3403694999869913,
+      "new_seconds": 0.2979740999871865,
+      "rows_verified": 40960,
+      "speedup": 1.1422788088012612
+    },
+    {
+      "depth": 2,
+      "candidate_offset": 110245888,
+      "old_seconds": 0.04452360002323985,
+      "new_seconds": 0.013373999972827733,
+      "rows_verified": 40960,
+      "speedup": 3.3291162041049414
+    },
+    {
+      "depth": 2,
+      "candidate_offset": 110247936,
+      "old_seconds": 0.043168499949388206,
+      "new_seconds": 0.013598799938336015,
+      "rows_verified": 40960,
+      "speedup": 3.1744345196000006
+    },
+    {
+      "depth": 3,
+      "candidate_offset": 2910208,
+      "old_seconds": 0.05157340003643185,
+      "new_seconds": 0.01538050000090152,
+      "rows_verified": 40960,
+      "speedup": 3.3531679746047853
+    },
+    {
+      "depth": 8,
+      "candidate_offset": 2912256,
+      "old_seconds": 0.07344870001543313,
+      "new_seconds": 0.012949500000104308,
+      "rows_verified": 40960,
+      "speedup": 5.671933280423299
+    },
+    {
+      "depth": 20,
+      "candidate_offset": 2914304,
+      "old_seconds": 0.11844420002307743,
+      "new_seconds": 0.016143200104124844,
+      "rows_verified": 40960,
+      "speedup": 7.337095449421645
+    },
+    {
+      "depth": 39,
+      "candidate_offset": 2914304,
+      "old_seconds": 0.21870279998984188,
+      "new_seconds": 0.02563899999950081,
+      "rows_verified": 40960,
+      "speedup": 8.53008307633293
+    }
+  ],
+  "previous_live_replays_per_second": 127805.26049194373,
+  "verified_active_window": {
+    "start_candidates": 222594988,
+    "end_candidates": 223266732,
+    "seconds": 10.143208699999377,
+    "stock_replays": 6717440,
+    "replays_per_second": 662259.8626015072
+  },
+  "first_live_snapshot": {
+    "state": "running",
+    "pid": 33764,
+    "workers": 1,
+    "completed_candidates": 223692716,
+    "symbol_rule_replays": 2236927160,
+    "executed_with_trades": 103933818,
+    "unique_setting_predicates": 5798,
+    "candidate_by_depth": {
+      "1": 104364,
+      "2": 111742976,
+      "3": 2945024,
+      "4": 2945024,
+      "5": 2945024,
+      "6": 2945024,
+      "7": 2945024,
+      "8": 2945024,
+      "9": 2942976,
+      "10": 2942976,
+      "11": 2942976,
+      "12": 2942976,
+      "13": 2942976,
+      "14": 2942976,
+      "15": 2942976,
+      "16": 2942976,
+      "17": 2942976,
+      "18": 2942976,
+      "19": 2942976,
+      "20": 2942976,
+      "21": 2942976,
+      "22": 2942976,
+      "23": 2942976,
+      "24": 2942976,
+      "25": 2942976,
+      "26": 2942976,
+      "27": 2942976,
+      "28": 2942976,
+      "29": 2942976,
+      "30": 2942976,
+      "31": 2942976,
+      "32": 2942976,
+      "33": 2942976,
+      "34": 2942976,
+      "35": 2942976,
+      "36": 2942976,
+      "37": 2942976,
+      "38": 2942976,
+      "39": 2942976,
+      "40": 2942976
+    },
+    "batches": 109225,
+    "official_evaluations": 0,
+    "elapsed": 55.857050199992955,
+    "replays_per_second_since_switch": 275720.9688814169,
+    "updated_utc": "2026-11-29T16:52:25.397865+00:00"
+  },
+  "preserved_at_switch": 222152620
+}
