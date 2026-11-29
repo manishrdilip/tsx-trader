@@ -1,0 +1,243 @@
+{
+  "state": "interim",
+  "checked": 50,
+  "target": 801,
+  "plan_sha256": "a18971278f3fe2b26386acffc5a35e06569c85602aabef5fbf9a8f401688c0b9",
+  "scope": "provisional long-only historical replay",
+  "official_evaluations": 0,
+  "subsets_per_series": 127,
+  "rules_per_series": 2032,
+  "completed_pairs": 79248,
+  "pairs_with_trades": 79248,
+  "groups": {
+    "US/1m": {
+      "series": 14,
+      "positive_validation": 0,
+      "all_seven_training_leader": {
+        "mask": 127,
+        "roles": [
+          "Bollinger Bands",
+          "MACD",
+          "RSI",
+          "EMA200",
+          "EMA50 stop",
+          "EMA9",
+          "EMA21"
+        ],
+        "profile": [
+          "recovery",
+          20,
+          2.0,
+          14,
+          12,
+          26,
+          9
+        ],
+        "exit": [
+          5.0,
+          2.0,
+          60
+        ],
+        "train": {
+          "net_return": -0.10163558177492937,
+          "mean_drawdown": 0.10229340375559348,
+          "trades": 658
+        },
+        "validation": {
+          "net_return": -0.09233532361861922,
+          "mean_drawdown": 0.09402711761232564,
+          "trades": 510
+        }
+      },
+      "all_seven_best_later_period": {
+        "mask": 127,
+        "roles": [
+          "Bollinger Bands",
+          "MACD",
+          "RSI",
+          "EMA200",
+          "EMA50 stop",
+          "EMA9",
+          "EMA21"
+        ],
+        "profile": [
+          "recovery",
+          20,
+          2.0,
+          14,
+          12,
+          26,
+          9
+        ],
+        "exit": [
+          5.0,
+          2.0,
+          60
+        ],
+        "train": {
+          "net_return": -0.10163558177492937,
+          "mean_drawdown": 0.10229340375559348,
+          "trades": 658
+        },
+        "validation": {
+          "net_return": -0.09233532361861922,
+          "mean_drawdown": 0.09402711761232564,
+          "trades": 510
+        }
+      }
+    },
+    "US/5m": {
+      "series": 24,
+      "positive_validation": 0,
+      "all_seven_training_leader": {
+        "mask": 127,
+        "roles": [
+          "Bollinger Bands",
+          "MACD",
+          "RSI",
+          "EMA200",
+          "EMA50 stop",
+          "EMA9",
+          "EMA21"
+        ],
+        "profile": [
+          "recovery",
+          20,
+          2.0,
+          14,
+          12,
+          26,
+          9
+        ],
+        "exit": [
+          0.0,
+          2.0,
+          90
+        ],
+        "train": {
+          "net_return": -0.08110116055336583,
+          "mean_drawdown": 0.08371308036072174,
+          "trades": 500
+        },
+        "validation": {
+          "net_return": -0.06477757255389995,
+          "mean_drawdown": 0.0669398929334268,
+          "trades": 425
+        }
+      },
+      "all_seven_best_later_period": {
+        "mask": 127,
+        "roles": [
+          "Bollinger Bands",
+          "MACD",
+          "RSI",
+          "EMA200",
+          "EMA50 stop",
+          "EMA9",
+          "EMA21"
+        ],
+        "profile": [
+          "recovery",
+          20,
+          2.0,
+          14,
+          12,
+          26,
+          9
+        ],
+        "exit": [
+          5.0,
+          2.0,
+          60
+        ],
+        "train": {
+          "net_return": -0.08386567408064677,
+          "mean_drawdown": 0.08542686643986762,
+          "trades": 504
+        },
+        "validation": {
+          "net_return": -0.0645308901253167,
+          "mean_drawdown": 0.06633425584176529,
+          "trades": 431
+        }
+      }
+    },
+    "CC/5m": {
+      "series": 1,
+      "positive_validation": 0,
+      "all_seven_training_leader": {
+        "mask": 127,
+        "roles": [
+          "Bollinger Bands",
+          "MACD",
+          "RSI",
+          "EMA200",
+          "EMA50 stop",
+          "EMA9",
+          "EMA21"
+        ],
+        "profile": [
+          "recovery",
+          20,
+          2.0,
+          14,
+          12,
+          26,
+          9
+        ],
+        "exit": [
+          0.0,
+          2.0,
+          90
+        ],
+        "train": {
+          "net_return": -0.047444812100738254,
+          "mean_drawdown": 0.06160144102093834,
+          "trades": 8
+        },
+        "validation": {
+          "net_return": -0.027222929225815817,
+          "mean_drawdown": 0.03497962323912507,
+          "trades": 8
+        }
+      },
+      "all_seven_best_later_period": {
+        "mask": 127,
+        "roles": [
+          "Bollinger Bands",
+          "MACD",
+          "RSI",
+          "EMA200",
+          "EMA50 stop",
+          "EMA9",
+          "EMA21"
+        ],
+        "profile": [
+          "recovery",
+          20,
+          2.0,
+          14,
+          12,
+          26,
+          9
+        ],
+        "exit": [
+          0.0,
+          2.0,
+          90
+        ],
+        "train": {
+          "net_return": -0.047444812100738254,
+          "mean_drawdown": 0.06160144102093834,
+          "trades": 8
+        },
+        "validation": {
+          "net_return": -0.027222929225815817,
+          "mean_drawdown": 0.03497962323912507,
+          "trades": 8
+        }
+      }
+    }
+  },
+  "verification": "Verified all 127 nonempty subsets, 16 profiles and exits per subset, next-open entries, EMA50 stop and EMA21 exit with modeled fees."
+}
