@@ -1,0 +1,208 @@
+{
+  "status": "complete",
+  "scope": "later historical confirmation",
+  "plan_sha256": "36fc7129af7449b97c14c6192b0a983d9e49b2394faa8a1873fd3276de7cfb9d",
+  "original_reproduced": true,
+  "original_result": {
+    "entry_variant": "no_volume_filter",
+    "cost_bps_per_side": 5.0,
+    "train": {
+      "net": -0.0781587919540867,
+      "max_drawdown": 0.1564812983841306,
+      "trades": 116,
+      "wins": 44
+    },
+    "later": {
+      "net": 0.022144885557307425,
+      "max_drawdown": 0.08341673655743342,
+      "trades": 92,
+      "wins": 43
+    }
+  },
+  "eligible_sessions": 473,
+  "missing_sessions": [
+    "2025-05-05",
+    "2026-01-06",
+    "2026-01-21",
+    "2026-02-02",
+    "2026-02-06"
+  ],
+  "dates": [
+    "2025-01-02",
+    "2026-11-27"
+  ],
+  "starting_usd": 5000.0,
+  "ending_usd": 4087.1878172500665,
+  "net_usd": -912.8121827499335,
+  "net_return": -0.18256243654998672,
+  "max_drawdown": 0.18554752126098661,
+  "closed_trades": 144,
+  "wins_after_costs": 51,
+  "passive_nvda_price_only_return": 0.10095074244320013,
+  "months": [
+    {
+      "month": "2025-01",
+      "net_usd": -80.53691773699757,
+      "net_pct": -0.01610738354739949,
+      "ending_usd": 4919.463082263002,
+      "closed_trades": 3
+    },
+    {
+      "month": "2025-02",
+      "net_usd": 16.97293112650368,
+      "net_pct": 0.003450159263863384,
+      "ending_usd": 4936.436013389506,
+      "closed_trades": 4
+    },
+    {
+      "month": "2025-03",
+      "net_usd": -182.58622801549973,
+      "net_pct": -0.036987459681489976,
+      "ending_usd": 4753.849785374006,
+      "closed_trades": 5
+    },
+    {
+      "month": "2025-04",
+      "net_usd": 61.68069464500422,
+      "net_pct": 0.012974893492591066,
+      "ending_usd": 4815.530480019011,
+      "closed_trades": 9
+    },
+    {
+      "month": "2025-05",
+      "net_usd": -37.07271199799743,
+      "net_pct": -0.007698572805596937,
+      "ending_usd": 4778.457768021013,
+      "closed_trades": 7
+    },
+    {
+      "month": "2025-06",
+      "net_usd": -253.4353998394863,
+      "net_pct": -0.053037070147518794,
+      "ending_usd": 4525.022368181527,
+      "closed_trades": 17
+    },
+    {
+      "month": "2025-07",
+      "net_usd": -81.1299506904952,
+      "net_pct": -0.01792918224249551,
+      "ending_usd": 4443.892417491032,
+      "closed_trades": 15
+    },
+    {
+      "month": "2025-08",
+      "net_usd": -93.29607312499593,
+      "net_pct": -0.02099422406307261,
+      "ending_usd": 4350.596344366036,
+      "closed_trades": 9
+    },
+    {
+      "month": "2025-09",
+      "net_usd": 56.379010431002825,
+      "net_pct": 0.012958915506839253,
+      "ending_usd": 4406.975354797039,
+      "closed_trades": 4
+    },
+    {
+      "month": "2025-10",
+      "net_usd": -129.0156508114942,
+      "net_pct": -0.029275328411142443,
+      "ending_usd": 4277.959703985544,
+      "closed_trades": 6
+    },
+    {
+      "month": "2025-11",
+      "net_usd": 0.0,
+      "net_pct": 0.0,
+      "ending_usd": 4277.959703985544,
+      "closed_trades": 0
+    },
+    {
+      "month": "2025-12",
+      "net_usd": 35.330936969001414,
+      "net_pct": 0.00825882883751472,
+      "ending_usd": 4313.290640954546,
+      "closed_trades": 4
+    },
+    {
+      "month": "2026-01",
+      "net_usd": -69.79671906299791,
+      "net_pct": -0.01618177972990753,
+      "ending_usd": 4243.493921891548,
+      "closed_trades": 3
+    },
+    {
+      "month": "2026-02",
+      "net_usd": 41.04471198900137,
+      "net_pct": 0.009672386185651805,
+      "ending_usd": 4284.538633880549,
+      "closed_trades": 3
+    },
+    {
+      "month": "2026-03",
+      "net_usd": 44.534768499000165,
+      "net_pct": 0.010394297333868208,
+      "ending_usd": 4329.073402379549,
+      "closed_trades": 3
+    },
+    {
+      "month": "2026-04",
+      "net_usd": 23.37358110650348,
+      "net_pct": 0.005399211086061895,
+      "ending_usd": 4352.446983486053,
+      "closed_trades": 13
+    },
+    {
+      "month": "2026-05",
+      "net_usd": -190.86123318999762,
+      "net_pct": -0.043851478010911715,
+      "ending_usd": 4161.585750296055,
+      "closed_trades": 10
+    },
+    {
+      "month": "2026-06",
+      "net_usd": 12.558520243000203,
+      "net_pct": 0.003017724731998239,
+      "ending_usd": 4174.1442705390555,
+      "closed_trades": 4
+    },
+    {
+      "month": "2026-07",
+      "net_usd": 14.758644667000226,
+      "net_pct": 0.003535729411933808,
+      "ending_usd": 4188.902915206056,
+      "closed_trades": 7
+    },
+    {
+      "month": "2026-08",
+      "net_usd": -26.864275602996713,
+      "net_pct": -0.006413200818161102,
+      "ending_usd": 4162.038639603059,
+      "closed_trades": 4
+    },
+    {
+      "month": "2026-09",
+      "net_usd": -68.1354216574955,
+      "net_pct": -0.016370684550875203,
+      "ending_usd": 4093.9032179455635,
+      "closed_trades": 9
+    },
+    {
+      "month": "2026-10",
+      "net_usd": -6.71540069549701,
+      "net_pct": -0.0016403418297873396,
+      "ending_usd": 4087.1878172500665,
+      "closed_trades": 5
+    },
+    {
+      "month": "2026-11",
+      "net_usd": 0.0,
+      "net_pct": 0.0,
+      "ending_usd": 4087.1878172500665,
+      "closed_trades": 0
+    }
+  ],
+  "official_evaluations": 0,
+  "source_files": 13,
+  "limits": "Frozen equity proxy. Monthly figures use the same continuously compounded account. Passive comparison excludes dividends. Data predates today's registration and does not qualify as an independent live trial."
+}
