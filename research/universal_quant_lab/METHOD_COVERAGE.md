@@ -21,3 +21,9 @@ The lab records coverage by method, settings, source data, timeframe, and valida
 | Cross-market deployment tests | Audit Canada and US equities and ETFs separately, then other instruments by verified execution and historical coverage. Options, futures and other assets need their own settlement and execution rules. |
 
 Use existing local data and subscriptions. Store provider responses under the local run directory. Publish code, coverage counts and aggregate results. Compare methods net of modeled costs and retain raw versus adjusted significance, trade count, drawdown, and a matched benchmark.
+
+## Execution costs and recovery
+
+Pin execution assumptions per market, liquidity regime, and strategy before ranking. Keep the original 30 bps per side intraday assumptions as a stress case. Label lower values as sensitivity scenarios until measured spread, slippage and fees support calibration. Use gross and net controls on the same signals.
+
+Keep independent, atomic checkpoints with the source-data, code, and cost-model hashes. Verify the original scenario against its saved replay, and demonstrate a restart that restores completed work before relying on the new runner.

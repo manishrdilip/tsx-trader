@@ -1,0 +1,181 @@
+{
+  "live_checkpoint": {
+    "state": "running",
+    "pid": 39836,
+    "checked": 99,
+    "target": 574,
+    "cost_scenario_replays": 3960,
+    "baseline_reproductions": 99,
+    "restored_checkpoints": 40,
+    "official_evaluations": 0,
+    "symbol": "CCEP.US",
+    "updated_utc": "2026-11-29T13:27:46.721714+00:00",
+    "error": null
+  },
+  "aggregate_symbols": 90,
+  "cost_models": [
+    [
+      "frictionless_control",
+      0.0,
+      0.0
+    ],
+    [
+      "low_cost_sensitivity",
+      2.0,
+      0.0
+    ],
+    [
+      "liquid_us_sensitivity",
+      5.0,
+      1.0
+    ],
+    [
+      "intermediate_sensitivity",
+      10.0,
+      1.0
+    ],
+    [
+      "original_stress",
+      30.0,
+      1.0
+    ]
+  ],
+  "fixed_rule_cost_sensitivity": {
+    "frictionless_control": {
+      "lookback_15m_bars": 8,
+      "stop": "sweep",
+      "target": "prior_high",
+      "training": {
+        "mean_net": -0.0009571450822222166,
+        "mean_drawdown": 0.003865687229913321,
+        "trades": 469,
+        "wins": 193,
+        "symbols_with_trades": 87,
+        "profitable_symbols": 38,
+        "gross_wins": 193,
+        "gross_win_rate": 0.4115138592750533,
+        "net_win_rate": 0.4115138592750533
+      },
+      "later": {
+        "mean_net": -0.000805456773333335,
+        "mean_drawdown": 0.0031641591941725493,
+        "trades": 329,
+        "wins": 143,
+        "symbols_with_trades": 81,
+        "profitable_symbols": 30,
+        "gross_wins": 143,
+        "gross_win_rate": 0.43465045592705165,
+        "net_win_rate": 0.43465045592705165
+      }
+    },
+    "low_cost_sensitivity": {
+      "lookback_15m_bars": 8,
+      "stop": "sweep",
+      "target": "prior_high",
+      "training": {
+        "mean_net": -0.001604728296203887,
+        "mean_drawdown": 0.004150939686651105,
+        "trades": 469,
+        "wins": 182,
+        "symbols_with_trades": 87,
+        "profitable_symbols": 31,
+        "gross_wins": 193,
+        "gross_win_rate": 0.4115138592750533,
+        "net_win_rate": 0.3880597014925373
+      },
+      "later": {
+        "mean_net": -0.0012393553346079363,
+        "mean_drawdown": 0.003352760737081764,
+        "trades": 329,
+        "wins": 133,
+        "symbols_with_trades": 81,
+        "profitable_symbols": 29,
+        "gross_wins": 143,
+        "gross_win_rate": 0.43465045592705165,
+        "net_win_rate": 0.40425531914893614
+      }
+    },
+    "liquid_us_sensitivity": {
+      "lookback_15m_bars": 8,
+      "stop": "sweep",
+      "target": "prior_high",
+      "training": {
+        "mean_net": -0.00464268806244424,
+        "mean_drawdown": 0.006197127429628057,
+        "trades": 469,
+        "wins": 92,
+        "symbols_with_trades": 87,
+        "profitable_symbols": 3,
+        "gross_wins": 193,
+        "gross_win_rate": 0.4115138592750533,
+        "net_win_rate": 0.19616204690831557
+      },
+      "later": {
+        "mean_net": -0.0033315411739287637,
+        "mean_drawdown": 0.004733396608766041,
+        "trades": 329,
+        "wins": 54,
+        "symbols_with_trades": 81,
+        "profitable_symbols": 5,
+        "gross_wins": 143,
+        "gross_win_rate": 0.43465045592705165,
+        "net_win_rate": 0.1641337386018237
+      }
+    },
+    "intermediate_sensitivity": {
+      "lookback_15m_bars": 8,
+      "stop": "sweep",
+      "target": "prior_high",
+      "training": {
+        "mean_net": -0.006249424615659792,
+        "mean_drawdown": 0.007423200234336491,
+        "trades": 469,
+        "wins": 58,
+        "symbols_with_trades": 87,
+        "profitable_symbols": 1,
+        "gross_wins": 193,
+        "gross_win_rate": 0.4115138592750533,
+        "net_win_rate": 0.12366737739872068
+      },
+      "later": {
+        "mean_net": -0.004364501078177648,
+        "mean_drawdown": 0.005463366637778189,
+        "trades": 329,
+        "wins": 38,
+        "symbols_with_trades": 81,
+        "profitable_symbols": 4,
+        "gross_wins": 143,
+        "gross_win_rate": 0.43465045592705165,
+        "net_win_rate": 0.11550151975683891
+      }
+    },
+    "original_stress": {
+      "lookback_15m_bars": 8,
+      "stop": "sweep",
+      "target": "prior_high",
+      "training": {
+        "mean_net": -0.011870252159055378,
+        "mean_drawdown": 0.012405090261966172,
+        "trades": 469,
+        "wins": 11,
+        "symbols_with_trades": 87,
+        "profitable_symbols": 1,
+        "gross_wins": 193,
+        "gross_win_rate": 0.4115138592750533,
+        "net_win_rate": 0.023454157782515993
+      },
+      "later": {
+        "mean_net": -0.008139440227564331,
+        "mean_drawdown": 0.008702866881399483,
+        "trades": 329,
+        "wins": 10,
+        "symbols_with_trades": 81,
+        "profitable_symbols": 1,
+        "gross_wins": 143,
+        "gross_win_rate": 0.43465045592705165,
+        "net_win_rate": 0.030395136778115502
+      }
+    }
+  },
+  "verification": "Restart restored 40 completed symbol checkpoints and continued. Each new symbol reproduces the original 30 bps scenario exactly."
+}
