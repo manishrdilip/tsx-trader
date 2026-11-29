@@ -1,0 +1,210 @@
+{
+  "state": "running",
+  "pid": 41040,
+  "symbol": "ANET.US",
+  "updated_utc": "2026-11-29T13:19:57.886703+00:00",
+  "checked": 48,
+  "target": 634,
+  "eligible_symbols": 44,
+  "excluded_symbols": 4,
+  "symbol_rule_replays": 352,
+  "pilot_symbols_reproduced": 7,
+  "official_evaluations": 0,
+  "error": null,
+  "last_ranked_summary": {
+    "state": "running",
+    "pid": 41040,
+    "symbol": "AMCR.US",
+    "updated_utc": "2026-11-29T13:19:54.775129+00:00",
+    "checked": 40,
+    "target": 634,
+    "eligible_symbols": 38,
+    "excluded_symbols": 2,
+    "symbol_rule_replays": 304,
+    "pilot_symbols_reproduced": 7,
+    "official_evaluations": 0,
+    "error": null,
+    "plan_sha256": "2b294fadd9678b8095a35740a18c7eee642927af55081c674c6fbaa8cc610826",
+    "scope": "provisional prior-session FVG development replay",
+    "dates": [
+      "2023-01-01",
+      "2024-01-01",
+      "2024-11-27"
+    ],
+    "summary": [
+      {
+        "lookback_15m_bars": 8,
+        "stop": "sweep",
+        "target": "prior_high",
+        "training": {
+          "mean_net": -0.01404235304409979,
+          "mean_drawdown": 0.014646005311913466,
+          "trades": 209,
+          "wins": 6,
+          "symbols_with_trades": 37,
+          "profitable_symbols": 0
+        },
+        "later": {
+          "mean_net": -0.00972865664905248,
+          "mean_drawdown": 0.010054123083417377,
+          "trades": 145,
+          "wins": 3,
+          "symbols_with_trades": 35,
+          "profitable_symbols": 0
+        }
+      },
+      {
+        "lookback_15m_bars": 8,
+        "stop": "gap",
+        "target": "2R",
+        "training": {
+          "mean_net": -0.014277464930162955,
+          "mean_drawdown": 0.01466149632335244,
+          "trades": 213,
+          "wins": 4,
+          "symbols_with_trades": 37,
+          "profitable_symbols": 0
+        },
+        "later": {
+          "mean_net": -0.010589023507736679,
+          "mean_drawdown": 0.010698268922382131,
+          "trades": 147,
+          "wins": 3,
+          "symbols_with_trades": 35,
+          "profitable_symbols": 0
+        }
+      },
+      {
+        "lookback_15m_bars": 8,
+        "stop": "sweep",
+        "target": "2R",
+        "training": {
+          "mean_net": -0.014352938197989279,
+          "mean_drawdown": 0.014824576240304383,
+          "trades": 213,
+          "wins": 3,
+          "symbols_with_trades": 37,
+          "profitable_symbols": 0
+        },
+        "later": {
+          "mean_net": -0.0101117779376788,
+          "mean_drawdown": 0.010334364309148034,
+          "trades": 147,
+          "wins": 3,
+          "symbols_with_trades": 35,
+          "profitable_symbols": 0
+        }
+      },
+      {
+        "lookback_15m_bars": 8,
+        "stop": "gap",
+        "target": "prior_high",
+        "training": {
+          "mean_net": -0.014925055329420832,
+          "mean_drawdown": 0.015216590930794522,
+          "trades": 211,
+          "wins": 4,
+          "symbols_with_trades": 37,
+          "profitable_symbols": 0
+        },
+        "later": {
+          "mean_net": -0.01036421846763667,
+          "mean_drawdown": 0.010486057755397916,
+          "trades": 146,
+          "wins": 3,
+          "symbols_with_trades": 35,
+          "profitable_symbols": 0
+        }
+      },
+      {
+        "lookback_15m_bars": 4,
+        "stop": "sweep",
+        "target": "prior_high",
+        "training": {
+          "mean_net": -0.028354394384231194,
+          "mean_drawdown": 0.02886868412932959,
+          "trades": 446,
+          "wins": 22,
+          "symbols_with_trades": 38,
+          "profitable_symbols": 0
+        },
+        "later": {
+          "mean_net": -0.020299134367089168,
+          "mean_drawdown": 0.021311452846885123,
+          "trades": 350,
+          "wins": 20,
+          "symbols_with_trades": 38,
+          "profitable_symbols": 0
+        }
+      },
+      {
+        "lookback_15m_bars": 4,
+        "stop": "sweep",
+        "target": "2R",
+        "training": {
+          "mean_net": -0.028506175709968076,
+          "mean_drawdown": 0.028974501893419026,
+          "trades": 450,
+          "wins": 19,
+          "symbols_with_trades": 38,
+          "profitable_symbols": 0
+        },
+        "later": {
+          "mean_net": -0.02062166256936812,
+          "mean_drawdown": 0.02156440873197458,
+          "trades": 356,
+          "wins": 22,
+          "symbols_with_trades": 38,
+          "profitable_symbols": 0
+        }
+      },
+      {
+        "lookback_15m_bars": 4,
+        "stop": "gap",
+        "target": "2R",
+        "training": {
+          "mean_net": -0.029642731497225884,
+          "mean_drawdown": 0.030033297150313845,
+          "trades": 451,
+          "wins": 15,
+          "symbols_with_trades": 38,
+          "profitable_symbols": 0
+        },
+        "later": {
+          "mean_net": -0.022406881920720767,
+          "mean_drawdown": 0.02299163011672901,
+          "trades": 358,
+          "wins": 13,
+          "symbols_with_trades": 38,
+          "profitable_symbols": 0
+        }
+      },
+      {
+        "lookback_15m_bars": 4,
+        "stop": "gap",
+        "target": "prior_high",
+        "training": {
+          "mean_net": -0.030425036481546888,
+          "mean_drawdown": 0.030936164801043272,
+          "trades": 447,
+          "wins": 17,
+          "symbols_with_trades": 38,
+          "profitable_symbols": 0
+        },
+        "later": {
+          "mean_net": -0.02183881672034704,
+          "mean_drawdown": 0.02249522171939434,
+          "trades": 352,
+          "wins": 16,
+          "symbols_with_trades": 38,
+          "profitable_symbols": 0
+        }
+      }
+    ],
+    "limits": [
+      "Equal-weight summary of separate $5,000 accounts.",
+      "Historical development period. No independent holdout and no promotion."
+    ]
+  },
+  "verification": "Expanded worker replays pilot jobs and compares each full result to its original checkpoint."
+}
