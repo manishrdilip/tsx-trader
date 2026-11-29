@@ -1,0 +1,180 @@
+{
+  "state": "complete",
+  "scope": "provisional_development",
+  "official_v2_evaluations": 0,
+  "checked": 772,
+  "candidate_count": 52,
+  "plan_sha256": "6d5b8df1e8cf987d7f8a8f29245d1c34e7cefab14edf0bf466a704910f42ff9c",
+  "elapsed_seconds": 604.6638463999843,
+  "limitations": [
+    "Historical development splits. No independent forward evidence.",
+    "Averaged equal USD sleeves with no competition for capital.",
+    "Crypto uses synthetic UTC day boundaries. Identical modeled costs to equities for comparison.",
+    "No benchmark or multiple-testing pass claim."
+  ],
+  "exclusions": {
+    "Fewer than 35 complete sessions per split": 98,
+    "No complete 5-minute sessions within the development fence": 96
+  },
+  "markets": {
+    "US": {
+      "eligible": 574,
+      "replays": 29848,
+      "validation_positive": 0,
+      "training_leader": {
+        "rule": "ema_crossover_8_21_volume_confirmed",
+        "exit_atr_target_stop_max_hold": [
+          2.0,
+          1.5,
+          24
+        ],
+        "train": {
+          "net_return": -0.11596505888520142,
+          "median_drawdown": 0.09879044126169884,
+          "win_rate": 0.009859885832900882,
+          "trades": 38540,
+          "profitable_symbols": 1,
+          "mean_hold_minutes": 31.032693305656462
+        },
+        "validation": {
+          "net_return": -0.11161793883899712,
+          "median_drawdown": 0.09124150370216712,
+          "win_rate": 0.008450152494473824,
+          "trades": 35739,
+          "profitable_symbols": 0,
+          "mean_hold_minutes": 30.345141162315677
+        }
+      },
+      "highest_validation_return": {
+        "rule": "ema_crossover_8_21_volume_confirmed",
+        "exit_atr_target_stop_max_hold": [
+          2.0,
+          1.5,
+          24
+        ],
+        "train": {
+          "net_return": -0.11596505888520142,
+          "median_drawdown": 0.09879044126169884,
+          "win_rate": 0.009859885832900882,
+          "trades": 38540,
+          "profitable_symbols": 1,
+          "mean_hold_minutes": 31.032693305656462
+        },
+        "validation": {
+          "net_return": -0.11161793883899712,
+          "median_drawdown": 0.09124150370216712,
+          "win_rate": 0.008450152494473824,
+          "trades": 35739,
+          "profitable_symbols": 0,
+          "mean_hold_minutes": 30.345141162315677
+        }
+      }
+    },
+    "CC": {
+      "eligible": 4,
+      "replays": 208,
+      "validation_positive": 0,
+      "training_leader": {
+        "rule": "rsi14_reclaim_with_macd",
+        "exit_atr_target_stop_max_hold": [
+          2.0,
+          1.5,
+          24
+        ],
+        "train": {
+          "net_return": -0.045543885427767966,
+          "median_drawdown": 0.02341913451521232,
+          "win_rate": 0.018518518518518517,
+          "trades": 54,
+          "profitable_symbols": 0,
+          "mean_hold_minutes": 30.27777777777778
+        },
+        "validation": {
+          "net_return": -0.11453389143131723,
+          "median_drawdown": 0.08177112709244247,
+          "win_rate": 0.03225806451612903,
+          "trades": 93,
+          "profitable_symbols": 0,
+          "mean_hold_minutes": 33.11827956989247
+        }
+      },
+      "highest_validation_return": {
+        "rule": "rsi14_reclaim_with_macd",
+        "exit_atr_target_stop_max_hold": [
+          1.5,
+          1.0,
+          12
+        ],
+        "train": {
+          "net_return": -0.052367743023608776,
+          "median_drawdown": 0.024572861768662187,
+          "win_rate": 0.0,
+          "trades": 55,
+          "profitable_symbols": 0,
+          "mean_hold_minutes": 20.181818181818183
+        },
+        "validation": {
+          "net_return": -0.10653140439010417,
+          "median_drawdown": 0.08020090474561685,
+          "win_rate": 0.031914893617021274,
+          "trades": 94,
+          "profitable_symbols": 0,
+          "mean_hold_minutes": 21.170212765957448
+        }
+      }
+    },
+    "combined": {
+      "eligible": 578,
+      "replays": 30056,
+      "validation_positive": 0,
+      "training_leader": {
+        "rule": "ema_crossover_8_21_volume_confirmed",
+        "exit_atr_target_stop_max_hold": [
+          2.0,
+          1.5,
+          24
+        ],
+        "train": {
+          "net_return": -0.11570148717670263,
+          "median_drawdown": 0.09830795795260501,
+          "win_rate": 0.009843794523741678,
+          "trades": 38603,
+          "profitable_symbols": 1,
+          "mean_hold_minutes": 31.075823122555242
+        },
+        "validation": {
+          "net_return": -0.11170443578335748,
+          "median_drawdown": 0.09116850952092972,
+          "win_rate": 0.008453297623033144,
+          "trades": 35844,
+          "profitable_symbols": 0,
+          "mean_hold_minutes": 30.43563776364245
+        }
+      },
+      "highest_validation_return": {
+        "rule": "ema_crossover_8_21_volume_confirmed",
+        "exit_atr_target_stop_max_hold": [
+          2.0,
+          1.5,
+          24
+        ],
+        "train": {
+          "net_return": -0.11570148717670263,
+          "median_drawdown": 0.09830795795260501,
+          "win_rate": 0.009843794523741678,
+          "trades": 38603,
+          "profitable_symbols": 1,
+          "mean_hold_minutes": 31.075823122555242
+        },
+        "validation": {
+          "net_return": -0.11170443578335748,
+          "median_drawdown": 0.09116850952092972,
+          "win_rate": 0.008453297623033144,
+          "trades": 35844,
+          "profitable_symbols": 0,
+          "mean_hold_minutes": 30.43563776364245
+        }
+      }
+    }
+  }
+}
