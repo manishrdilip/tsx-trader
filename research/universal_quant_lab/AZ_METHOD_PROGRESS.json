@@ -59,13 +59,44 @@
   },
   "verification": "Appending future prices did not change any of the 24 signal streams on the existing prefix.",
   "dated_input_progress": {
-    "state": "acquiring",
-    "utc": "2026-11-29T03:17:57.617197+00:00",
-    "completed": 0
+    "state": "running",
+    "utc": "2026-11-29T03:19:31.476287+00:00",
+    "completed": 1
   },
   "dated_input_pages_cached": {
-    "fundamentals": 1,
-    "news": 22,
+    "fundamentals": 2,
+    "news": 46,
     "us-macro": 35
-  }
+  },
+  "completed_dated_summaries": [
+    {
+      "symbol": "AAPL.US",
+      "inputs": {
+        "earnings_eps_surprise": 12,
+        "filed_net_margin": 12,
+        "news_positive_polarity": 21931,
+        "us_macro_positive_surprise": 135
+      },
+      "tested": 24,
+      "trained_leader": {
+        "signal": "earnings_eps_surprise",
+        "threshold": 0.0,
+        "exit": [
+          2.0,
+          1.0,
+          5
+        ],
+        "training": {
+          "net": 0.08835397452262295,
+          "drawdown": 0.05089694621288121,
+          "trades": 7
+        },
+        "later": {
+          "net": -0.07171935811982988,
+          "drawdown": 0.12029082786073453,
+          "trades": 4
+        }
+      }
+    }
+  ]
 }
