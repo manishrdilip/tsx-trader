@@ -1,0 +1,71 @@
+{
+  "state": "complete",
+  "utc": "2026-11-29T03:17:43.469291+00:00",
+  "scope": "provisional long-only chart signal development",
+  "official_evaluations": 0,
+  "plan_sha256": "f4b2389e0fb15b2f0ff677c3a0e444bfc02a487a021cd061fe8d26596aaddd64",
+  "series": [
+    "AAPL.US-1m",
+    "AAPL.US-5m",
+    "AMD.US-1m",
+    "AMD.US-5m",
+    "NVDA.US-5m"
+  ],
+  "candidates": 72,
+  "symbol_rule_replays": 360,
+  "limitations": [
+    "All entries and exits use underlying OHLC, costs and liquidity cap.",
+    "Close-only event charts are approximate and do not infer a path within a bar.",
+    "Each symbol-timeframe uses an independent sleeve. No independent forward test."
+  ],
+  "positive_later": 0,
+  "best_later": {
+    "chart": "point_figure_close_proxy",
+    "setting": 0.005,
+    "target_stop_max_minutes": [
+      4.0,
+      2.0,
+      60
+    ],
+    "training": {
+      "mean_net": -0.49212211957666624,
+      "mean_drawdown": 0.4933029531234071,
+      "trades": 589
+    },
+    "later": {
+      "mean_net": -0.48106958002753447,
+      "mean_drawdown": 0.48239176868372874,
+      "trades": 572
+    }
+  },
+  "trained_leader": {
+    "chart": "point_figure_close_proxy",
+    "setting": 0.005,
+    "target_stop_max_minutes": [
+      0.0,
+      2.0,
+      90
+    ],
+    "training": {
+      "mean_net": -0.4820445654980772,
+      "mean_drawdown": 0.48348735399192916,
+      "trades": 587
+    },
+    "later": {
+      "mean_net": -0.4817133308840947,
+      "mean_drawdown": 0.48624962252112347,
+      "trades": 570
+    }
+  },
+  "verification": "Appending future prices did not change any of the 24 signal streams on the existing prefix.",
+  "dated_input_progress": {
+    "state": "acquiring",
+    "utc": "2026-11-29T03:17:57.617197+00:00",
+    "completed": 0
+  },
+  "dated_input_pages_cached": {
+    "fundamentals": 1,
+    "news": 22,
+    "us-macro": 35
+  }
+}
