@@ -60,12 +60,12 @@
   "verification": "Appending future prices did not change any of the 24 signal streams on the existing prefix.",
   "dated_input_progress": {
     "state": "running",
-    "utc": "2026-11-29T03:19:31.476287+00:00",
-    "completed": 1
+    "utc": "2026-11-29T03:20:24.006447+00:00",
+    "completed": 2
   },
   "dated_input_pages_cached": {
-    "fundamentals": 2,
-    "news": 46,
+    "fundamentals": 3,
+    "news": 86,
     "us-macro": 35
   },
   "completed_dated_summaries": [
@@ -97,6 +97,44 @@
           "trades": 4
         }
       }
+    },
+    {
+      "symbol": "AMD.US",
+      "inputs": {
+        "earnings_eps_surprise": 12,
+        "filed_net_margin": 12,
+        "news_positive_polarity": 7833,
+        "us_macro_positive_surprise": 135
+      },
+      "tested": 24,
+      "trained_leader": {
+        "signal": "filed_net_margin",
+        "threshold": 0.0,
+        "exit": [
+          2.0,
+          1.0,
+          5
+        ],
+        "training": {
+          "net": 0.3013266579928573,
+          "drawdown": 0.1279609457884464,
+          "trades": 7
+        },
+        "later": {
+          "net": -0.061359401769999544,
+          "drawdown": 0.11709593798697426,
+          "trades": 4
+        }
+      }
     }
-  ]
+  ],
+  "expanded_chart_progress": {
+    "state": "running",
+    "checked": 47,
+    "target": 801,
+    "eligible": 36,
+    "excluded": 11,
+    "symbol_rule_replays": 2592,
+    "utc": "2026-11-29T03:20:52.683594+00:00"
+  }
 }
