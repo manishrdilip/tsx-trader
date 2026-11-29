@@ -1,0 +1,119 @@
+{
+  "state": "complete",
+  "plan_sha256": "8190cdb683b7b9d7d4a7304a38a2adb2ae05f42418737b07c90b43907351eb3c",
+  "stock_session_examples": 188448,
+  "symbols_with_eligible_data": 698,
+  "directions": {
+    "up": {
+      "matched_training_profile": {
+        "events": 1295,
+        "matched_events": 1287,
+        "case_minus_control": {
+          "frequency": 0.04468721451376907,
+          "volatility": 0.004195258178459102,
+          "trend": 0.006965711141110808,
+          "reversal": 0.004710069563282973,
+          "breakout": 0.009162096196873592,
+          "exhaustion": 0.014386977144980438
+        }
+      },
+      "calibration": {
+        "alerts": 18,
+        "evaluable": 18,
+        "target_hits": 3,
+        "hit_fraction": 0.16666666666666666,
+        "net_cad": -705.7186031999963,
+        "ending_cad": 4294.281396800004,
+        "trades": 18,
+        "closing_equity_drawdown": 0.14265514311999938
+      },
+      "trained_score_floor": 0.3013491658048403,
+      "weekday_mon0": [
+        0,
+        2,
+        4
+      ],
+      "later_base_rate": 0.017914274212344004,
+      "later_stress_30bps": {
+        "alerts": 98,
+        "evaluable": 98,
+        "target_hits": 15,
+        "hit_fraction": 0.15306122448979592,
+        "net_cad": -2973.64402781997,
+        "ending_cad": 2026.35597218003,
+        "trades": 98,
+        "closing_equity_drawdown": 0.594728805563994
+      },
+      "later_sensitivity_5bps": {
+        "alerts": 98,
+        "evaluable": 98,
+        "target_hits": 15,
+        "hit_fraction": 0.15306122448979592,
+        "net_cad": -1976.8322341799708,
+        "ending_cad": 3023.167765820029,
+        "trades": 98,
+        "closing_equity_drawdown": 0.3953664468359942
+      },
+      "fitted_coefficients": [
+        -4.438196715325953,
+        0.294879131040927,
+        0.5261547328589523,
+        -0.021241399628754085,
+        -0.06077920760123585,
+        0.0013370214664778985,
+        0.30803012851414985
+      ],
+      "later_90pct_gate": false
+    },
+    "down": {
+      "matched_training_profile": {
+        "events": 1186,
+        "matched_events": 1178,
+        "case_minus_control": {
+          "frequency": 0.03468293388934371,
+          "volatility": 0.004123766412551854,
+          "trend": -0.0005730326809178398,
+          "reversal": 0.003367438568545501,
+          "breakout": 0.0066163086127090055,
+          "exhaustion": 0.009227419337248155
+        }
+      },
+      "calibration": {
+        "alerts": 8,
+        "evaluable": 8,
+        "target_hits": 4,
+        "hit_fraction": 0.5
+      },
+      "trained_score_floor": 0.30175787945500165,
+      "weekday_mon0": [
+        0,
+        2,
+        4
+      ],
+      "later_base_rate": 0.015583617602813737,
+      "later_stress_30bps": {
+        "alerts": 39,
+        "evaluable": 39,
+        "target_hits": 7,
+        "hit_fraction": 0.1794871794871795
+      },
+      "later_sensitivity_5bps": {
+        "alerts": 39,
+        "evaluable": 39,
+        "target_hits": 7,
+        "hit_fraction": 0.1794871794871795
+      },
+      "fitted_coefficients": [
+        -4.444751933028256,
+        0.17579689203550947,
+        0.6031171543003043,
+        0.05608065727573348,
+        -0.15152990499313004,
+        -0.11909938018837879,
+        0.272674414154585
+      ],
+      "later_90pct_gate": false
+    }
+  },
+  "verification": "Synthetic positive control identified known feature. Control matching, the later-period split and account ledger verified."
+}
