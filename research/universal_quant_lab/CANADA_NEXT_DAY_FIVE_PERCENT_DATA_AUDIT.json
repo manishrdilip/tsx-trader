@@ -1,0 +1,11 @@
+{
+  "official_source": "https://www.newswire.ca/news-releases/tsx-venture-exchange-stock-maintenance-bulletins-895564817.html",
+  "ticker": "LUCK.V",
+  "method": "Skip ten suspended/obsolete symbol fills; replay remaining fixed picks starting with CAD 5000 and recalculate whole-share sizes.",
+  "original_reported_net_cad": 1196.5192361000143,
+  "invalid_symbol_total_cad": 1205.711970000008,
+  "otherwise_net_cad_no_resizing": -9.192733899993797,
+  "remaining_net_cad_with_resizing": -9.19273389999671,
+  "fills_excluded": 10,
+  "validation": "Original best result fails data-quality audit. Other fills and candidates still need a symbol and suspension audit."
+}
