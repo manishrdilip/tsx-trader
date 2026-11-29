@@ -1,0 +1,445 @@
+{
+  "plan_sha256": "685e3c857ad5aeda4341507a48722212f3c006c169c6f0da76f4211a64863a3a",
+  "scope": "provisional development",
+  "checked": 100,
+  "target": 801,
+  "official_v2_evaluations": 0,
+  "completed_symbol_rule_pairs": 62100,
+  "pairs_with_trades": 54012,
+  "rules_per_series": 900,
+  "limitations": [
+    "Long only. One fixed-capital sleeve per market symbol; capital is not shared across symbols.",
+    "Historical development splits. No independent forward or benchmark gate.",
+    "Zero-trade pairs are evaluated and counted; active pairs are reported separately.",
+    "Bars do not establish institutional intent. These are deterministic chart-rule interpretations."
+  ],
+  "groups": {
+    "US/1m": {
+      "symbols": 21,
+      "positive_validation": 0,
+      "best_standalone_by_validation": {
+        "AMD": {
+          "rule": [
+            "AMD"
+          ],
+          "settings": [
+            60,
+            60,
+            0.03
+          ],
+          "exit": [
+            3.0,
+            1.0,
+            15
+          ],
+          "training": {
+            "mean_net": -0.04912855420607064,
+            "mean_max_drawdown": 0.04915277845749925,
+            "closed_trades": 461,
+            "profitable_sleeves": 0
+          },
+          "validation": {
+            "mean_net": -0.04104060761690416,
+            "mean_max_drawdown": 0.04128229406047558,
+            "closed_trades": 351,
+            "profitable_sleeves": 0
+          }
+        },
+        "fair_value_gap": {
+          "rule": [
+            "fair_value_gap"
+          ],
+          "settings": [
+            15,
+            15,
+            0.0125
+          ],
+          "exit": [
+            3.0,
+            1.5,
+            60
+          ],
+          "training": {
+            "mean_net": -0.7967487791666661,
+            "mean_max_drawdown": 0.7968205008265841,
+            "closed_trades": 18521,
+            "profitable_sleeves": 0
+          },
+          "validation": {
+            "mean_net": -0.7693817016923132,
+            "mean_max_drawdown": 0.7695974175027868,
+            "closed_trades": 16730,
+            "profitable_sleeves": 0
+          }
+        },
+        "liquidity_sweep": {
+          "rule": [
+            "liquidity_sweep"
+          ],
+          "settings": [
+            60,
+            60,
+            0.03
+          ],
+          "exit": [
+            3.0,
+            1.5,
+            60
+          ],
+          "training": {
+            "mean_net": -0.5615491581302914,
+            "mean_max_drawdown": 0.5615982324880293,
+            "closed_trades": 11118,
+            "profitable_sleeves": 0
+          },
+          "validation": {
+            "mean_net": -0.48236622013648267,
+            "mean_max_drawdown": 0.48245582705445883,
+            "closed_trades": 8696,
+            "profitable_sleeves": 0
+          }
+        },
+        "break_of_structure": {
+          "rule": [
+            "break_of_structure"
+          ],
+          "settings": [
+            60,
+            60,
+            0.03
+          ],
+          "exit": [
+            3.0,
+            1.5,
+            60
+          ],
+          "training": {
+            "mean_net": -0.5863709298901721,
+            "mean_max_drawdown": 0.5863875581885054,
+            "closed_trades": 12124,
+            "profitable_sleeves": 0
+          },
+          "validation": {
+            "mean_net": -0.5041235289608276,
+            "mean_max_drawdown": 0.5041437932232083,
+            "closed_trades": 9632,
+            "profitable_sleeves": 0
+          }
+        },
+        "order_block": {
+          "rule": [
+            "order_block"
+          ],
+          "settings": [
+            60,
+            60,
+            0.03
+          ],
+          "exit": [
+            3.0,
+            1.5,
+            60
+          ],
+          "training": {
+            "mean_net": -0.37969895169642426,
+            "mean_max_drawdown": 0.3797893284408289,
+            "closed_trades": 6566,
+            "profitable_sleeves": 0
+          },
+          "validation": {
+            "mean_net": -0.3147595229439843,
+            "mean_max_drawdown": 0.31484061287077003,
+            "closed_trades": 4962,
+            "profitable_sleeves": 0
+          }
+        }
+      }
+    },
+    "US/5m": {
+      "symbols": 47,
+      "positive_validation": 0,
+      "best_standalone_by_validation": {
+        "AMD": {
+          "rule": [
+            "AMD"
+          ],
+          "settings": [
+            60,
+            60,
+            0.03
+          ],
+          "exit": [
+            3.0,
+            1.5,
+            30
+          ],
+          "training": {
+            "mean_net": -0.08631610860276179,
+            "mean_max_drawdown": 0.08687037091376475,
+            "closed_trades": 1670,
+            "profitable_sleeves": 0
+          },
+          "validation": {
+            "mean_net": -0.06383188734912626,
+            "mean_max_drawdown": 0.06423784725872053,
+            "closed_trades": 1265,
+            "profitable_sleeves": 0
+          }
+        },
+        "fair_value_gap": {
+          "rule": [
+            "fair_value_gap"
+          ],
+          "settings": [
+            15,
+            15,
+            0.0125
+          ],
+          "exit": [
+            3.0,
+            1.5,
+            60
+          ],
+          "training": {
+            "mean_net": -0.7446461609483488,
+            "mean_max_drawdown": 0.7447142771434839,
+            "closed_trades": 23231,
+            "profitable_sleeves": 0
+          },
+          "validation": {
+            "mean_net": -0.6849159696553666,
+            "mean_max_drawdown": 0.6850656030568771,
+            "closed_trades": 20395,
+            "profitable_sleeves": 0
+          }
+        },
+        "liquidity_sweep": {
+          "rule": [
+            "liquidity_sweep"
+          ],
+          "settings": [
+            60,
+            60,
+            0.03
+          ],
+          "exit": [
+            3.0,
+            1.5,
+            60
+          ],
+          "training": {
+            "mean_net": -0.7556922432315327,
+            "mean_max_drawdown": 0.7557833883579843,
+            "closed_trades": 23350,
+            "profitable_sleeves": 0
+          },
+          "validation": {
+            "mean_net": -0.6981259436231455,
+            "mean_max_drawdown": 0.6983958892007085,
+            "closed_trades": 20719,
+            "profitable_sleeves": 0
+          }
+        },
+        "break_of_structure": {
+          "rule": [
+            "break_of_structure"
+          ],
+          "settings": [
+            60,
+            60,
+            0.03
+          ],
+          "exit": [
+            3.0,
+            1.5,
+            60
+          ],
+          "training": {
+            "mean_net": -0.7296436709460453,
+            "mean_max_drawdown": 0.729715493835549,
+            "closed_trades": 22990,
+            "profitable_sleeves": 0
+          },
+          "validation": {
+            "mean_net": -0.6791293276380892,
+            "mean_max_drawdown": 0.6792324042714751,
+            "closed_trades": 20038,
+            "profitable_sleeves": 0
+          }
+        },
+        "order_block": {
+          "rule": [
+            "order_block"
+          ],
+          "settings": [
+            60,
+            60,
+            0.03
+          ],
+          "exit": [
+            3.0,
+            1.5,
+            60
+          ],
+          "training": {
+            "mean_net": -0.4194082506192803,
+            "mean_max_drawdown": 0.41950160645195606,
+            "closed_trades": 9901,
+            "profitable_sleeves": 0
+          },
+          "validation": {
+            "mean_net": -0.39092218575080734,
+            "mean_max_drawdown": 0.3914869411756709,
+            "closed_trades": 8535,
+            "profitable_sleeves": 0
+          }
+        }
+      }
+    },
+    "CC/5m": {
+      "symbols": 1,
+      "positive_validation": 4,
+      "best_standalone_by_validation": {
+        "AMD": {
+          "rule": [
+            "AMD"
+          ],
+          "settings": [
+            60,
+            60,
+            0.03
+          ],
+          "exit": [
+            3.0,
+            1.0,
+            60
+          ],
+          "training": {
+            "mean_net": -0.0030437195291251884,
+            "mean_max_drawdown": 0.0036863511830750213,
+            "closed_trades": 4,
+            "profitable_sleeves": 0
+          },
+          "validation": {
+            "mean_net": -0.008911620554749589,
+            "mean_max_drawdown": 0.011059806143299647,
+            "closed_trades": 5,
+            "profitable_sleeves": 0
+          }
+        },
+        "fair_value_gap": {
+          "rule": [
+            "fair_value_gap"
+          ],
+          "settings": [
+            15,
+            15,
+            0.0125
+          ],
+          "exit": [
+            3.0,
+            1.5,
+            60
+          ],
+          "training": {
+            "mean_net": -0.1042233780222116,
+            "mean_max_drawdown": 0.10422337802221154,
+            "closed_trades": 31,
+            "profitable_sleeves": 0
+          },
+          "validation": {
+            "mean_net": -0.2659127789094823,
+            "mean_max_drawdown": 0.26591277890948234,
+            "closed_trades": 75,
+            "profitable_sleeves": 0
+          }
+        },
+        "liquidity_sweep": {
+          "rule": [
+            "liquidity_sweep"
+          ],
+          "settings": [
+            60,
+            60,
+            0.03
+          ],
+          "exit": [
+            3.0,
+            1.0,
+            15
+          ],
+          "training": {
+            "mean_net": -0.07824536167004881,
+            "mean_max_drawdown": 0.07827085934684892,
+            "closed_trades": 21,
+            "profitable_sleeves": 0
+          },
+          "validation": {
+            "mean_net": -0.14725735588954592,
+            "mean_max_drawdown": 0.15291362477329584,
+            "closed_trades": 41,
+            "profitable_sleeves": 0
+          }
+        },
+        "break_of_structure": {
+          "rule": [
+            "break_of_structure"
+          ],
+          "settings": [
+            60,
+            60,
+            0.03
+          ],
+          "exit": [
+            3.0,
+            1.0,
+            60
+          ],
+          "training": {
+            "mean_net": -0.2127585649571978,
+            "mean_max_drawdown": 0.21552701631209784,
+            "closed_trades": 80,
+            "profitable_sleeves": 0
+          },
+          "validation": {
+            "mean_net": -0.5503900981287905,
+            "mean_max_drawdown": 0.5503900981287905,
+            "closed_trades": 164,
+            "profitable_sleeves": 0
+          }
+        },
+        "order_block": {
+          "rule": [
+            "order_block"
+          ],
+          "settings": [
+            60,
+            60,
+            0.03
+          ],
+          "exit": [
+            3.0,
+            1.0,
+            60
+          ],
+          "training": {
+            "mean_net": -0.0092554637486999,
+            "mean_max_drawdown": 0.009255463748699913,
+            "closed_trades": 3,
+            "profitable_sleeves": 0
+          },
+          "validation": {
+            "mean_net": -0.07434004711992293,
+            "mean_max_drawdown": 0.07434004711992293,
+            "closed_trades": 14,
+            "profitable_sleeves": 0
+          }
+        }
+      }
+    }
+  },
+  "state": "interim",
+  "verification": [
+    "Synthetic tape verified all five signal interpretations and reset across sessions."
+  ]
+}
