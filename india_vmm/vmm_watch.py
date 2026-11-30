@@ -106,7 +106,7 @@ def main():
         sma = ln.get("sma200")
         gap = (ltp / sma - 1) if (sma and ltp) else None
         rows.append((t, q, ltp, sma, gap, ln.get("r12")))
-        if gap is not None and not pre:
+        if gap is not None and not pre and not vmm.MIX:  # mix rules do not sell on the 200-day line
             if gap < 0:
                 alert(f"below:{t}", f"India VMM: {t[:-3]} {ltp:.2f} is BELOW its 200-day line {sma:.2f}. "
                                     f"Likely sold at the next run if it closes there.")
@@ -118,7 +118,7 @@ def main():
 
     if pre:
         kc = state.get("keep_cut")
-        msg = [f"India VMM pre-market {today}",
+        msg = [f"India {'MIX' if vmm.MIX else 'VMM'} pre-market {today}" + (" - target 40% momentum top 5 / 40% NIFTYBEES / 20% GOLDBEES, monthly review, quarterly rebalance" if vmm.MIX else ""),
                f"Trading {'ON' if os.environ.get('TRADING_ENABLED', '').lower() == 'true' else 'OFF (dry run)'}; "
                f"market filter {'ON' if state.get('market_ok') else 'OFF (no new buys)'}; cash Rs {cash:,.0f}",
                f"Keep cut (12m): {kc * 100:.0f}%" if kc is not None else "Keep cut: n/a"]

@@ -28,6 +28,7 @@ except Exception:
     pass
 
 import rules  # noqa: E402
+import rules_mix  # noqa: E402
 import safety  # noqa: E402
 import data  # noqa: E402
 
@@ -36,6 +37,11 @@ STATE = os.path.join(OUT, "state.json")
 LAST_PLAN = os.path.join(OUT, "last_plan.json")
 REPORT = os.path.join(OUT, "report.md")
 LOG = os.path.join(OUT, "log.jsonl")
+# INDIA_STRATEGY: "vmm" = the original India VMM rules (default, unchanged); "mix" = 40% momentum top 5 /
+# 40% NIFTYBEES / 20% GOLDBEES (rules_mix.py). Set INDIA_STRATEGY=mix in the server .env to switch.
+STRATEGY = os.environ.get("INDIA_STRATEGY", "vmm").strip().lower()
+MIX = STRATEGY == "mix"
+BOT_PROTECTED = (rules.PROTECTED - set(rules_mix.ETFS)) if MIX else rules.PROTECTED
 
 
 def pd_date(d):
@@ -74,9 +80,9 @@ def notify(text):
 
 
 def write_report(plan_out, sig, ledger, placed):
-    lines = [f"# India VMM bot - {plan_out['run_date']} {plan_out['slot']} ({'LIVE' if plan_out['live'] else 'DRY RUN'})",
+    lines = [f"# India {'MIX' if MIX else 'VMM'} bot - {plan_out['run_date']} {plan_out['slot']} ({'LIVE' if plan_out['live'] else 'DRY RUN'})",
              f"Signals from close of {plan_out['session'][:10]}. Equity Rs {plan_out['equity']:,.0f}, cash Rs {plan_out['cash']:,.0f}.",
-             f"Market {sig['market']} {'above' if sig['market_ok'] else 'BELOW'} 200-day. Ranking: {rules.RANK_MODE}.", "",
+             f"Strategy: {STRATEGY}. " + (f"Momentum picks: {', '.join(sig.get('top', [])) or 'none'}." if MIX else f"Market {sig['market']} {'above' if sig['market_ok'] else 'BELOW'} 200-day. Ranking: {rules.RANK_MODE}."), "",
              "| Status | Action | Qty | Stock | Limit | Why |", "|---|---|---|---|---|---|"]
     for o in plan_out["orders"]:
         st = placed.get(o["ticker"], "PLANNED" if not plan_out["live"] else "NOT PLACED")
@@ -139,7 +145,7 @@ def reconcile(state, actual, open_syms):
         if actual.get(t, 0) > 0:
             ledger[t] = actual[t]
     ledger = {t: min(q, actual.get(t, 0)) for t, q in ledger.items()}
-    ledger = {t: q for t, q in ledger.items() if q > 0 and t not in rules.PROTECTED}
+    ledger = {t: q for t, q in ledger.items() if q > 0 and t not in BOT_PROTECTED}
     return ledger, still_pending
 
 
@@ -192,10 +198,10 @@ def main():
     if offline:
         closes, volumes = data.load_parquet(args.parquet)
     else:
-        tick = sorted(set(universe_hint) | set(ledger) | {rules.MARKET, rules.MARKET_FALLBACK})
+        tick = sorted(set(universe_hint) | set(ledger) | {rules.MARKET, rules.MARKET_FALLBACK} | set(rules_mix.ETFS))
         closes, volumes = data.load_yfinance(tick)
 
-    sig = rules.signals(closes, volumes)
+    sig = rules_mix.mix_signals(closes, volumes) if MIX else rules.signals(closes, volumes)
     if not offline:  # stop before trading on broken or old data (slot not marked: the backup slot retries)
         probs = safety.data_health(sig, ledger)
         if safety.stale(sig["date"], now.date()):
@@ -213,8 +219,14 @@ def main():
     budget = float(os.environ.get("INDIA_VMM_BUDGET_INR", "0") or 0)
     equity = min(total, budget) if budget > 0 else total
 
-    orders, notes = rules.plan(sig, ledger, equity=equity, cash=cash, open_syms=open_syms,
-                               protected=rules.PROTECTED)
+    mix_upd = {}
+    if MIX:
+        orders, notes, mix_upd = rules_mix.plan_mix(sig, ledger, equity=equity, cash=cash,
+                                                    today=sig["date"] if offline else now.date(), state=state,
+                                                    open_syms=open_syms, protected=BOT_PROTECTED)
+    else:
+        orders, notes = rules.plan(sig, ledger, equity=equity, cash=cash, open_syms=open_syms,
+                                   protected=rules.PROTECTED)
     try:  # stocks the AI drop judge sold recently are not bought back for a while
         from ai_judge import judge as _judge
         ai_blocked = _judge.blocked(os.path.join(OUT, "ai_blocks.json"), today)
@@ -287,11 +299,13 @@ def main():
         with open(LOG, "a") as f:
             f.write(json.dumps({**plan_out, "placed": placed, "ledger": ledger}, default=str) + "\n")
         if not offline:
-            head = f"India VMM {slot} {today} ({'LIVE' if live else 'DRY RUN'})"
+            head = f"India {'MIX' if MIX else 'VMM'} {slot} {today} ({'LIVE' if live else 'DRY RUN'})"
             body = "\n".join(f"{placed.get(o['ticker'], 'planned')}: {o['action']} {o['qty']} {o['symbol']} @ {o['limit']}"
                              for o in orders) or "no orders"
             notify(f"{head}\nequity Rs {equity:,.0f}, cash Rs {cash:,.0f}, market {'ON' if sig['market_ok'] else 'OFF'}\n{body}")
 
+    if live and broker is not None and mix_upd:
+        state.update(mix_upd)
     if not live or broker is None:
         print("\nDRY RUN: nothing placed." if broker is not None or not live else
               "\nlive mode needs the Kite broker, not --parquet. Nothing placed.")
