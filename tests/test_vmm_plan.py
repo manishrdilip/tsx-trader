@@ -40,9 +40,11 @@ def plan(monkeypatch, tmp_path):
         monkeypatch.setattr(p, "market_guard", lambda: list(guard or []))
         if state is not None:
             json.dump(state, open(tmp_path / "state.json", "w"))
-        def run(positions, cash):
+        def run(positions, cash, open_orders=None, buying_power=None):
             snap = {"positions": [{"symbol": t.replace(".TO", ""), "units": u} for t, u in positions.items()],
-                    "cash_cad": cash, "open_orders": []}
+                    "cash_cad": cash, "open_orders": open_orders or []}
+            if buying_power is not None:
+                snap["buying_power_cad"] = buying_power
             json.dump(snap, open(tmp_path / "snap.json", "w"))
             p.main(str(tmp_path / "snap.json"), str(tmp_path / "plan.json"))
             return json.load(open(tmp_path / "plan.json"))
@@ -235,3 +237,16 @@ def test_slow_quarterly_deposit_still_buys(plan):
     other = str((make_prices()[0].index[-1].month % 12) + 1)
     _, run = plan(env={"VMM_MODE": "slow", "VMM_MAX_SLOTS": "8", "VMM_REVIEW_MONTHS": other})
     assert buys(run({}, 2000))   # a deposit is invested even between reviews
+
+
+def test_open_buy_orders_count_in_equity_no_false_loss_halt(plan):
+    # morning: $350 in cash. afternoon: $240 sits in unfilled buy orders, buying power $110 -> not a loss
+    C, V = make_prices()
+    _, run = plan(prices=(C, V))
+    run({}, 350)
+    px = float(C["S29.TO"].iloc[-1])
+    q = int(240 / px)
+    out = run({}, 350, open_orders=[{"symbol": "S29", "action": "BUY", "units": q, "status": "OPEN"}],
+              buying_power=350 - q * px)
+    assert not any("LOSS HALT" in n for n in out["notes"])
+    assert abs(out["equity_cad"] - 350) < px + 1
