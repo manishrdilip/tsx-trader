@@ -216,7 +216,15 @@ def main(snap_path, out_path):
     cash_avail = float(snap.get("buying_power_cad") or snap["cash_cad"]) if open_syms else float(snap["cash_cad"])
     if BUDGET > 0:
         cash_avail = max(0.0, min(cash_avail, BUDGET - held_val))
-    equity = held_val + cash_avail
+    # Money in open BUY orders has left buying power but is not a position yet. Count it at the last close,
+    # otherwise an unfilled buy looks like a loss and trips a false LOSS HALT (RRSP, 30 Nov 2026: $108 vs $350).
+    open_buy_val = 0.0
+    for o in snap.get("open_orders", []):
+        if str(o.get("action", "")).upper().startswith("BUY"):
+            px = float(close.get(from_broker(o.get("symbol")), np.nan))
+            if px == px:
+                open_buy_val += float(o.get("units") or 0) * px
+    equity = held_val + cash_avail + open_buy_val
     order_cap = max(MAX_ORDER, MAX_ORDER_PCT * equity)
 
     orders, notes, sells = [], [], set()
@@ -323,7 +331,7 @@ def main(snap_path, out_path):
     elif guard:
         pass
     elif MODE == "slow" and not review and cash_avail < DEPOSIT_BUY_CAD:
-        notes.append("Slow mode: buys wait for the monthly review or a deposit")
+        notes.append("Slow mode: buys wait for the " + ("quarterly" if REVIEW_MONTHS else "monthly") + " review or a deposit")
     elif not xiu_ok:
         notes.append("XIU below its 200-day: no new momentum buys")
     elif mom_budget < MIN_MOM:
