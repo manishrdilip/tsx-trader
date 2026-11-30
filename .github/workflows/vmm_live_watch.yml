@@ -33,6 +33,9 @@ jobs:
       SNAPTRADE_CLIENT_ID: ${{ secrets.SNAPTRADE_CLIENT_ID }}
       SNAPTRADE_CONSUMER_KEY: ${{ secrets.SNAPTRADE_CONSUMER_KEY }}
       VMM_ACCOUNT_ID: ${{ vars.VMM_ACCOUNT_ID || secrets.VMM_ACCOUNT_ID }}
+      RRSP_ACCOUNT_ID: ${{ vars.VMM_RRSP_ACCOUNT_ID }}   # RRSP is watched too once this is set
+      TFSA_REVIEW_MONTHS: ${{ vars.VMM_TFSA_REVIEW_MONTHS || '1,4,7,10' }}
+      TFSA_MIN_HOLD_DAYS: ${{ vars.VMM_TFSA_MIN_HOLD_DAYS || '182' }}
       VMM_PROTECTED: ${{ vars.VMM_PROTECTED || 'XIU.TO,AIQ.TO,SPCX.TO,SPCX' }}
       GH_TOKEN: ${{ github.token }}
       # AI drop check (ai_judge): needs both keys; sells only when DRY_RUN=false and TRADING_ENABLED=true
@@ -70,8 +73,13 @@ jobs:
               break
             fi
             if [ "$hm" -ge 930 ]; then
-              node vmm_bot/broker.mjs snapshot /tmp/snap.json && python vmm_bot/live_watch.py /tmp/snap.json || echo "check failed, retrying next loop"
-              git add results/vmm_bot/alerts.json results/vmm_bot/ai_blocks.json results/vmm_bot/ai_judge 2>/dev/null || true   # missing file made git add exit 128 and kill the monitor
+              node vmm_bot/broker.mjs snapshot /tmp/snap.json && VMM_MODE=slow VMM_STATE_DIR=results/vmm_bot VMM_ACCT_LABEL=TFSA \
+                VMM_REVIEW_MONTHS="$TFSA_REVIEW_MONTHS" VMM_MIN_HOLD_DAYS="$TFSA_MIN_HOLD_DAYS" python vmm_bot/live_watch.py /tmp/snap.json || echo "TFSA check failed, retrying next loop"
+              if [ -n "$RRSP_ACCOUNT_ID" ]; then
+                VMM_ACCOUNT_ID="$RRSP_ACCOUNT_ID" node vmm_bot/broker.mjs snapshot /tmp/snap_rrsp.json && VMM_ACCOUNT_ID="$RRSP_ACCOUNT_ID" \
+                  VMM_MODE=daily VMM_STATE_DIR=results/vmm_bot_rrsp VMM_ACCT_LABEL=RRSP python vmm_bot/live_watch.py /tmp/snap_rrsp.json || echo "RRSP check failed, retrying next loop"
+              fi
+              for d in results/vmm_bot results/vmm_bot_rrsp; do for f in alerts.json ai_blocks.json ai_judge; do [ -e "$d/$f" ] && git add "$d/$f"; done; done; true   # only existing files (a missing file made git add exit 128)
               git diff --cached --quiet || { git commit -qm "VMM live monitor $(date -u +%F' '%H:%M)"; git pull -q --rebase --autostash origin main && git push -q || true; }
             fi
             # watchdog: start a missing bot run (bot's own guard prevents double trading)
@@ -79,7 +87,11 @@ jobs:
             for slot in AM PM; do
               if [ $slot = AM ]; then from=945; to=1425; else from=1450; to=1540; fi
               [ "$hm" -lt "$from" ] || [ "$hm" -ge "$to" ] && continue
-              done=$(python3 -c "import json;r=json.load(open('results/vmm_bot/state.json')).get('run_slots',{});print('yes' if r.get('date')=='$today' and '$slot' in r.get('slots',[]) else 'no')" 2>/dev/null || echo no)
+              done=yes   # every active account must have finished this slot (TFSA always; RRSP once its id is set)
+              for sd in results/vmm_bot $( [ -n "$RRSP_ACCOUNT_ID" ] && echo results/vmm_bot_rrsp ); do
+                d1=$(python3 -c "import json;r=json.load(open('$sd/state.json')).get('run_slots',{});print('yes' if r.get('date')=='$today' and '$slot' in r.get('slots',[]) else 'no')" 2>/dev/null || echo no)
+                [ "$d1" = yes ] || done=no
+              done
               [ "$done" = yes ] && continue
               running=$(gh run list -R "$GITHUB_REPOSITORY" -w vmm_bot.yml -s in_progress -L 1 --json databaseId -q 'length'; gh run list -R "$GITHUB_REPOSITORY" -w vmm_bot.yml -s queued -L 5 --json createdAt -q "[.[] | select((now - (.createdAt | fromdateiso8601)) < 1800)] | length")   # ignore ghost runs stuck in 'queued' >30 min
               case "$running" in *[1-9]*) echo "bot run already in progress"; continue;; esac
