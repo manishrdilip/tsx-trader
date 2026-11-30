@@ -115,6 +115,22 @@ class TestPlan(unittest.TestCase):
             cap = (M.MAX_ETF_ORDER_PCT if o["ticker"] in M.ETFS else M.MAX_STOCK_ORDER_PCT) * 1_000_000
             self.assertLessEqual(o["value"], cap + 1)
 
+    def test_small_account_skips_unaffordable_pick_and_invests(self):
+        sig = dict(self.sig); close = sig["close"].copy(); close["UP7.NS"] = 5000.0; sig["close"] = close  # 1 share > 8% slot
+        orders, notes, upd = M.plan_mix(sig, {}, equity=22_000, cash=22_000, today="2026-11-30",
+                                        state={"mix_transition": {"done_steps": 4, "last_step": "2026-11-01"}})
+        self.assertNotIn("UP7.NS", upd["mix_picks"])
+        self.assertIn("UP2.NS", upd["mix_picks"])   # next-ranked stock that fits
+        self.assertTrue(any("too expensive" in n for n in notes))
+        spent = sum(o["value"] for o in orders if o["action"] == "BUY")
+        self.assertGreater(spent, 0.75 * 22_000)    # most of the money invested, not idle
+
+    def test_tiny_positions_sold_in_steps_not_all_at_once(self):
+        sig = dict(self.sig); close = sig["close"].copy(); close["ONE.NS"] = 900.0; sig["close"] = close
+        ledger = {"ONE.NS": 3}
+        orders, _, upd = M.plan_mix(sig, ledger, 50_000, 0, "2026-11-30", {})
+        self.assertFalse(any(o["action"] == "SELL" and o["ticker"] == "ONE.NS" and o["qty"] == 3 for o in orders))
+
 
 if __name__ == "__main__":
     unittest.main()

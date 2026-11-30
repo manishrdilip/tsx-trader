@@ -42,7 +42,10 @@ MIN_HISTORY = 253
 REBAL_MONTHS = (1, 4, 7, 10)
 TRANSITION_STEPS = 4
 TRANSITION_DAYS = 7
-MIN_TRADE_INR = float(os.environ.get("INDIA_MIX_MIN_TRADE_INR", "500") or 500)  # skip dust orders
+MIN_TRADE_INR = float(os.environ.get("INDIA_MIX_MIN_TRADE_INR", "100") or 100)  # skip dust orders
+# Small accounts: a pick whose single share costs more than this x its rupee target cannot be bought in whole
+# shares; the next-ranked stock that fits is used instead (logged). Keeps the money invested as tested.
+AFFORD_X = float(os.environ.get("INDIA_MIX_AFFORD_X", "1.0") or 1.0)
 MAX_STOCK_ORDER_PCT = float(os.environ.get("INDIA_MIX_MAX_STOCK_ORDER_PCT", "0.15") or 0.15)
 MAX_ETF_ORDER_PCT = float(os.environ.get("INDIA_MIX_MAX_ETF_ORDER_PCT", "0.40") or 0.40)
 MAX_ORDERS_PER_RUN = int(float(os.environ.get("INDIA_VMM_MAX_ORDERS", "25") or 25))
@@ -94,7 +97,9 @@ def desired_shares(ledger, prices, targets, step_frac):
             out[s] = cur  # no price: leave as is
             continue
         tgt = targets.get(s, 0.0) / px
-        out[s] = max(0, int(math.floor(cur + step_frac * (tgt - cur))))
+        x = cur + step_frac * (tgt - cur)
+        # selling: round up (keep a share rather than sell a whole small position too early); buying: round down
+        out[s] = max(0, int(math.ceil(x - 1e-9) if tgt < cur else math.floor(x + 1e-9)))
     return out
 
 
@@ -112,9 +117,15 @@ def plan_mix(sig, ledger, equity, cash, today, state, open_syms=frozenset(), pro
     picks = list(state.get("mix_picks", []))
     review = state.get("mix_review_month") != month_key(today)
     if review or not picks:
+        slot_target = W_MOM * equity / N_MOM
+        ranked = list(sig.get("ranked", sig["top"]))
         new_top = list(sig["top"])
         keep = [s for s in picks if s in new_top]
-        picks = keep + [s for s in new_top if s not in keep][: N_MOM - len(keep)]
+        fits = [s for s in ranked if s not in keep and prices.get(s, np.inf) <= AFFORD_X * slot_target]
+        skipped = [s for s in new_top if s not in keep and s not in fits[: N_MOM - len(keep)] and prices.get(s, 0) > AFFORD_X * slot_target]
+        picks = keep + fits[: N_MOM - len(keep)]
+        if skipped:
+            notes.append(f"too expensive for an 8% slot (Rs {slot_target:,.0f}) in whole shares, next-ranked used instead: {', '.join(skipped)}")
         upd["mix_picks"] = picks
         upd["mix_review_month"] = month_key(today)
         notes.append(f"monthly review ({month_key(today)}): top {N_MOM} = {', '.join(picks) or 'none qualify'}")
