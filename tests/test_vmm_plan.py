@@ -27,6 +27,8 @@ def make_prices(n_stocks=30, crash=None, end=None):
 @pytest.fixture
 def plan(monkeypatch, tmp_path):
     def load(env=None, prices=None, state=None, guard=None):
+        for k in [k for k in os.environ if k.startswith("VMM_")]:  # workflow env must not leak into tests
+            monkeypatch.delenv(k, raising=False)
         for k, v in {"VMM_MODE": "daily", "VMM_MAX_SLOTS": "20", "VMM_ADOPT": "", "VMM_EXCLUDE": "",
                      "VMM_FUND_MAX_CAD": "0", "VMM_REVIEW_MONTHS": "", "VMM_STATE_DIR": str(tmp_path), "RUN_SLOT": "AM", **(env or {})}.items():
             monkeypatch.setenv(k, v)
