@@ -206,3 +206,30 @@ def test_index_mode_never_sells(plan):
                   prices=_with_park(), state={"ledger": {"VFV.TO": 4}})
     out = run({"VFV.TO": 4}, 0)
     assert not sells(out) and "VFV.TO" not in out["bot_ledger"]
+
+
+def test_slow_quarterly_no_review_outside_review_months(plan):
+    C, V = make_prices()
+    C["S29.TO"] = C["S29.TO"].iloc[::-1].values  # falling stock: sell signal
+    other = str((C.index[-1].month % 12) + 1)      # a month that is not the signal month
+    st = {"ledger": {"S29.TO": 10}, "entry": {"S29.TO": (TODAY - dt.timedelta(days=400)).isoformat()}}
+    _, run = plan(env={"VMM_MODE": "slow", "VMM_MAX_SLOTS": "8", "VMM_REVIEW_MONTHS": other}, prices=(C, V), state=st)
+    out = run({"S29.TO": 10}, 100)
+    assert "S29.TO" not in sells(out) and not buys(out)
+    assert any("no review today" in n for n in out["notes"])
+
+
+def test_slow_quarterly_reviews_in_review_month(plan):
+    C, V = make_prices()
+    C["S29.TO"] = C["S29.TO"].iloc[::-1].values
+    st = {"ledger": {"S29.TO": 10}, "entry": {"S29.TO": (TODAY - dt.timedelta(days=400)).isoformat()}}
+    _, run = plan(env={"VMM_MODE": "slow", "VMM_MAX_SLOTS": "8", "VMM_REVIEW_MONTHS": str(C.index[-1].month)},
+                  prices=(C, V), state=st)
+    out = run({"S29.TO": 10}, 100)
+    assert "S29.TO" in sells(out) and any("QUARTERLY REVIEW" in n for n in out["notes"])
+
+
+def test_slow_quarterly_deposit_still_buys(plan):
+    other = str((make_prices()[0].index[-1].month % 12) + 1)
+    _, run = plan(env={"VMM_MODE": "slow", "VMM_MAX_SLOTS": "8", "VMM_REVIEW_MONTHS": other})
+    assert buys(run({}, 2000))   # a deposit is invested even between reviews

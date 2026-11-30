@@ -29,11 +29,13 @@ FUND = re.compile(r"Fund|Pool|Portfolio|Class\b|Alternative|Bond|Yield|Savings|T
 SLOT_DOLLARS, MIN_SLOTS = 400.0, 5
 MAX_SLOTS = int(os.environ.get("VMM_MAX_SLOTS", "20"))
 # Mode: "daily" = sell rules every day (RRSP). "slow" = TFSA low-turnover: 200d/top-40% sells only at the first run
-# of each month and only after VMM_MIN_HOLD_DAYS held; 28% trail stays daily; buys at the monthly review or on a deposit.
+# of each review month (VMM_REVIEW_MONTHS, default every month) and only after VMM_MIN_HOLD_DAYS held; 28% trail stays daily; buys at the monthly review or on a deposit.
 # "index" = FHSA: no stock trading at all; every deposit is simply bought into VMM_PARK_TICKER and held.
 MODE = os.environ.get("VMM_MODE", "daily").strip().lower()
 MIN_HOLD_DAYS = int(os.environ.get("VMM_MIN_HOLD_DAYS", "91"))
 DEPOSIT_BUY_CAD = float(os.environ.get("VMM_DEPOSIT_BUY_CAD", "300"))
+# Slow mode review months, e.g. "1,4,7,10" = quarterly (TFSA, Nov 2026). Empty = every month.
+REVIEW_MONTHS = {int(m) for m in os.environ.get("VMM_REVIEW_MONTHS", "").replace(" ", "").split(",") if m.strip().isdigit()}
 MIN_MOM = float(os.environ.get("VMM_MIN_BUDGET", "0") or 0)  # 0 = always invest free cash (tested plan used 2000)
 BUY_LIMIT_UP, SELL_LIMIT_DN = 1.01, 0.97
 ADOPT = {t.strip().upper() for t in os.environ.get("VMM_ADOPT", "LCFS.TO,MSA.TO,TWM.TO").split(",") if t.strip()}  # manual holdings handed to the bot
@@ -247,10 +249,11 @@ def main(snap_path, out_path):
     blocks = {t: v for t, v in state.get("rebuy_blocks", {}).items()}
     today_s = dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).date()
     month_now = last.strftime("%Y-%m")
-    review = MODE != "slow" or state.get("last_review_month") != month_now
+    review = MODE != "slow" or (state.get("last_review_month") != month_now
+                                and (not REVIEW_MONTHS or last.month in REVIEW_MONTHS))
     entry = {t: state.get("entry", {}).get(t, today_s.isoformat()) for t in mom_held}
     if MODE == "slow":
-        notes.append("Slow mode: " + ("MONTHLY REVIEW today" if review else "no review today (only the 28% emergency sell)"))
+        notes.append("Slow mode: " + (("QUARTERLY" if REVIEW_MONTHS else "MONTHLY") + " REVIEW today" if review else "no review today (only the 28% emergency sell)"))
     # 1) sell rules for momentum holdings
     for t, u in (mom_held.items() if MODE != "index" else []):
         c, s, rr = close.get(t), sma.get(t), r12.get(t)

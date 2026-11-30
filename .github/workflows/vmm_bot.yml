@@ -43,10 +43,12 @@ jobs:
     env:
       ACCT: ${{ matrix.acct }}
       VMM_STATE_DIR: ${{ matrix.acct == 'rrsp' && 'results/vmm_bot_rrsp' || matrix.acct == 'fhsa' && 'results/vmm_bot_fhsa' || 'results/vmm_bot' }}
-      # TFSA = slow mode (monthly review, 3-month min hold, max 8 stocks) to keep trading low; RRSP = daily bot.
+      # TFSA = slow mode (quarterly review, 6-month min hold, max 8 stocks) to keep trading low; RRSP = daily bot.
       VMM_MODE: ${{ matrix.acct == 'rrsp' && 'daily' || matrix.acct == 'fhsa' && 'index' || 'slow' }}
       VMM_MAX_SLOTS: ${{ matrix.acct == 'rrsp' && '20' || '8' }}
-      VMM_MIN_HOLD_DAYS: ${{ vars.VMM_MIN_HOLD_DAYS || '91' }}
+      # TFSA trades less (Nov 2026): reviews only in Jan/Apr/Jul/Oct and a 6-month minimum hold. RRSP = daily bot.
+      VMM_REVIEW_MONTHS: ${{ matrix.acct == 'tfsa' && (vars.VMM_TFSA_REVIEW_MONTHS || '1,4,7,10') || '' }}
+      VMM_MIN_HOLD_DAYS: ${{ matrix.acct == 'tfsa' && (vars.VMM_TFSA_MIN_HOLD_DAYS || '182') || (vars.VMM_MIN_HOLD_DAYS || '91') }}
       SNAPTRADE_CLIENT_ID: ${{ secrets.SNAPTRADE_CLIENT_ID }}
       SNAPTRADE_CONSUMER_KEY: ${{ secrets.SNAPTRADE_CONSUMER_KEY }}
       VMM_ACCOUNT_ID: ${{ matrix.acct == 'rrsp' && vars.VMM_RRSP_ACCOUNT_ID || matrix.acct == 'fhsa' && vars.VMM_FHSA_ACCOUNT_ID || matrix.acct == 'tfsa' && (vars.VMM_ACCOUNT_ID || secrets.VMM_ACCOUNT_ID) || '' }}
