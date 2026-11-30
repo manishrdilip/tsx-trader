@@ -15,6 +15,14 @@ Usage: python plan.py snapshot.json orders.json
 """
 import json, math, os, re, sys, datetime as dt
 import numpy as np, pandas as pd, yfinance as yf
+from zoneinfo import ZoneInfo
+
+TORONTO = ZoneInfo("America/Toronto")
+
+
+def now_toronto():
+    """Toronto local time with daylight saving (was a fixed UTC-5, one hour off in summer)."""
+    return dt.datetime.now(TORONTO)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -49,7 +57,7 @@ PROTECTED = {t.strip().upper() for t in os.environ.get("VMM_PROTECTED", "XIU.TO,
 try:  # stocks sold by the AI drop check are not bought back for a while (<state dir>/ai_blocks.json)
     from ai_judge import judge as _judge
     AI_BLOCKED = _judge.blocked(os.path.join(STATE_DIR, "ai_blocks.json"),  # per account (TFSA / RRSP)
-                                dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).date().isoformat())
+                                now_toronto().date().isoformat())
 except Exception as _e:
     print("ai block list unreadable:", _e); AI_BLOCKED = set()
 EXCLUDE = EXCLUDE | AI_BLOCKED
@@ -101,7 +109,7 @@ def market_guard():
     try:
         x = yf.download(XIU, period="5d", interval="15m", auto_adjust=False, progress=False, threads=False, multi_level_index=False)["Close"].dropna()
         xd = yf.download(XIU, period="10d", interval="1d", auto_adjust=False, progress=False, threads=False, multi_level_index=False)["Close"].dropna()
-        today = dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).date()
+        today = now_toronto().date()
         prev = float(xd[xd.index.date < today].iloc[-1]); last = float(x.iloc[-1])
         chg = (last / prev - 1) * 100
         if chg <= -GUARD_XIU_DROP: why.append(f"XIU {chg:+.1f}% today")
@@ -157,7 +165,7 @@ def prices(tickers):
     V = pd.DataFrame({t: D[t]["Volume"] for t in lv})
     C = C.dropna(how="all")
     # use completed sessions only
-    today = dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).date()
+    today = now_toronto().date()
     C = C[C.index.date < today]
     return C, V.reindex(C.index)
 
@@ -187,7 +195,7 @@ def main(snap_path, out_path):
     held = ledger
     tick = sorted(set(universe()) | set(held) | {XIU} | ({FUND_TICKER} if FUND_TICKER else set()) | ({PARK_TICKER} if PARK_TICKER else set()))
     C, V = prices(tick)
-    today_d = dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).date()
+    today_d = now_toronto().date()
     if stale(C.index[-1].date(), today_d):
         raise SystemExit(f"STALE DATA: newest close is {C.index[-1].date()}, today {today_d}. No trading.")
     last = C.index[-1]
@@ -247,7 +255,7 @@ def main(snap_path, out_path):
         if t in old_peaks: cands_.append(float(old_peaks[t]))
         if cands_: peaks[t] = round(max(cands_), 4)
     blocks = {t: v for t, v in state.get("rebuy_blocks", {}).items()}
-    today_s = dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).date()
+    today_s = now_toronto().date()
     month_now = last.strftime("%Y-%m")
     review = MODE != "slow" or (state.get("last_review_month") != month_now
                                 and (not REVIEW_MONTHS or last.month in REVIEW_MONTHS))
@@ -361,7 +369,7 @@ def main(snap_path, out_path):
         f_units = actual.get(FUND_TICKER, 0)
         if FUND_TICKER and FUND_MAX > 0 and want and f_units > 0 and np.isfinite(fpx) \
                 and FUND_TICKER not in open_syms and not open_syms \
-                and state.get("fund_date") != dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).date().isoformat():
+                and state.get("fund_date") != now_toronto().date().isoformat():
             need = min(len(want), 5) * SLOT_DOLLARS - max(cash, 0)
             room = min(FUND_MAX - funded, f_units * fpx - FUND_KEEP, order_cap)
             raise_amt = min(need, room)
@@ -402,11 +410,11 @@ def main(snap_path, out_path):
             "budget_cad": BUDGET, "order_cap": round(order_cap, 2), "bot_ledger": ledger,
             "new_state": {"last_rebalance_month": month if rebalance else state.get("last_rebalance_month"),
                           "mom_share": share, "ledger": ledger,
-                          "last_run_date": dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).date().isoformat(),
-                          "run_slots": {"date": dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).date().isoformat(),
+                          "last_run_date": now_toronto().date().isoformat(),
+                          "run_slots": {"date": now_toronto().date().isoformat(),
                                         "slots": sorted(set((state.get("run_slots", {}).get("slots", [])
-                                                             if state.get("run_slots", {}).get("date") == dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).date().isoformat() else []) + [RUN_SLOT]))},
-                          "fund_date": (dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).date().isoformat() if fund_sold > 0 else state.get("fund_date")),
+                                                             if state.get("run_slots", {}).get("date") == now_toronto().date().isoformat() else []) + [RUN_SLOT]))},
+                          "fund_date": (now_toronto().date().isoformat() if fund_sold > 0 else state.get("fund_date")),
                           # keep peak + entry for sells too: if the sell does not fill (limit gapped past),
                           # the stock stays in the ledger and must keep its old high, so the 28% sell retries
                           # next run instead of restarting as a "new" holding. Sold stocks drop out on their own

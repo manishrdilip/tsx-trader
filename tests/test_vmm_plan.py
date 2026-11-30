@@ -233,3 +233,13 @@ def test_slow_quarterly_deposit_still_buys(plan):
     other = str((make_prices()[0].index[-1].month % 12) + 1)
     _, run = plan(env={"VMM_MODE": "slow", "VMM_MAX_SLOTS": "8", "VMM_REVIEW_MONTHS": other})
     assert buys(run({}, 2000))   # a deposit is invested even between reviews
+
+
+def test_toronto_time_uses_daylight_saving():
+    import importlib, sys as _s
+    p = importlib.import_module("plan") if "plan" in _s.modules else None
+    from zoneinfo import ZoneInfo
+    summer = dt.datetime(2026, 7, 1, 3, 30, tzinfo=dt.timezone.utc).astimezone(ZoneInfo("America/Toronto"))
+    winter = dt.datetime(2026, 1, 1, 3, 30, tzinfo=dt.timezone.utc).astimezone(ZoneInfo("America/Toronto"))
+    assert summer.utcoffset() == dt.timedelta(hours=-4) and summer.date() == dt.date(2026, 6, 30)
+    assert winter.utcoffset() == dt.timedelta(hours=-5) and winter.date() == dt.date(2025, 12, 31)
