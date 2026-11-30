@@ -1,0 +1,22 @@
+{
+  "last_rebalance_month": "2026-11",
+  "mom_share": 1.0,
+  "ledger": {},
+  "last_run_date": "2026-11-30",
+  "run_slots": {
+    "date": "2026-11-30",
+    "slots": [
+      "AM"
+    ]
+  },
+  "fund_date": null,
+  "peaks": {},
+  "rebuy_blocks": {},
+  "equity_hist": {
+    "2026-11-30": 0.0
+  },
+  "entry": {},
+  "last_review_month": "2026-11",
+  "funded_cad": 0.0,
+  "pending": {}
+}
