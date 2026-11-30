@@ -20,10 +20,23 @@ DROP = float(os.environ.get("DROP_ALERT_PCT", "8"))
 TRAIL = float(os.environ.get("VMM_TRAIL_PCT", "28") or 28)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROTECTED = {t.strip().upper() for t in os.environ.get("VMM_PROTECTED", "XIU.TO,AIQ.TO,SPCX.TO,SPCX").split(",") if t.strip()}
-SEEN = os.path.join(ROOT, "results", "vmm_bot", "alerts.json")
+# One account per call: VMM_STATE_DIR = results/vmm_bot (TFSA) or results/vmm_bot_rrsp (RRSP); VMM_ACCT_LABEL names it in alerts.
+STATE_DIR = os.path.join(ROOT, os.environ.get("VMM_STATE_DIR", os.path.join("results", "vmm_bot")))
+LABEL = os.environ.get("VMM_ACCT_LABEL", "").strip()
+REVIEW_MONTHS = os.environ.get("VMM_REVIEW_MONTHS", "").strip()
+MIN_HOLD = int(os.environ.get("VMM_MIN_HOLD_DAYS", "91") or 91)
+SEEN = os.path.join(STATE_DIR, "alerts.json")
+
+
+def review_word():
+    names = {"1": "Jan", "4": "Apr", "7": "Jul", "10": "Oct"}
+    if REVIEW_MONTHS:
+        return "quarterly review (first run of " + "/".join(names.get(m.strip(), m.strip()) for m in REVIEW_MONTHS.split(",")) + ")"
+    return "monthly review (first run of the month)"
 
 
 def push(title, msg, priority="high", tags="warning"):
+    title = f"[{LABEL}] {title}" if LABEL else title
     req = urllib.request.Request(f"https://ntfy.sh/{TOPIC}", data=msg.encode(), method="POST",
                                  headers={"Title": title, "Priority": priority, "Tags": tags})
     try:
@@ -38,7 +51,7 @@ def ai_check(t, last, snap, seen, now):
     try:
         sys.path.insert(0, ROOT)
         from ai_judge import judge
-        res = judge.check_holding(t, last, "XIU.TO", now.date(), seen, os.path.join(ROOT, "results", "vmm_bot"))
+        res = judge.check_holding(t, last, "XIU.TO", now.date(), seen, STATE_DIR)
     except Exception as e:
         print("ai check failed", t, e); return
     if not res:
@@ -47,7 +60,7 @@ def ai_check(t, last, snap, seen, now):
     head = f"{t} {det.get('stock_chg_pct')}% vs XIU {det.get('market_chg_pct')}% ({det.get('z')} sigma). {res['summary']}"
     if res["decision"] != "SELL":
         push(f"AI drop check: KEEP {t}", head + " No action: the bot keeps it under its normal rules.", "high", "mag"); return
-    judge.add_block(os.path.join(ROOT, "results", "vmm_bot", "ai_blocks.json"), t, now.date())
+    judge.add_block(os.path.join(STATE_DIR, "ai_blocks.json"), t, now.date())
     live = os.environ.get("DRY_RUN", "true").lower() == "false" and os.environ.get("TRADING_ENABLED", "").lower() == "true"
     pos = [p for p in snap.get("positions", []) if to_yahoo(p.get("symbol")) == t and (p.get("units") or 0) > 0]
     units = int(sum(float(p["units"]) for p in pos)) if pos else 0
@@ -109,7 +122,7 @@ def main(snap_path, test=False):
     seen = json.load(open(SEEN)) if os.path.exists(SEEN) else {}
     seen = {k: v for k, v in seen.items() if v == today}
     try:
-        peaks = json.load(open(os.path.join(ROOT, "results", "vmm_bot", "state.json"))).get("peaks", {})
+        peaks = json.load(open(os.path.join(STATE_DIR, "state.json"))).get("peaks", {})
     except Exception:
         peaks = {}
     for t in tickers:  # one ticker at a time: avoids yfinance cache locks; one bad ticker never stops the rest
@@ -134,7 +147,7 @@ def main(snap_path, test=False):
                 msg = f"Now {last:.2f} vs {prev:.2f} yesterday. Today the bot only sells if it closes below the 28% line" + (
                     f" ({trail_line:.2f})." if trail_line else ".")
                 if sma and last < sma:
-                    msg += f" It is below the 200d line ({sma:.2f}), so it sells at the next monthly review if still below."
+                    msg += f" It is below the 200d line ({sma:.2f}), so it sells at the next {review_word()} if still below."
             else:
                 msg = f"Now {last:.2f} vs {prev:.2f} yesterday. No action needed unless it closes below the sell line" + (
                     f" ({sma:.2f})." if sma else ".")
@@ -142,7 +155,7 @@ def main(snap_path, test=False):
             seen[t + ":drop"] = today
         if sma and last < sma and seen.get(t + ":line") != today:
             push(f"{t} below sell line", f"Now {last:.2f}, sell line {sma:.2f}. " + (
-                 "If still below at the monthly review (1st run of the month, held 91+ days), the bot sells then"
+                 f"If still below at the {review_word()} (held {MIN_HOLD}+ days), the bot sells then"
                  + (f"; it sells sooner only below the 28% line ({trail_line:.2f})." if trail_line else ".")
                  if slow else "If it CLOSES below, the bot sells at the next run."), "urgent", "rotating_light")
             seen[t + ":line"] = today
