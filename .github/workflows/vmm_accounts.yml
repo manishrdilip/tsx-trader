@@ -1,0 +1,19 @@
+# Read-only: lists the brokerage accounts connected to SnapTrade with their ids, so the RRSP id can be
+# copied into the repo variable VMM_RRSP_ACCOUNT_ID (Settings -> Secrets and variables -> Actions -> Variables).
+name: VMM list accounts
+on:
+  workflow_dispatch:
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-node@v4.1.0
+        with:
+          node-version: "20"
+      - run: npm install --no-audit --no-fund
+      - run: node vmm_bot/broker.mjs accounts
+        env:
+          SNAPTRADE_CLIENT_ID: ${{ secrets.SNAPTRADE_CLIENT_ID }}
+          SNAPTRADE_CONSUMER_KEY: ${{ secrets.SNAPTRADE_CONSUMER_KEY }}

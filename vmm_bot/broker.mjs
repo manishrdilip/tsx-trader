@@ -1,5 +1,6 @@
 // SnapTrade broker I/O for the VMM bot. Personal API key auth (no user secret needed).
 // Usage:
+//   node broker.mjs accounts                   -> list connected accounts and their ids (read only)
 //   node broker.mjs snapshot <out.json>        -> positions, cash, open orders of the pinned account
 //   node broker.mjs check <orders.json>        -> verify each symbol resolves to a quote (no trading)
 //   node broker.mjs execute <orders.json> <out.json>  -> place orders ONLY if DRY_RUN=false and TRADING_ENABLED=true
@@ -15,7 +16,7 @@ const MAX_ORDERS = Number(process.env.MAX_ORDERS_PER_RUN ?? "25");
 function die(msg) { console.error("FATAL: " + msg); process.exit(1); }
 if (!process.env.VMM_TEST) {
   if (!SNAPTRADE_CLIENT_ID || !SNAPTRADE_CONSUMER_KEY) die("SnapTrade secrets missing");
-  if (!VMM_ACCOUNT_ID) die("VMM_ACCOUNT_ID missing (pinned account)");
+  if (!VMM_ACCOUNT_ID && process.argv[2] !== "accounts") die("VMM_ACCOUNT_ID missing (pinned account)");
 }
 
 const st = new Snaptrade({ auth: SnaptradeAuth.personalApiKey({ clientId: SNAPTRADE_CLIENT_ID, consumerKey: SNAPTRADE_CONSUMER_KEY }) });
@@ -185,9 +186,20 @@ async function execute(file, out) {
   for (const r of results) console.log(`${r.status} ${r.action} ${r.units} ${r.broker_symbol} @ ${r.limit}${r.error ? " :: " + r.error : ""}`);
 }
 
+// List every connected account (name, type, last 4 digits, id) so the RRSP / FHSA ids can be copied into
+// the repo variables VMM_RRSP_ACCOUNT_ID / VMM_FHSA_ACCOUNT_ID. Read only.
+async function accounts() {
+  const r = await st.accountInformation.listUserAccounts();
+  for (const x of r.data || []) {
+    const n = String(x.number || "");
+    console.log(`${(x.name || "").padEnd(32)} type=${x.meta?.type || x.raw_type || "?"} number=...${n.slice(-4)} id=${x.id}`);
+  }
+}
+
 const [cmd, a, b] = process.argv.slice(2);
 if (!process.env.VMM_TEST) try {
-  if (cmd === "snapshot") await snapshot(a);
+  if (cmd === "accounts") await accounts();
+  else if (cmd === "snapshot") await snapshot(a);
   else if (cmd === "check") await check(a);
   else if (cmd === "execute") await execute(a, b);
   else die("unknown command");
