@@ -81,3 +81,22 @@ Runs on the India laptop / server (Zerodha needs the registered static IP), Mon-
 - `auto_trader.py monitor` skips the VMM bot's stocks (no GTT stop/target on them), so the two do not fight.
 
 After pulling this change, run the setup once more (laptop: `setup.ps1`; server: `sudo bash india_server/setup.sh`) to add the two new scheduled jobs.
+
+## India MIX strategy (INDIA_STRATEGY=mix) — added Nov 2026
+Off by default. The old VMM rules stay the default (`INDIA_STRATEGY=vmm`) so this change does nothing until the flag is set.
+
+**Why:** in the Nov 2026 test (NSE daily files 2006–2026, 922 delisted companies included, 1.8 billion random portfolios as a luck benchmark)
+the old India VMM rules never beat luck; this mix beat NIFTYBEES in every period and, in 1,000 damaged re-runs, beat it over 5 years 88% of the time.
+
+**Rules (rules_mix.py):**
+- Money split: 40% momentum (5 stocks, 8% each) / 40% NIFTYBEES / 20% GOLDBEES.
+- Momentum picks: NSE stocks with close ≥ Rs 50, 60-day median traded value ≥ Rs 5 crore, 1+ year of history; ranked by 12-month return; only return > 0 and close above the 200-day average; top 5.
+- Picks are reviewed once a month (first run of the month). A stock is sold only when it leaves the top 5. Winners are not trimmed.
+- The three parts are reset to 40/40/20 at the first run of Jan, Apr, Jul, Oct. Free cash always goes to the most underweight part.
+- No market filter (the tested mix had none). Order caps: 15% of the money per stock order, 40% per ETF order.
+- Switch-over: 4 weekly steps of about 25% each (old holdings sold, new targets bought as cash settles).
+- The AI drop check, loss halt, price check, stale-data stop and Telegram alerts work as before. The 200-day "below the line" watch alerts are off in mix mode (mix does not sell on that line).
+- Dry runs never save the mix state, so a dry run never uses up a switch-over step.
+
+**Turn on:** Actions → India server → `custom` → `sed -i '/^INDIA_STRATEGY=/d' .env && echo INDIA_STRATEGY=mix >> .env`, then `dry-run` to check the plan.
+**Roll back:** same with `INDIA_STRATEGY=vmm`.
