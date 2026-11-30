@@ -13,7 +13,9 @@ jobs:
         with:
           node-version: "20"
       - run: npm install --no-audit --no-fund
-      - run: node vmm_bot/broker.mjs accounts
+        working-directory: vmm_bot
+      - run: node broker.mjs accounts
+        working-directory: vmm_bot
         env:
           SNAPTRADE_CLIENT_ID: ${{ secrets.SNAPTRADE_CLIENT_ID }}
           SNAPTRADE_CONSUMER_KEY: ${{ secrets.SNAPTRADE_CONSUMER_KEY }}
