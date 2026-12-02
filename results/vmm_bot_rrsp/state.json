@@ -8,13 +8,15 @@
     "FTG.TO": 2,
     "SOIL.TO": 9,
     "BDT.TO": 1,
-    "MATR.TO": 1
+    "MATR.TO": 1,
+    "QTRH.TO": 1
   },
   "last_run_date": "2026-12-02",
   "run_slots": {
     "date": "2026-12-02",
     "slots": [
-      "AM"
+      "AM",
+      "PM"
     ]
   },
   "fund_date": null,
@@ -25,7 +27,8 @@
     "FTG.TO": 34.94,
     "SOIL.TO": 7.22,
     "BDT.TO": 81.21,
-    "MATR.TO": 18.64
+    "MATR.TO": 18.64,
+    "QTRH.TO": 2.33
   },
   "rebuy_blocks": {},
   "equity_hist": {
@@ -41,8 +44,9 @@
     "SOIL.TO": "2026-12-01",
     "BDT.TO": "2026-12-01",
     "MATR.TO": "2026-12-01",
+    "QTRH.TO": "2026-12-02",
     "BB.TO": "2026-12-02",
-    "QTRH.TO": "2026-12-02"
+    "CVVY.TO": "2026-12-02"
   },
   "last_review_month": "2026-12",
   "funded_cad": 0,
@@ -51,7 +55,7 @@
       "units": 1,
       "pre_units": 0
     },
-    "QTRH.TO": {
+    "CVVY.TO": {
       "units": 1,
       "pre_units": 0
     }

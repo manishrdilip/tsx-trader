@@ -1,10 +1,10 @@
 # VMM bot — 2026-12-02 (LIVE)
-Signals from close of 2026-12-01. Account equity $359.91, cash $18.54.
+Signals from close of 2026-12-01. Account equity $359.91, cash $16.21.
 XIU above 200-day: yes. Momentum share 100%.
 
 | Status | Action | Shares | Stock | Limit | Why |
 |---|---|---|---|---|---|
-| PENDING | BUY | 1 | QTRH.TO | 2.35 | rank 9, 12m 148%, sell line 2.10 |
+| PENDING | BUY | 1 | CVVY.TO | 1.76 | rank 24, 12m 87%, sell line 1.73 |
 
 | Holding | Close | Sell line (200d) | % above | 12m % | High | 28% line |
 |---|---|---|---|---|---|---|
@@ -15,5 +15,6 @@ XIU above 200-day: yes. Momentum share 100%.
 | SOIL.TO | 7.22 | 6.32 | 14.2 | 172 | 7.22 | 5.2 |
 | BDT.TO | 81.21 | 60.69 | 33.8 | 212 | 81.21 | 58.47 |
 | MATR.TO | 18.64 | 14.92 | 24.9 | 146 | 18.64 | 13.42 |
+| QTRH.TO | 2.33 | 2.1 | 11.1 | 148 | 2.33 | 1.68 |
 
 - Price check: BB.TO: BUY skipped, no broker quote
