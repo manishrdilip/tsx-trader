@@ -1,0 +1,33 @@
+# Edge Finder research run. Manual only. No broker secrets. Commits results to research/edge-finder.
+name: Edge Finder
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/edge-finder]
+    paths: [lab/edge_finder.py, .github/workflows/edge_finder.yml]
+concurrency:
+  group: edge-finder
+  cancel-in-progress: true
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/edge-finder
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q "yfinance>=0.2.61" "pandas>=2.0" "numpy>=1.24" tabulate
+      - run: python lab/edge_finder.py
+      - name: Commit results
+        run: |
+          git config user.name "edge-finder-bot"
+          git config user.email "edge-finder-bot@users.noreply.github.com"
+          git add results/edge_finder
+          git commit -m "Edge Finder results $(date -u +%F)" || echo "no changes"
+          git pull --rebase origin research/edge-finder || true
+          git push origin HEAD:research/edge-finder
