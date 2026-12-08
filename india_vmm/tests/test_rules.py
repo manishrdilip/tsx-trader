@@ -164,3 +164,31 @@ class RiskAdjRankTest(unittest.TestCase):
         self.assertIn("NOISY.NS", sig["ranked"])
         self.assertLess(sig["ranked"].index("SMOOTH.NS"), sig["ranked"].index("NOISY.NS"))
         self.assertGreater(sig["r12"]["NOISY.NS"], sig["r12"]["SMOOTH.NS"])
+
+
+class TestTopUp(unittest.TestCase):
+    """All slots full + idle cash -> held names are topped up to slot value."""
+
+    def _sig(self):
+        syms = [f"H{i}.NS" for i in range(10)]
+        return syms, {"close": pd.Series(100.0, index=syms), "sma200": pd.Series(50.0, index=syms),
+                      "r12": pd.Series(1.0, index=syms), "keep_cut": 0.1, "market_ok": True,
+                      "market": "NIFTYBEES.NS", "ranked": syms}
+
+    def test_topup_spends_cash(self):
+        syms, sig = self._sig()
+        ledger = {s: 10 for s in syms}  # Rs 1,000 each, equity 20,000 -> slot 2,000
+        orders, _ = rules.plan(sig, ledger, equity=20000, cash=10000, protected=frozenset())
+        buys = [o for o in orders if o["action"] == "BUY"]
+        self.assertEqual(len(buys), 10)
+        self.assertTrue(all(o["qty"] == 9 for o in buys))  # 9 x 101 fits under the 1,000 gap
+        self.assertLessEqual(sum(o["qty"] * o["limit"] for o in buys), 10000)
+
+    def test_topup_off(self):
+        syms, sig = self._sig()
+        rules.TOPUP = False
+        try:
+            orders, _ = rules.plan(sig, {s: 10 for s in syms}, equity=20000, cash=10000, protected=frozenset())
+        finally:
+            rules.TOPUP = True
+        self.assertEqual(orders, [])
