@@ -45,6 +45,7 @@ MIN_SLOT_INR = _env_float("INDIA_VMM_MIN_SLOT_INR", 10000)  # slots = equity // 
 MAX_ORDER_PCT = _env_float("INDIA_VMM_MAX_ORDER_PCT", 0.15)
 MAX_ORDERS_PER_RUN = int(_env_float("INDIA_VMM_MAX_ORDERS", 25))
 BUY_UP = 1.01
+TOPUP = os.environ.get("INDIA_VMM_TOPUP", "true").lower() != "false"  # add to held names up to slot value
 SELL_DN = 0.97
 TICK = 0.05
 PROTECTED = {MARKET, MARKET_FALLBACK} | {
@@ -202,7 +203,7 @@ def plan(sig, ledger, equity, cash, open_syms=frozenset(), protected=frozenset(P
         if sym in protected:
             continue
         if sym in held_after or sym in sells or sym in ledger:
-            continue  # already held by the bot: no add-ons
+            continue  # already held: new-name loop skips it (top-ups handled below)
         if sym in open_syms:
             notes.append(f"{sym}: buy skipped, an order is already open today (no duplicate)")
             continue
@@ -216,6 +217,25 @@ def plan(sig, ledger, equity, cash, open_syms=frozenset(), protected=frozenset(P
                              f"rank {sig['ranked'].index(sym) + 1}, 12m {float(r12[sym]) * 100:.0f}% (top 10%), close above 200d"))
         cash_left -= qty * limit
         open_slots -= 1
+
+    # Top-ups: once new names are bought, spend leftover cash bringing held names up to the
+    # slot value (smallest positions first), so new money never sits idle while all slots are full.
+    if TOPUP:
+        held = sorted((s for s in held_after if s not in protected and s not in open_syms
+                       and np.isfinite(close.get(s, np.nan))),
+                      key=lambda s: ledger[s] * float(close[s]))
+        for sym in held:
+            if len(orders) >= MAX_ORDERS_PER_RUN or cash_left <= 0:
+                break
+            px = float(close[sym])
+            limit = tick_up(px * BUY_UP)
+            gap = slot_value - ledger[sym] * px
+            qty = int(math.floor(min(gap, cash_left) / limit)) if limit > 0 else 0
+            if qty < 1:
+                continue
+            orders.append(_order("BUY", sym, qty, limit,
+                                 f"top-up to slot Rs {slot_value:.0f} (held {ledger[sym]}, close above 200d)"))
+            cash_left -= qty * limit
 
     notes.insert(0, f"slots {slots}, slot value Rs {slot_value:.0f}, cap {MAX_ORDER_PCT * 100:.0f}% = "
                     f"Rs {MAX_ORDER_PCT * equity:.0f}")
