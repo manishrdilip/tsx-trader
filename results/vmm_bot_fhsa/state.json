@@ -6,7 +6,8 @@
   "run_slots": {
     "date": "2026-12-09",
     "slots": [
-      "AM"
+      "AM",
+      "PM"
     ]
   },
   "fund_date": null,
