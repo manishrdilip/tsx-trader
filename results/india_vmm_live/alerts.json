@@ -1,7 +1,46 @@
 {
   "date": "2026-12-09",
-  "sent": [],
-  "seen_orders": {},
-  "log": [],
+  "sent": [
+    "order:2130517698168270848:COMPLETE",
+    "order:2130517698478649344:COMPLETE",
+    "order:2130517698646417408:COMPLETE",
+    "order:2130517698830966784:COMPLETE",
+    "order:2130517699204263936:COMPLETE",
+    "order:2130517699380420608:COMPLETE"
+  ],
+  "seen_orders": {
+    "2130517698168270848": "COMPLETE",
+    "2130517698478649344": "COMPLETE",
+    "2130517698646417408": "COMPLETE",
+    "2130517698830966784": "COMPLETE",
+    "2130517699204263936": "COMPLETE",
+    "2130517699380420608": "COMPLETE"
+  },
+  "log": [
+    {
+      "time": "09:50",
+      "text": "India VMM order COMPLETE: BUY 1 GCSL @ 890.55"
+    },
+    {
+      "time": "09:50",
+      "text": "India VMM order COMPLETE: BUY 1 SHREEJISPG @ 931.85"
+    },
+    {
+      "time": "09:50",
+      "text": "India VMM order COMPLETE: BUY 6 MBAPL @ 193.77"
+    },
+    {
+      "time": "09:50",
+      "text": "India VMM order COMPLETE: BUY 7 TFCILTD @ 176.8"
+    },
+    {
+      "time": "09:50",
+      "text": "India VMM order COMPLETE: BUY 13 SBC @ 73.40076923076923"
+    },
+    {
+      "time": "09:50",
+      "text": "India VMM order COMPLETE: BUY 2 CUPID @ 439.25"
+    }
+  ],
   "ai_seen": {}
 }
