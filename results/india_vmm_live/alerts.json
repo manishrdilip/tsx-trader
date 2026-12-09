@@ -6,7 +6,8 @@
     "order:2130517698646417408:COMPLETE",
     "order:2130517698830966784:COMPLETE",
     "order:2130517699204263936:COMPLETE",
-    "order:2130517699380420608:COMPLETE"
+    "order:2130517699380420608:COMPLETE",
+    "order:2130517698323460096:COMPLETE"
   ],
   "seen_orders": {
     "2130517698168270848": "COMPLETE",
@@ -14,7 +15,8 @@
     "2130517698646417408": "COMPLETE",
     "2130517698830966784": "COMPLETE",
     "2130517699204263936": "COMPLETE",
-    "2130517699380420608": "COMPLETE"
+    "2130517699380420608": "COMPLETE",
+    "2130517698323460096": "COMPLETE"
   },
   "log": [
     {
@@ -40,6 +42,10 @@
     {
       "time": "09:50",
       "text": "India VMM order COMPLETE: BUY 2 CUPID @ 439.25"
+    },
+    {
+      "time": "12:30",
+      "text": "India VMM order COMPLETE: BUY 1 SHILPAMED @ 905.3"
     }
   ],
   "ai_seen": {}
