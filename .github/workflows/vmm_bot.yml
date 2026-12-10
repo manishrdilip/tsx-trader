@@ -68,8 +68,8 @@ jobs:
       VMM_FUND_MAX_CAD: '0'  # HOLD: VEQT selling paused (was vars.VMM_FUND_MAX_CAD || '3500')
       VMM_PARK_TICKER: ${{ matrix.acct == 'rrsp' && 'VEQT.TO' || 'VFV.TO' }}  # TFSA + FHSA long-term holding = VFV
       VMM_FUND_KEEP_CAD: ${{ vars.VMM_FUND_KEEP_CAD || '0' }}
-      # Calm filter: RRSP only, off until repo variable VMM_RRSP_CALM=true (set after delisted recheck + shadow books).
-      VMM_CALM: ${{ matrix.acct == 'rrsp' && (vars.VMM_RRSP_CALM || 'false') || 'false' }}
+      # Calm filter: RRSP only. ON since 10 Dec 2026 (EODHD delisted recheck PASS: 14.7% vs 5.9% CAGR). Kill switch: repo variable VMM_RRSP_CALM=false.
+      VMM_CALM: ${{ matrix.acct == 'rrsp' && (vars.VMM_RRSP_CALM || 'true') || 'false' }}
       VMM_TRAIL_PCT: ${{ vars.VMM_TRAIL_PCT || '28' }}
       VMM_REBUY_DROP_PCT: ${{ vars.VMM_REBUY_DROP_PCT || '100' }}  # 100 = never buy back a stock sold by the 28% rule (tested 18 Nov 2026)
       VMM_PROTECTED: ${{ vars.VMM_PROTECTED || 'XIU.TO,AIQ.TO,SPCX.TO,SPCX' }}
