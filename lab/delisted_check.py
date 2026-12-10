@@ -27,11 +27,14 @@ def eod(code):
         try:
             r = requests.get(f"{B}/eod/{code}.TO", params={"api_token": KEY, "fmt": "json", "from": "2005-01-01"}, timeout=60)
             j = r.json()
+            if not isinstance(j, list) and code in ("RY", "XIU", "TD"):
+                print("EODHD reply for", code, str(j)[:300])
             if isinstance(j, list) and j:
                 d = pd.DataFrame(j); d.index = pd.to_datetime(d.date)
                 return code, d.adjusted_close.astype(float), d.volume.astype(float)
             return code, None, None
-        except Exception:
+        except Exception as e:
+            if code in ("RY", "XIU"): print("fetch error", code, e)
             time.sleep(2)
     return code, None, None
 
@@ -42,6 +45,8 @@ def load():
     with ThreadPoolExecutor(8) as ex:
         for code, c, v in ex.map(eod, codes):
             if c is not None and len(c) > 300: C[code + ".TO"] = c; V[code + ".TO"] = v
+    print("series loaded:", len(C), "| XIU loaded:", "XIU.TO" in C)
+    if len(C) < 100 or "XIU.TO" not in C: raise SystemExit("Too little EODHD data loaded - check key/plan")
     C = pd.DataFrame(C).sort_index(); V = pd.DataFrame(V).reindex(C.index)
     return C["2005":], V["2005":]
 
