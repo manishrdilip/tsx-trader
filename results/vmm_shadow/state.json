@@ -25,6 +25,13 @@
    "QTRH.TO",
    "MATR.TO",
    "GUD.TO"
+  ],
+  "calm_park": [
+   "BDT.TO",
+   "TOT.TO",
+   "QTRH.TO",
+   "MATR.TO",
+   "GUD.TO"
   ]
  },
  "signal_month": "2026-12",
@@ -51,6 +58,13 @@
      10000.0
     ]
    ],
+   "value": 10000.0
+  },
+  "calm_park": {
+   "cash": 10000.0,
+   "pos": {},
+   "log": [],
+   "hist": [],
    "value": 10000.0
   }
  }

@@ -53,8 +53,12 @@ def signals(C, V):
     calm = picks[(vol.rank(pct=True) <= .5) & (rmom.rank(pct=True) > .5)]
     return list(picks.index), list(calm.index)
 
-def book_step(b, C, buy_list):
+def book_step(b, C, buy_list, park=False):
     px = C.iloc[-1]; s200 = C.iloc[-200:].mean()
+    x = float(px["XIU.TO"])
+    if park and b.get("xiu_last") and not np.isnan(x):   # idle cash rides XIU (backtest: +3 pts/yr, deeper drawdown)
+        b["cash"] *= x / b["xiu_last"]
+    b["xiu_last"] = x
     for t in list(b["pos"]):
         p = px.get(t)
         if p is None or np.isnan(p): continue
@@ -77,17 +81,19 @@ def book_step(b, C, buy_list):
 def main():
     st = json.load(open(STATE)) if os.path.exists(STATE) else {
         "started": None, "last_date": None, "pending": {"live": [], "calm": []}, "signal_month": None,
-        "books": {k: {"cash": START_CASH, "pos": {}, "log": [], "hist": [], "value": START_CASH} for k in ("live", "calm")}}
+        "books": {k: {"cash": START_CASH, "pos": {}, "log": [], "hist": [], "value": START_CASH} for k in ("live", "calm", "calm_park")}}
     C, V = load_prices()
     last = str(C.index[-1].date())
     if st["last_date"] == last: print("already ran for", last); return
     st["started"] = st["started"] or last
-    for k in ("live", "calm"): book_step(st["books"][k], C, st["pending"][k])
-    st["pending"] = {"live": [], "calm": []}
+    st["books"].setdefault("calm_park", {"cash": START_CASH, "pos": {}, "log": [], "hist": [], "value": START_CASH})
+    st["pending"].setdefault("calm_park", st["pending"].get("calm", []))
+    for k in ("live", "calm", "calm_park"): book_step(st["books"][k], C, st["pending"][k], park=(k == "calm_park"))
+    st["pending"] = {"live": [], "calm": [], "calm_park": []}
     nxt = C.index[-1] + pd.offsets.BDay(1)
     if nxt.month != C.index[-1].month or st["signal_month"] is None:   # month-end (or first run): new signals
         live, calm = signals(C, V)
-        st["pending"] = {"live": live, "calm": calm}; st["signal_month"] = last[:7]
+        st["pending"] = {"live": live, "calm": calm, "calm_park": calm}; st["signal_month"] = last[:7]
     st["last_date"] = last
     json.dump(st, open(STATE, "w"), indent=1)
     L = [f"# VMM shadow books (paper only) - {last}", f"Started {st['started']} with ${START_CASH:,.0f} each.", "",
