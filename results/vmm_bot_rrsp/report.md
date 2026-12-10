@@ -1,11 +1,8 @@
 # VMM bot — 2026-12-10 (LIVE)
-Signals from close of 2026-12-09. Account equity $371.13, cash $16.21.
+Signals from close of 2026-12-09. Account equity $371.14, cash $1.71.
 XIU above 200-day: yes. Momentum share 100%.
 
-| Status | Action | Shares | Stock | Limit | Why |
-|---|---|---|---|---|---|
-| PENDING | BUY | 1 | GUD.TO | 12.86 | rank 6, 12m 114%, sell line 9.36 |
-| PENDING | BUY | 1 | CVVY.TO | 1.8 | rank 7, 12m 98%, sell line 1.75 |
+No orders today.
 
 | Holding | Close | Sell line (200d) | % above | 12m % | High | 28% line |
 |---|---|---|---|---|---|---|
@@ -17,4 +14,7 @@ XIU above 200-day: yes. Momentum share 100%.
 | BDT.TO | 81.02 | 62.2 | 30.3 | 199 | 84.19 | 60.62 |
 | MATR.TO | 18.66 | 15.22 | 22.6 | 144 | 19.05 | 13.72 |
 | QTRH.TO | 2.29 | 2.14 | 7.2 | 146 | 2.33 | 1.68 |
+| GUD.TO | 12.73 | 9.36 | 36.0 | 114 | 12.73 | 9.17 |
+| CVVY.TO | 1.78 | 1.75 | 1.5 | 98 | 1.78 | 1.28 |
 
+- GUARD MODE: VIX jumped 22% -> no new buys, no VEQT selling (sell rules still active)

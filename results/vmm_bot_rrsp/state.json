@@ -1,6 +1,6 @@
 {
   "last_rebalance_month": "2026-12",
-  "mom_share": 1,
+  "mom_share": 1.0,
   "ledger": {
     "DRX.TO": 2,
     "MDP.TO": 8,
@@ -9,13 +9,16 @@
     "SOIL.TO": 9,
     "BDT.TO": 1,
     "MATR.TO": 1,
-    "QTRH.TO": 1
+    "QTRH.TO": 1,
+    "GUD.TO": 1,
+    "CVVY.TO": 1
   },
   "last_run_date": "2026-12-10",
   "run_slots": {
     "date": "2026-12-10",
     "slots": [
-      "AM"
+      "AM",
+      "PM"
     ]
   },
   "fund_date": null,
@@ -27,7 +30,9 @@
     "SOIL.TO": 8.35,
     "BDT.TO": 84.19,
     "MATR.TO": 19.05,
-    "QTRH.TO": 2.33
+    "QTRH.TO": 2.33,
+    "GUD.TO": 12.73,
+    "CVVY.TO": 1.78
   },
   "rebuy_blocks": {},
   "equity_hist": {
@@ -39,7 +44,7 @@
     "2026-12-07": 370,
     "2026-12-08": 361.74,
     "2026-12-09": 361.14,
-    "2026-12-10": 371.13
+    "2026-12-10": 371.14
   },
   "entry": {
     "DRX.TO": "2026-11-30",
@@ -54,15 +59,6 @@
     "CVVY.TO": "2026-12-10"
   },
   "last_review_month": "2026-12",
-  "funded_cad": 0,
-  "pending": {
-    "GUD.TO": {
-      "units": 1,
-      "pre_units": 0
-    },
-    "CVVY.TO": {
-      "units": 1,
-      "pre_units": 0
-    }
-  }
+  "funded_cad": 0.0,
+  "pending": {}
 }
