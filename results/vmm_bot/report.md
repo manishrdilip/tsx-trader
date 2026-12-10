@@ -14,5 +14,5 @@ No orders today.
 | BDT.TO | 81.02 | 62.2 | 30.3 | 199 | 84.19 | 60.62 |
 | QTRH.TO | 2.29 | 2.14 | 7.2 | 146 | 2.33 | 1.68 |
 
+- GUARD MODE: VIX jumped 22% -> no new buys, no VEQT selling (sell rules still active)
 - Slow mode: no review today (only the 28% emergency sell)
-- Slow mode: buys wait for the quarterly review or a deposit
