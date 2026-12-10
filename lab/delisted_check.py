@@ -47,7 +47,8 @@ def load():
             if c is not None and len(c) > 300: C[code + ".TO"] = c; V[code + ".TO"] = v
     print("series loaded:", len(C), "| XIU loaded:", "XIU.TO" in C)
     if len(C) < 100 or "XIU.TO" not in C: raise SystemExit("Too little EODHD data loaded - check key/plan")
-    C = pd.DataFrame(C).sort_index(); V = pd.DataFrame(V).reindex(C.index)
+    C = pd.DataFrame(C).sort_index(); C = C[C["XIU.TO"].notna()]   # trading days only (some series carry odd dates)
+    V = pd.DataFrame(V).reindex(C.index)
     return C["2005":], V["2005":]
 
 def picks(C, V):
