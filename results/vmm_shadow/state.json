@@ -1,0 +1,57 @@
+{
+ "started": "2026-12-09",
+ "last_date": "2026-12-09",
+ "pending": {
+  "live": [
+   "FTG.TO",
+   "DRX.TO",
+   "BDT.TO",
+   "SOIL.TO",
+   "TOT.TO",
+   "BB.TO",
+   "LGD.TO",
+   "QTRH.TO",
+   "MATR.TO",
+   "MAL.TO",
+   "GTE.TO",
+   "GUD.TO",
+   "ARG.TO",
+   "XLY.TO",
+   "HLF.TO"
+  ],
+  "calm": [
+   "BDT.TO",
+   "TOT.TO",
+   "QTRH.TO",
+   "MATR.TO",
+   "GUD.TO"
+  ]
+ },
+ "signal_month": "2026-12",
+ "books": {
+  "live": {
+   "cash": 10000.0,
+   "pos": {},
+   "log": [],
+   "hist": [
+    [
+     "2026-12-09",
+     10000.0
+    ]
+   ],
+   "value": 10000.0
+  },
+  "calm": {
+   "cash": 10000.0,
+   "pos": {},
+   "log": [],
+   "hist": [
+    [
+     "2026-12-09",
+     10000.0
+    ]
+   ],
+   "value": 10000.0
+  }
+ }
+}
