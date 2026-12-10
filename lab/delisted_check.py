@@ -58,6 +58,9 @@ def picks(C, V):
     cov = R.rolling(252).cov(xr); beta = cov.div(xr.rolling(252).var(), axis=0)
     res = R.sub(beta.mul(xr, axis=0)); rmom = res.rolling(231).sum().shift(21) / res.rolling(231).std().shift(21)
     me = S.index.to_series().groupby(S.index.to_period("M")).last().values
+    print("dates", S.index.min(), S.index.max(), "rows", len(S), "| XIU non-null", int(xiu.notna().sum()),
+          "| median history per stock", int(S.notna().sum().median()))
+    print("sample month-ends XIU>200d:", int(sum(bool(xiu[pd.Timestamp(d)] > x200[pd.Timestamp(d)]) for d in me)))
     out = {}
     for d in me:
         d = pd.Timestamp(d)
