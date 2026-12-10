@@ -250,3 +250,22 @@ def test_open_buy_orders_count_in_equity_no_false_loss_halt(plan):
               buying_power=350 - q * px)
     assert not any("LOSS HALT" in n for n in out["notes"])
     assert abs(out["equity_cad"] - 350) < px + 1
+
+
+def test_calm_filter_keeps_calm_strong_names():
+    import numpy as np, pandas as pd, importlib, sys, os
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "vmm_bot"))
+    import plan
+    rng = np.random.default_rng(0); n = 300
+    idx = pd.bdate_range("2024-01-01", periods=n)
+    x = 100 * np.cumprod(1 + rng.normal(0.0003, 0.01, n))
+    cols = {"XIU.TO": x}
+    for i in range(8):
+        noise = 0.005 if i < 4 else 0.04
+        cols[f"S{i}.TO"] = 50 * np.cumprod(1 + rng.normal(0.002, noise, n))
+    C = pd.DataFrame(cols, index=idx)
+    ranked = pd.Series(np.arange(8, 0, -1), index=[f"S{i}.TO" for i in range(8)], dtype=float)
+    out = plan.calm_filter(C, ranked)
+    assert 0 < len(out) <= 4
+    assert all(t in {"S0.TO", "S1.TO", "S2.TO", "S3.TO"} for t in out.index)
+    assert list(out.index) == [t for t in ranked.index if t in out.index]

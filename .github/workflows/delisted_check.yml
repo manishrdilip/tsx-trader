@@ -1,0 +1,24 @@
+name: Calm-momentum delisted recheck (EODHD)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-python@v5.3.0
+        with:
+          python-version: "3.11"
+      - run: pip install pandas numpy requests tabulate
+      - run: python lab/delisted_check.py
+        env:
+          EODHD_API_KEY: ${{ secrets.EODHD_API_KEY }}
+      - name: Commit report
+        run: |
+          git config user.name "vmm-lab"; git config user.email "vmm-bot@users.noreply.github.com"
+          git add results/delisted_check
+          git diff --cached --quiet || git commit -m "Delisted recheck $(date -u +%F)"
+          git pull --rebase --autostash && git push

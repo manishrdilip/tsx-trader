@@ -71,6 +71,26 @@ LOSS_HALT_PCT = float(os.environ.get("VMM_LOSS_HALT_PCT", "15"))  # account down
 STALE_BDAYS = int(os.environ.get("VMM_STALE_BDAYS", "2"))  # newest close older than this many business days -> no trading
 
 
+# Calm filter (tested 9 Dec 2026, Stock doc vmm-calm-portfolio-backtest / vmm-slots-parking-ranking-test):
+# keep only buy candidates whose 60d volatility is in the calmer half of the candidates AND whose residual
+# momentum (vs XIU, beta-adjusted, 12-1 month, scaled by residual vol) is in the top half. Off unless VMM_CALM=true.
+CALM = os.environ.get("VMM_CALM", "false").strip().lower() == "true"
+
+
+def calm_filter(C, ranked, xiu="XIU.TO"):
+    """Return the ranked Series filtered to calm + strong-residual names (order kept)."""
+    if len(ranked) < 4:
+        return ranked
+    R = C[list(ranked.index)].pct_change(fill_method=None).iloc[-252:]
+    X = C[xiu].pct_change().iloc[-252:]
+    beta = R.apply(lambda s: s.cov(X) / X.var())
+    res = R - np.outer(X.values, beta.values)
+    rmom = res.iloc[:-21].sum() / res.iloc[:-21].std()
+    vol = R.iloc[-60:].std()
+    keep = (vol.rank(pct=True) <= .5) & (rmom.rank(pct=True) > .5)
+    return ranked[keep.reindex(ranked.index).fillna(False).astype(bool)]
+
+
 def stale(last_date, today):
     """True when the newest close is too old (e.g. Yahoo stopped updating)."""
     return int(np.busday_count(last_date, today)) > STALE_BDAYS
@@ -207,6 +227,9 @@ def main(snap_path, out_path):
     r = r12[elig].dropna()
     top10, top40 = r.quantile(0.9), r.quantile(0.6)
     ranked = r[(r >= top10) & (close[r.index] > sma[r.index])].sort_values(ascending=False)
+    if CALM:
+        n0 = len(ranked); ranked = calm_filter(C, ranked)
+        print(f"calm filter on: {n0} -> {len(ranked)} buy candidates")
 
     mom_held = {t: u for t, u in held.items() if t != XIU}
     value = {t: u * float(close.get(t, np.nan)) for t, u in held.items()}
