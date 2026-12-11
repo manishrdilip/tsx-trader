@@ -138,7 +138,13 @@ jobs:
           git config user.email "vmm-bot@users.noreply.github.com"
           git add "$VMM_STATE_DIR" || true
           git diff --cached --quiet || git commit -m "VMM bot $ACCT $(date -u +%F)"
-          git pull --rebase --autostash && git push
+          # the live monitor also pushes to main every few minutes: retry so this account's state (ledger,
+          # entry dates for the hold rule, 28% trail highs, pending orders) is never lost to a push race
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash && git push && exit 0
+            echo "push attempt $i failed, retrying"; sleep $((i * 5))
+          done
+          echo "::error::state commit could not be pushed after 5 attempts"; exit 1
       - name: Phone alert if the run failed
         if: failure()
         run: |
