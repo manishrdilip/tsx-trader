@@ -1,11 +1,32 @@
-# VMM shadow books (paper only) - 2026-12-09
+# VMM shadow books (paper only) - 2026-12-10
 Started 2026-12-09 with $10,000 each.
 
 | Book | Value | Return | Positions |
 |---|---|---|---|
-| live | $10,000 | +0.0% | - |
-| calm | $10,000 | +0.0% | - |
+| live | $9,950 | -0.5% | BB.TO, BDT.TO, DRX.TO, FTG.TO, LGD.TO, MAL.TO, MATR.TO, QTRH.TO, SOIL.TO, TOT.TO |
+| calm | $9,975 | -0.2% | BDT.TO, GUD.TO, MATR.TO, QTRH.TO, TOT.TO |
+| calm_park | $9,975 | -0.2% | BDT.TO, GUD.TO, MATR.TO, QTRH.TO, TOT.TO |
 
-Pending buys next run: live FTG.TO, DRX.TO, BDT.TO, SOIL.TO, TOT.TO, BB.TO, LGD.TO, QTRH.TO, MATR.TO, MAL.TO | calm BDT.TO, TOT.TO, QTRH.TO, MATR.TO, GUD.TO
+Pending buys next run: live - | calm -
 
 ## Recent trades
+- live: 2026-12-10 BUY FTG.TO @ 34.76
+- live: 2026-12-10 BUY DRX.TO @ 26.00
+- live: 2026-12-10 BUY BDT.TO @ 77.46
+- live: 2026-12-10 BUY SOIL.TO @ 8.20
+- live: 2026-12-10 BUY TOT.TO @ 37.52
+- live: 2026-12-10 BUY BB.TO @ 15.29
+- live: 2026-12-10 BUY LGD.TO @ 1.92
+- live: 2026-12-10 BUY QTRH.TO @ 2.26
+- live: 2026-12-10 BUY MATR.TO @ 18.00
+- live: 2026-12-10 BUY MAL.TO @ 37.51
+- calm: 2026-12-10 BUY BDT.TO @ 77.46
+- calm: 2026-12-10 BUY TOT.TO @ 37.52
+- calm: 2026-12-10 BUY QTRH.TO @ 2.26
+- calm: 2026-12-10 BUY MATR.TO @ 18.00
+- calm: 2026-12-10 BUY GUD.TO @ 12.65
+- calm_park: 2026-12-10 BUY BDT.TO @ 77.46
+- calm_park: 2026-12-10 BUY TOT.TO @ 37.52
+- calm_park: 2026-12-10 BUY QTRH.TO @ 2.26
+- calm_park: 2026-12-10 BUY MATR.TO @ 18.00
+- calm_park: 2026-12-10 BUY GUD.TO @ 12.65
