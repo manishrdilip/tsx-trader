@@ -1,15 +1,21 @@
 {
   "date": "2026-12-11",
   "sent": [
-    "order:2131242362473590784:COMPLETE"
+    "order:2131242362473590784:COMPLETE",
+    "order:2131242362683301888:COMPLETE"
   ],
   "seen_orders": {
-    "2131242362473590784": "COMPLETE"
+    "2131242362473590784": "COMPLETE",
+    "2131242362683301888": "COMPLETE"
   },
   "log": [
     {
       "time": "09:50",
       "text": "India VMM order COMPLETE: BUY 4 INDSWFTLAB @ 334.5375"
+    },
+    {
+      "time": "10:00",
+      "text": "India VMM order COMPLETE: BUY 3 NRL @ 204.85"
     }
   ],
   "ai_seen": {}
