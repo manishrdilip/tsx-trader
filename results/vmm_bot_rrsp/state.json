@@ -1,6 +1,6 @@
 {
   "last_rebalance_month": "2026-12",
-  "mom_share": 1,
+  "mom_share": 1.0,
   "ledger": {
     "DRX.TO": 2,
     "MDP.TO": 8,
@@ -17,12 +17,13 @@
   "run_slots": {
     "date": "2026-12-11",
     "slots": [
-      "AM"
+      "AM",
+      "PM"
     ]
   },
   "fund_date": null,
   "peaks": {
-    "DRX.TO": 26,
+    "DRX.TO": 26.0,
     "MDP.TO": 7.23,
     "LGD.TO": 2.14,
     "FTG.TO": 36.71,
@@ -58,6 +59,6 @@
     "CVVY.TO": "2026-12-10"
   },
   "last_review_month": "2026-12",
-  "funded_cad": 0,
+  "funded_cad": 0.0,
   "pending": {}
 }
