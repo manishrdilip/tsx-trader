@@ -158,17 +158,18 @@ def plan_mix(sig, ledger, equity, cash, today, state, open_syms=frozenset(), pro
             px = prices.get(s, np.nan)
             cur = int(ledger.get(s, 0))
             tgt_sh = int(math.floor(targets.get(s, 0.0) / px)) if px == px and px > 0 else cur
-            if s in dropped and review:
-                desired[s] = 0  # left the top 5 at the review
+            if s in dropped:
+                desired[s] = 0  # not a current pick (left the top 5, or a switch-over leftover)
             elif quarter:
                 desired[s] = tgt_sh  # full rebalance
             else:
                 desired[s] = max(cur, tgt_sh) if s in targets else cur  # only top up, never trim winners
-        sell_today = review
+        sell_today = review or any(int(ledger.get(s, 0)) > 0 and s not in protected for s in dropped)
         upd["mix_desired"] = desired
 
     orders = []
     # sells (only on step / review days), never protected, never with an open order
+    blocked = []
     if sell_today:
         for s, cur in sorted(ledger.items()):
             want = int(desired.get(s, cur))
@@ -176,16 +177,24 @@ def plan_mix(sig, ledger, equity, cash, today, state, open_syms=frozenset(), pro
                 continue
             if s in open_syms:
                 notes.append(f"{s}: sell skipped, an order is already open today")
+                blocked.append(s)
                 continue
             px = prices.get(s, np.nan)
             if not (px == px and px > 0):
                 notes.append(f"{s}: no price, sell skipped")
+                blocked.append(s)
                 continue
             qty = cur - want
             if qty * px < MIN_TRADE_INR and want > 0:
                 continue
             why = "left the top 5" if want == 0 and s not in ETFS else "toward 40/40/20 target"
             orders.append(_order("SELL", s, qty, tick_down(px * SELL_DN), why))
+
+    # a switch-over step only counts when all of its sells were sent; otherwise retry next run
+    if blocked and "mix_transition" in upd:
+        upd.pop("mix_transition")
+        upd.pop("mix_desired", None)
+        notes.append(f"switch-over step NOT counted: sells blocked for {', '.join(blocked)}; will retry next run")
 
     # buys: underweight parts first, limited by cash and per-order caps
     gaps = []

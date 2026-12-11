@@ -95,6 +95,23 @@ class TestPlan(unittest.TestCase):
         self.assertNotIn("UP7.NS", sells)
         self.assertIn("UP3.NS", upd["mix_picks"])
 
+    def test_blocked_sells_do_not_count_as_switch_step(self):
+        ledger = {"OLD.NS": 1000}
+        sig = dict(self.sig); close = sig["close"].copy(); close["OLD.NS"] = 500.0; sig["close"] = close
+        st = {}
+        for day in ["2026-11-30", "2026-12-07", "2026-12-14", "2026-12-21"]:
+            orders, notes, upd = M.plan_mix(sig, ledger, 500_000, 0, day, st, open_syms={"OLD.NS"})
+            st.update(upd)
+            self.assertFalse(any(o["action"] == "SELL" for o in orders))
+        self.assertEqual(st.get("mix_transition", {}).get("done_steps", 0), 0)
+
+    def test_leftover_after_switch_sold_without_waiting_for_review(self):
+        st = {"mix_transition": {"done_steps": 4, "last_step": "2026-10-01"}, "mix_review_month": "2026-11",
+              "mix_picks": ["UP7.NS", "UP6.NS", "UP5.NS", "UP4.NS", "UP3.NS"]}
+        sig = dict(self.sig); close = sig["close"].copy(); close["OLD.NS"] = 100.0; sig["close"] = close
+        orders, _, _ = M.plan_mix(sig, {"OLD.NS": 50}, 1_000_000, 0, "2026-11-20", dict(st))
+        self.assertIn(("SELL", "OLD.NS", 50), [(o["action"], o["ticker"], o["qty"]) for o in orders])
+
     def test_quarterly_rebalance_trims_overweight(self):
         st = {"mix_transition": {"done_steps": 4, "last_step": "2026-10-01"}, "mix_review_month": "2026-12",
               "mix_picks": ["UP7.NS", "UP6.NS", "UP5.NS", "UP4.NS", "UP3.NS"]}
