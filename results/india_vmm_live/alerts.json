@@ -2,7 +2,8 @@
   "date": "2026-12-11",
   "sent": [
     "order:2131242362473590784:COMPLETE",
-    "order:2131242362683301888:COMPLETE"
+    "order:2131242362683301888:COMPLETE",
+    "ai:TFCILTD.NS"
   ],
   "seen_orders": {
     "2131242362473590784": "COMPLETE",
@@ -16,7 +17,13 @@
     {
       "time": "10:00",
       "text": "India VMM order COMPLETE: BUY 3 NRL @ 204.85"
+    },
+    {
+      "time": "12:40",
+      "text": "India VMM AI drop check: TFCILTD -6.72% vs Nifty 0.37% (-3.07 sigma).\nKEEP - no agreement or AI error, so KEEP (bot's own rules stay in charge) Error: HTTPError: HTTP Error 402: Payment Required\nNo action: the bot keeps it under its normal rules."
     }
   ],
-  "ai_seen": {}
+  "ai_seen": {
+    "TFCILTD.NS:ai": "2026-12-11"
+  }
 }
