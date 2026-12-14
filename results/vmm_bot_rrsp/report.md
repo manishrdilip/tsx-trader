@@ -1,21 +1,21 @@
-# VMM bot — 2026-12-11 (LIVE)
-Signals from close of 2026-12-10. Account equity $367.47, cash $1.71.
+# VMM bot — 2026-12-14 (LIVE)
+Signals from close of 2026-12-11. Account equity $357.03, cash $1.71.
 XIU above 200-day: yes. Momentum share 100%.
 
-No orders today.
+| Status | Action | Shares | Stock | Limit | Why |
+|---|---|---|---|---|---|
+| PENDING | SELL | 1 | CVVY.TO | 1.55 | close 1.60 < 200d 1.76 |
 
 | Holding | Close | Sell line (200d) | % above | 12m % | High | 28% line |
 |---|---|---|---|---|---|---|
-| DRX.TO | 26.0 | 14.34 | 81.3 | 235 | 26.0 | 18.72 |
-| MDP.TO | 6.81 | 4.61 | 47.6 | 158 | 7.23 | 5.21 |
-| LGD.TO | 1.92 | 1.65 | 16.5 | 137 | 2.14 | 1.54 |
-| FTG.TO | 34.76 | 24.3 | 43.0 | 216 | 36.71 | 26.43 |
-| SOIL.TO | 8.2 | 6.48 | 26.5 | 196 | 8.35 | 6.01 |
-| BDT.TO | 77.46 | 62.43 | 24.1 | 179 | 84.19 | 60.62 |
-| MATR.TO | 18.0 | 15.27 | 17.9 | 133 | 19.05 | 13.72 |
-| QTRH.TO | 2.26 | 2.14 | 5.5 | 146 | 2.33 | 1.68 |
-| GUD.TO | 12.65 | 9.39 | 34.7 | 114 | 12.98 | 9.35 |
-| CVVY.TO | 1.75 | 1.76 | -0.4 | 94 | 1.78 | 1.28 |
+| DRX.TO | 23.71 | 14.41 | 64.5 | 211 | 26 | 18.72 |
+| MDP.TO | 6.81 | 4.63 | 47 | 160 | 7.23 | 5.21 |
+| LGD.TO | 1.92 | 1.65 | 16.4 | 137 | 2.14 | 1.54 |
+| FTG.TO | 35.09 | 24.37 | 44 | 216 | 36.71 | 26.43 |
+| SOIL.TO | 7.51 | 6.51 | 15.4 | 182 | 8.35 | 6.01 |
+| BDT.TO | 77.65 | 62.66 | 23.9 | 176 | 84.19 | 60.62 |
+| MATR.TO | 17.91 | 15.32 | 16.9 | 128 | 19.05 | 13.72 |
+| QTRH.TO | 2.2 | 2.15 | 2.4 | 124 | 2.33 | 1.68 |
+| GUD.TO | 12.45 | 9.42 | 32.1 | 106 | 12.98 | 9.35 |
+| CVVY.TO | 1.6 | 1.76 | -9.1 | 80 | 1.78 | 1.28 |
 
-- Open orders already waiting: ['CVVY.TO'] (no duplicates placed)
-- CVVY.TO: sell signal but an order is already open
