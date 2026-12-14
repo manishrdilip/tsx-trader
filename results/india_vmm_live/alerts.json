@@ -4,7 +4,8 @@
     "order:2132329645855514624:COMPLETE",
     "order:2132329646069424128:COMPLETE",
     "order:2132329646279139328:COMPLETE",
-    "ai:SHREEJISPG.NS"
+    "ai:SHREEJISPG.NS",
+    "ai:TFCILTD.NS"
   ],
   "seen_orders": {
     "2132329645855514624": "COMPLETE",
@@ -27,9 +28,14 @@
     {
       "time": "11:00",
       "text": "India VMM AI drop check: SHREEJISPG -6.03% vs Nifty -0.12% (-3.55 sigma).\nKEEP - no agreement or AI error, so KEEP (bot's own rules stay in charge) Error: HTTPError: HTTP Error 402: Payment Required\nNo action: the bot keeps it under its normal rules."
+    },
+    {
+      "time": "11:55",
+      "text": "India VMM AI drop check: TFCILTD -8.02% vs Nifty -0.17% (-3.46 sigma).\nKEEP - no agreement or AI error, so KEEP (bot's own rules stay in charge) Error: HTTPError: HTTP Error 402: Payment Required\nNo action: the bot keeps it under its normal rules."
     }
   ],
   "ai_seen": {
-    "SHREEJISPG.NS:ai": "2026-12-14"
+    "SHREEJISPG.NS:ai": "2026-12-14",
+    "TFCILTD.NS:ai": "2026-12-14"
   }
 }
