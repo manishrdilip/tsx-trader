@@ -1,7 +1,28 @@
 {
   "date": "2026-12-14",
-  "sent": [],
-  "seen_orders": {},
-  "log": [],
+  "sent": [
+    "order:2132329645855514624:COMPLETE",
+    "order:2132329646069424128:COMPLETE",
+    "order:2132329646279139328:COMPLETE"
+  ],
+  "seen_orders": {
+    "2132329645855514624": "COMPLETE",
+    "2132329646069424128": "COMPLETE",
+    "2132329646279139328": "COMPLETE"
+  },
+  "log": [
+    {
+      "time": "09:50",
+      "text": "India VMM order COMPLETE: BUY 1 INDSWFTLAB @ 321.9"
+    },
+    {
+      "time": "09:50",
+      "text": "India VMM order COMPLETE: BUY 1 NRL @ 212.95"
+    },
+    {
+      "time": "09:50",
+      "text": "India VMM order COMPLETE: BUY 1 TFCILTD @ 162.74"
+    }
+  ],
   "ai_seen": {}
 }
