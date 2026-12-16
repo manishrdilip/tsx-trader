@@ -2,8 +2,6 @@
   "last_rebalance_month": "2026-12",
   "mom_share": 1,
   "ledger": {
-    "LCFS.TO": 21,
-    "TWM.TO": 6,
     "SOIL.TO": 38,
     "FTG.TO": 13,
     "DRX.TO": 15,
@@ -14,13 +12,12 @@
   "run_slots": {
     "date": "2026-12-16",
     "slots": [
-      "AM"
+      "AM",
+      "PM"
     ]
   },
   "fund_date": "2026-11-17",
   "peaks": {
-    "LCFS.TO": 23.7,
-    "TWM.TO": 27.5,
     "SOIL.TO": 8.66,
     "FTG.TO": 36.71,
     "DRX.TO": 26,
@@ -46,18 +43,22 @@
     "2026-12-11": 4527.35,
     "2026-12-14": 4450.14,
     "2026-12-15": 4402.2,
-    "2026-12-16": 4337.58
+    "2026-12-16": 4347.72
   },
   "entry": {
-    "LCFS.TO": "2026-11-10",
-    "TWM.TO": "2026-11-10",
     "SOIL.TO": "2026-11-10",
     "FTG.TO": "2026-11-10",
     "DRX.TO": "2026-11-24",
     "BDT.TO": "2026-11-24",
-    "QTRH.TO": "2026-11-24"
+    "QTRH.TO": "2026-11-24",
+    "VFV.TO": "2026-12-16"
   },
   "last_review_month": "2026-11",
   "funded_cad": 4597.23,
-  "pending": {}
+  "pending": {
+    "VFV.TO": {
+      "units": 2,
+      "pre_units": 1
+    }
+  }
 }
