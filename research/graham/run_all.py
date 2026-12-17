@@ -99,8 +99,18 @@ def main():
         strats += [with_stop(G.g04(xs, 0.25), p, "fixed", 0.2), with_stop(G.g04(xs, 0.25), p, "trail", 0.25),
                    with_stop(G.g01(xs, 2 / 3), p, "fixed", 0.3), with_stop(G.g01(xs, 2 / 3), p, "trail", 0.3)]
         strats += [Random(xs, 20, "M", s) for s in range(10)] + [Random(xs, 20, "A", s) for s in range(10)]
-        res, rets = {}, {}
+        import pickle
+        ck = f"{RES}/partial_{mkt}.json"; rk = f"{RES}/rets_{mkt}.parquet"; xk = f"{os.environ.get('GRAHAM_DATA', HERE + '/data_cache')}/xs_{mkt}.pkl"
+        res = json.load(open(ck)) if os.path.exists(ck) else {}
+        rets = {c: v for c, v in pd.read_parquet(rk).items()} if os.path.exists(rk) else {}
+        if os.path.exists(xk):
+            try: xs.c = pickle.load(open(xk, "rb"))
+            except Exception: pass
+        budget = float(os.environ.get("TIME_BUDGET_S", "17000")); tstart = time.time()
         for s in strats:
+            if s.name in res and s.name in rets: continue
+            if time.time() - tstart > budget:
+                print("time budget reached; checkpoint saved, rerun to continue", flush=True); return
             t1 = time.time()
             try:
                 E, T, fees = run(p, s, cfg, start=START[mkt])
@@ -109,6 +119,9 @@ def main():
                 res[s.name] = m; rets[s.name] = r
                 E.resample("W").last().to_csv(f"{RES}/equity_{mkt}_{s.name}.csv.gz")
                 if len(T): T.to_csv(f"{RES}/trades_{mkt}_{s.name}.csv.gz", index=False)
+                json.dump(res, open(ck, "w"), default=str); pd.DataFrame(rets).to_parquet(rk)
+                if len(xs.c) and (not os.path.exists(xk) or time.time() - os.path.getmtime(xk) > 600):
+                    pickle.dump(xs.c, open(xk, "wb"))
                 print(f"{mkt} {s.name}: final {m['final_capital']:.0f} cagr {m['cagr']:.3f} mdd {m['max_drawdown']:.2f} trades {m.get('trades')} ({time.time()-t1:.0f}s)", flush=True)
             except Exception as e:
                 log.append({"mkt": mkt, "strategy": s.name, "error": repr(e), "tb": traceback.format_exc()[-800:]})
