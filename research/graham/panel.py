@@ -35,6 +35,7 @@ class Panel:
         keep = (cnt >= cnt.rolling(60, min_periods=1).median() * 0.5) & (cnt > 0)
         for a in ("close", "adj", "adj_open", "dvol", "dvol20"):
             setattr(self, a, getattr(self, a).loc[keep])
+        self._clean()
         self.dates = self.adj.index
         self.last_date = self.adj.apply(lambda s: s.last_valid_index())
         # split index g: raw/adj ratio changes by split ratios only (|jump| > 30%)
@@ -46,6 +47,26 @@ class Panel:
         self.divyears = self._divs()
         meta = f"{DC}/meta_{mkt}.parquet"
         self.sector = pd.read_parquet(meta).set_index("sym")["sector"] if os.path.exists(meta) else pd.Series(dtype=object)
+
+    def _clean(self):
+        """Remove bad ticks (found in audit: e.g. RHC.V +167,900% in 3 days). A day is bad when the
+        adjusted price jumps >150% or falls >60% and is back within 50% of the prior level inside 5 days
+        (a spike), or jumps >300% in one day (adjustment error) -> that symbol is cut from that day on."""
+        A = self.adj
+        r = A / A.ffill().shift(1) - 1
+        prev = A.ffill().shift(1)
+        fwd_min = A[::-1].rolling(5, min_periods=1).min()[::-1].shift(-1)
+        fwd_max = A[::-1].rolling(5, min_periods=1).max()[::-1].shift(-1)
+        spike_up = (r > 1.5) & (fwd_min < prev * 1.5)
+        spike_dn = (r < -0.6) & (fwd_max > prev * 0.5)
+        bad = spike_up | spike_dn
+        cut = (r > 3.0) & ~spike_up
+        cutmask = cut.cumsum() > 0
+        self.audit = {"spike_days": int(bad.values.sum()), "symbols_cut_after_jump": int(cut.any().sum()),
+                      "cut_symbols": list(cut.columns[cut.any()])[:200]}
+        m = bad | cutmask
+        for a in ("close", "adj", "adj_open", "dvol", "dvol20"):
+            setattr(self, a, getattr(self, a).mask(m))
 
     # ---------- fundamentals ----------
     def _fund(self):

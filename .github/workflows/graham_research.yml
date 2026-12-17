@@ -20,6 +20,8 @@ jobs:
     timeout-minutes: 345
     steps:
       - uses: actions/checkout@v4.2.2
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5.3.0
         with:
           python-version: "3.11"
@@ -46,4 +48,16 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add research/graham/results research/graham/*.md || true
           git commit -m "Graham research results: $(cat research/graham/RUN_STAGE) run ${{ github.run_id }}" || exit 0
-          for i in 1 2 3; do git pull --rebase -q origin research/graham-value && git push && break; sleep 5; done
+          ok=0
+          for i in 1 2 3 4 5; do
+            if git pull --rebase -X theirs -q origin research/graham-value && git push; then ok=1; break; fi
+            git rebase --abort 2>/dev/null || true; sleep 10
+          done
+          [ "$ok" = 1 ] || { echo "PUSH FAILED - results only in artifact"; exit 1; }
+      - name: Upload results artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: graham-results-${{ github.run_id }}
+          path: research/graham/results
+          retention-days: 30

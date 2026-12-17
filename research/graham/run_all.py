@@ -100,7 +100,8 @@ def main():
                    with_stop(G.g01(xs, 2 / 3), p, "fixed", 0.3), with_stop(G.g01(xs, 2 / 3), p, "trail", 0.3)]
         strats += [Random(xs, 20, "M", s) for s in range(10)] + [Random(xs, 20, "A", s) for s in range(10)]
         import pickle
-        ck = f"{RES}/partial_{mkt}.json"; rk = f"{RES}/rets_{mkt}.parquet"; xk = f"{os.environ.get('GRAHAM_DATA', HERE + '/data_cache')}/xs_{mkt}.pkl"
+        ck = f"{RES}/partial_{mkt}.json"; rk = f"{RES}/rets_{mkt}.parquet"
+        json.dump(p.audit, open(f"{RES}/clean_audit_{mkt}.json", "w"), indent=1); xk = f"{os.environ.get('GRAHAM_DATA', HERE + '/data_cache')}/xs_{mkt}_clean1.pkl"
         res = json.load(open(ck)) if os.path.exists(ck) else {}
         rets = {c: v for c, v in pd.read_parquet(rk).items()} if os.path.exists(rk) else {}
         if os.path.exists(xk):
