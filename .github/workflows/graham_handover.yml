@@ -1,0 +1,60 @@
+name: Graham handover package
+
+# Builds the research handover. Public repo => licensed EODHD data is ONLY shipped inside an
+# AES-256 encrypted 7z whose password is the repo secret HANDOVER_ZIP_PASSWORD. No trading.
+on:
+  workflow_dispatch:
+    inputs:
+      skip_redownload:
+        description: "1 = package cached data only (no fresh EODHD re-download)"
+        default: "0"
+  push:
+    branches: [research/graham-value]
+    paths: ["research/graham/handover/**", ".github/workflows/graham_handover.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: graham-handover
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4.2.2
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5.3.0
+        with:
+          python-version: "3.11"
+      - run: pip install pandas numpy pyarrow scipy && sudo apt-get install -y p7zip-full >/dev/null
+      - name: Restore data cache (same data the backtests used)
+        uses: actions/cache/restore@v4
+        with:
+          path: research/graham/data_cache
+          key: graham-data-none
+          restore-keys: graham-data-
+      - name: Build package
+        env:
+          EODHD_API_KEY: ${{ secrets.EODHD_API_KEY }}
+          HANDOVER_ZIP_PASSWORD: ${{ secrets.HANDOVER_ZIP_PASSWORD }}
+          SKIP_REDOWNLOAD: ${{ github.event.inputs.skip_redownload || '0' }}
+        run: python -u research/graham/handover/build_package.py
+      - name: Upload public package (code, results, docs; no licensed data)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: graham-handover-public
+          path: /tmp/handover/handover_public.zip
+          retention-days: 30
+      - name: Upload encrypted licensed data
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: graham-handover-licensed-ENCRYPTED
+          path: /tmp/handover/handover_licensed.7z
+          if-no-files-found: warn
+          retention-days: 14
