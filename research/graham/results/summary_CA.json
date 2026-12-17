@@ -8097,7 +8097,7 @@
   },
   "pbo_all_configs": 0.45634920634920634,
   "n_configs": 61,
-  "runtime_s": 7117,
+  "runtime_s": 6300,
   "test_period_fresh_runs": {
    "selected_on_validation_sharpe": [
     "H02c_VMM+earnings_quality",
