@@ -75,7 +75,7 @@ def one(sym):
 
 
 def build(mkt, ex_list, suffix_of, sample=None):
-    if os.path.exists(f"{OUT}/fund_{mkt}.parquet") and os.environ.get("REFETCH") != "1":
+    if os.path.exists(f"{OUT}/fund_{mkt}.parquet") and len(pd.read_parquet(f"{OUT}/fund_{mkt}.parquet")) > 5000 and os.environ.get("REFETCH") != "1":
         print(f"{mkt}: cached panel present, skipping download", flush=True); return {"cached": True}
     u = pd.concat([universe(e) for e in ex_list])
     if mkt == "US":
