@@ -1,0 +1,37 @@
+== fetch
+CA: universe 5149 (delisted 2778)
+  0/5149 0s calls=25
+  250/5149 51s calls=960
+  500/5149 103s calls=1732
+  750/5149 131s calls=2310
+  1000/5149 187s calls=3220
+  1250/5149 227s calls=3887
+  1500/5149 276s calls=4698
+  1750/5149 326s calls=5570
+  2000/5149 353s calls=6124
+  2250/5149 401s calls=6904
+  2500/5149 450s calls=7784
+  2750/5149 478s calls=8411
+  3000/5149 526s calls=9238
+  3250/5149 587s calls=10236
+  3500/5149 616s calls=10752
+  3750/5149 666s calls=11612
+  4000/5149 694s calls=12219
+  4250/5149 742s calls=12983
+  4500/5149 792s calls=13867
+  4750/5149 821s calls=14506
+  5000/5149 868s calls=15267
+US: universe 3000 (delisted 2237)
+  0/3000 0s calls=15729
+  250/3000 48s calls=16612
+  500/3000 95s calls=17469
+  750/3000 120s calls=18006
+  1000/3000 165s calls=18768
+  1250/3000 210s calls=19562
+  1500/3000 255s calls=20329
+  1750/3000 301s calls=21134
+  2000/3000 349s calls=22053
+  2250/3000 375s calls=22577
+  2500/3000 421s calls=23356
+  2750/3000 471s calls=24125
+{'CA': {'universe': 5149, 'delisted_in_universe': 2778, 'with_prices': 4938, 'fund_rows': 240517, 'with_fund': 4537}, 'US': {'universe': 3000, 'delisted_in_universe': 2237, 'with_prices': 2903, 'fund_rows': 111887, 'with_fund': 1809}, 'api_calls_this_run': 24866}

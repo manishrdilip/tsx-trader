@@ -1,0 +1,17 @@
+{
+ "CA": {
+  "universe": 5149,
+  "delisted_in_universe": 2778,
+  "with_prices": 4938,
+  "fund_rows": 240517,
+  "with_fund": 4537
+ },
+ "US": {
+  "universe": 3000,
+  "delisted_in_universe": 2237,
+  "with_prices": 2903,
+  "fund_rows": 111887,
+  "with_fund": 1809
+ },
+ "api_calls_this_run": 24866
+}
