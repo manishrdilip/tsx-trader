@@ -1,0 +1,49 @@
+name: Graham research
+
+# Research only: no broker, no orders. Runs when research code or the RUN_STAGE file changes.
+on:
+  push:
+    branches: [research/graham-value]
+    paths: ["research/graham/**.py", "research/graham/RUN_STAGE", ".github/workflows/graham_research.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: graham-research
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-python@v5.3.0
+        with:
+          python-version: "3.11"
+      - run: pip install pandas numpy pyarrow scipy pytest
+      - name: Restore data cache
+        uses: actions/cache@v4
+        with:
+          path: research/graham/data_cache
+          key: graham-data-${{ github.run_id }}
+          restore-keys: graham-data-
+      - name: Run stage
+        env:
+          EODHD_API_KEY: ${{ secrets.EODHD_API_KEY }}
+        run: |
+          cd research/graham
+          STAGE=$(cat RUN_STAGE | tr -d '[:space:]')
+          echo "stage=$STAGE"
+          bash run_stage.sh "$STAGE" 2>&1 | tee results/last_run.log
+          exit ${PIPESTATUS[0]}
+      - name: Commit results (even on failure)
+        if: always()
+        run: |
+          git config user.name "graham-research-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add research/graham/results research/graham/*.md || true
+          git commit -m "Graham research results: $(cat research/graham/RUN_STAGE) run ${{ github.run_id }}" || exit 0
+          for i in 1 2 3; do git pull --rebase -q origin research/graham-value && git push && break; sleep 5; done
