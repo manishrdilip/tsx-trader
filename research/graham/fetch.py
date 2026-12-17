@@ -43,13 +43,13 @@ def num(x):
 
 
 def one(sym):
-    st, p = eodhd.get(f"eod/{sym}", {"from": "1990-01-01"})
+    st, p = eodhd.get(f"eod/{sym}", {"from": "1990-01-01"}, cache=False)
     px = None
     if st == 200 and isinstance(p, list) and len(p) > 60:
         px = pd.DataFrame(p)[["date", "open", "close", "adjusted_close", "volume"]]
         px["sym"] = sym
     fr = []
-    st, f = eodhd.get(f"fundamentals/{sym}", {"filter": "Financials,SplitsDividends,General::Sector,General::Industry"})
+    st, f = eodhd.get(f"fundamentals/{sym}", {}, cache=False)
     meta = {}
     if st == 200 and isinstance(f, dict):
         fin = f.get("Financials") or {}
@@ -66,15 +66,17 @@ def one(sym):
                 for k in IS: row[k] = num(ri.get(k))
                 for k in CF: row[k] = num(rc.get(k))
                 fr.append(row)
-        meta = {"sym": sym, "sector": f.get("General::Sector") or (f.get("General") or {}).get("Sector"),
-                "industry": f.get("General::Industry") or (f.get("General") or {}).get("Industry")}
-    st, dv = eodhd.get(f"div/{sym}", {"from": "1990-01-01"})
+        meta = {"sym": sym, "sector": (f.get("General") or {}).get("Sector"),
+                "industry": (f.get("General") or {}).get("Industry")}
+    st, dv = eodhd.get(f"div/{sym}", {"from": "1990-01-01"}, cache=False)
     divs = [{"sym": sym, "date": r["date"], "value": num(r.get("unadjustedValue", r.get("value")))}
             for r in dv] if st == 200 and isinstance(dv, list) else []
     return px, fr, meta, divs
 
 
 def build(mkt, ex_list, suffix_of, sample=None):
+    if os.path.exists(f"{OUT}/fund_{mkt}.parquet") and os.environ.get("REFETCH") != "1":
+        print(f"{mkt}: cached panel present, skipping download", flush=True); return {"cached": True}
     u = pd.concat([universe(e) for e in ex_list])
     if mkt == "US":
         u = u[u.exch.isin(["NYSE", "NASDAQ", "NYSE MKT", "NYSE ARCA", "AMEX", "BATS"])]
