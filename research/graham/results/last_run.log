@@ -1,37 +1,74 @@
-== fetch
-CA: universe 5149 (delisted 2778)
-  0/5149 0s calls=25
-  250/5149 51s calls=960
-  500/5149 103s calls=1732
-  750/5149 131s calls=2310
-  1000/5149 187s calls=3220
-  1250/5149 227s calls=3887
-  1500/5149 276s calls=4698
-  1750/5149 326s calls=5570
-  2000/5149 353s calls=6124
-  2250/5149 401s calls=6904
-  2500/5149 450s calls=7784
-  2750/5149 478s calls=8411
-  3000/5149 526s calls=9238
-  3250/5149 587s calls=10236
-  3500/5149 616s calls=10752
-  3750/5149 666s calls=11612
-  4000/5149 694s calls=12219
-  4250/5149 742s calls=12983
-  4500/5149 792s calls=13867
-  4750/5149 821s calls=14506
-  5000/5149 868s calls=15267
-US: universe 3000 (delisted 2237)
-  0/3000 0s calls=15729
-  250/3000 48s calls=16612
-  500/3000 95s calls=17469
-  750/3000 120s calls=18006
-  1000/3000 165s calls=18768
-  1250/3000 210s calls=19562
-  1500/3000 255s calls=20329
-  1750/3000 301s calls=21134
-  2000/3000 349s calls=22053
-  2250/3000 375s calls=22577
-  2500/3000 421s calls=23356
-  2750/3000 471s calls=24125
-{'CA': {'universe': 5149, 'delisted_in_universe': 2778, 'with_prices': 4938, 'fund_rows': 240517, 'with_fund': 4537}, 'US': {'universe': 3000, 'delisted_in_universe': 2237, 'with_prices': 2903, 'fund_rows': 111887, 'with_fund': 1809}, 'api_calls_this_run': 24866}
+== tests
+....                                                                     [100%]
+4 passed in 0.73s
+== run_all:CA
+CA VMM_benchmark: final 673809 cagr 0.208 mdd -0.64 trades 1284 (819s)
+CA G01_NCAV_40: final 1553 cagr -0.044 mdd -0.89 trades 195 (203s)
+CA G01_NCAV_50: final 2185 cagr -0.031 mdd -0.87 trades 222 (181s)
+CA G01_NCAV_60: final 1703 cagr -0.041 mdd -0.88 trades 241 (185s)
+CA G01_NCAV_67: final 1172 cagr -0.054 mdd -0.88 trades 256 (192s)
+CA G01_NCAV_75: final 1529 cagr -0.045 mdd -0.82 trades 279 (200s)
+CA G01_NCAV_90: final 3315 cagr -0.016 mdd -0.82 trades 325 (210s)
+CA G01b_NCAV_profitable_67: final 5841 cagr 0.006 mdd -0.18 trades 49 (18s)
+CA G02_defensive_strict: final 5136 cagr 0.001 mdd -0.02 trades 3 (1s)
+CA G02_defensive_relaxed: final 7454 cagr 0.015 mdd -0.17 trades 22 (7s)
+CA G03_enterprising_pe7: final 13820 cagr 0.040 mdd -0.10 trades 23 (8s)
+CA G03_enterprising_pe9: final 14310 cagr 0.041 mdd -0.10 trades 26 (9s)
+CA G03_enterprising_pe12: final 14052 cagr 0.041 mdd -0.10 trades 27 (9s)
+CA G04_grahamnum_mos10: final 344575 cagr 0.177 mdd -0.62 trades 333 (109s)
+CA G04_grahamnum_mos20: final 352116 cagr 0.178 mdd -0.57 trades 330 (108s)
+CA G04_grahamnum_mos25: final 269932 cagr 0.166 mdd -0.60 trades 326 (106s)
+CA G04_grahamnum_mos30: final 69226 cagr 0.107 mdd -0.70 trades 326 (112s)
+CA G04_grahamnum_mos40: final 225693 cagr 0.158 mdd -0.62 trades 323 (106s)
+CA G04_grahamnum_mos50: final 233874 cagr 0.160 mdd -0.61 trades 303 (95s)
+CA G04_grahamnum_mos60: final 135582 cagr 0.136 mdd -0.62 trades 286 (68s)
+CA G05_growthval_s0.5_mos30: final 34875 cagr 0.078 mdd -0.59 trades 371 (53s)
+CA G05_growthval_s1.0_mos30: final 57855 cagr 0.099 mdd -0.58 trades 459 (63s)
+CA G05_growthval_s1.5_mos30: final 78373 cagr 0.112 mdd -0.57 trades 474 (65s)
+CA G06_mos_composite: final 12778 cagr 0.037 mdd -0.42 trades 316 (43s)
+CA G07_lowPE_large_10of30: final 22664 cagr 0.060 mdd -0.37 trades 110 (15s)
+CA G07_lowPE_large_5of30: final 10578 cagr 0.029 mdd -0.18 trades 87 (12s)
+CA G08_bargain_secondary: final 7062 cagr 0.013 mdd -0.27 trades 80 (13s)
+CA G13_div_quality: final 5000 cagr 0.000 mdd 0.00 trades 0 (0s)
+CA G15_schloss_lowPB: final 44505 cagr 0.088 mdd -0.62 trades 180 (30s)
+CA G15_quality_fairprice: final 12718 cagr 0.037 mdd -0.35 trades 52 (7s)
+CA H01_graham_pool_x_momentum: final 13076 cagr 0.038 mdd -0.31 trades 501 (70s)
+CA H03_NCAV_plus_200d_trend: final 2607 cagr -0.025 mdd -0.85 trades 192 (51s)
+CA H05_multifactor_value_quality_mom: final 48424 cagr 0.091 mdd -0.63 trades 1572 (227s)
+CA H06_NCAV_plus_distress_filter: final 5583 cagr 0.004 mdd -0.37 trades 85 (18s)
+CA H08_grahamnum25_quarterly_reval: final 99466 cagr 0.122 mdd -0.66 trades 390 (55s)
+CA H09_ML_ridge_rank: final 145871 cagr 0.139 mdd -0.69 trades 253 (39s)
+CA G04_grahamnum_mos25+regime: final 67320 cagr 0.105 mdd -0.71 trades 300 (50s)
+CA G01_NCAV_67+regime: final 1488 cagr -0.046 mdd -0.85 trades 243 (73s)
+CA G03_enterprising_pe9+regime: final 5954 cagr 0.007 mdd -0.04 trades 13 (2s)
+CA H02_VMM+graham_strength: final 8681 cagr 0.021 mdd -0.26 trades 225 (70s)
+CA H02b_VMM+not_expensive: final 10814 cagr 0.030 mdd -0.25 trades 204 (72s)
+CA H02c_VMM+earnings_quality: final 9354 cagr 0.024 mdd -0.16 trades 189 (64s)
+CA G04_grahamnum_mos25+fixedstop20: final 236197 cagr 0.160 mdd -0.69 trades 622 (112s)
+CA G04_grahamnum_mos25+trailstop25: final 427725 cagr 0.187 mdd -0.69 trades 827 (125s)
+CA G01_NCAV_67+fixedstop30: final 1887 cagr -0.037 mdd -0.80 trades 511 (141s)
+CA G01_NCAV_67+trailstop30: final 770 cagr -0.070 mdd -0.88 trades 758 (178s)
+CA RANDOM_M_0: final 482 cagr -0.086 mdd -0.96 trades 5361 (773s)
+CA RANDOM_M_1: final 1282 cagr -0.051 mdd -0.90 trades 5537 (748s)
+CA RANDOM_M_2: final 440 cagr -0.089 mdd -0.95 trades 5370 (602s)
+CA RANDOM_M_3: final 410 cagr -0.092 mdd -0.95 trades 5373 (588s)
+CA RANDOM_M_4: final 375 cagr -0.095 mdd -0.96 trades 5348 (626s)
+CA RANDOM_M_5: final 566 cagr -0.081 mdd -0.94 trades 5460 (570s)
+CA RANDOM_M_6: final 1159 cagr -0.055 mdd -0.86 trades 5519 (566s)
+CA RANDOM_M_7: final 288 cagr -0.104 mdd -0.97 trades 5294 (592s)
+CA RANDOM_M_8: final 333 cagr -0.099 mdd -0.96 trades 5310 (567s)
+CA RANDOM_M_9: final 738 cagr -0.071 mdd -0.93 trades 5530 (563s)
+CA RANDOM_A_0: final 203491 cagr 0.153 mdd -0.65 trades 485 (49s)
+CA RANDOM_A_1: final 17958 cagr 0.051 mdd -0.69 trades 481 (50s)
+CA RANDOM_A_2: final 29477 cagr 0.071 mdd -0.71 trades 491 (49s)
+CA RANDOM_A_3: final 17366 cagr 0.049 mdd -0.67 trades 497 (49s)
+CA RANDOM_A_4: final 26336 cagr 0.066 mdd -0.59 trades 480 (48s)
+CA RANDOM_A_5: final 7923 cagr 0.018 mdd -0.72 trades 487 (49s)
+CA RANDOM_A_6: final 37492 cagr 0.081 mdd -0.65 trades 483 (48s)
+CA RANDOM_A_7: final 46530 cagr 0.090 mdd -0.55 trades 480 (51s)
+CA RANDOM_A_8: final 19209 cagr 0.053 mdd -0.61 trades 485 (51s)
+CA RANDOM_A_9: final 11762 cagr 0.034 mdd -0.74 trades 485 (55s)
+/home/runner/work/tsx-trader/tsx-trader/research/graham/validation.py:44: RuntimeWarning: invalid value encountered in scalar divide
+  sr = r.mean() / r.std()
+/home/runner/work/tsx-trader/tsx-trader/research/graham/validation.py:45: RuntimeWarning: invalid value encountered in scalar divide
+  g3 = float(((r - r.mean()) ** 3).mean() / r.std() ** 3); g4 = float(((r - r.mean()) ** 4).mean() / r.std() ** 4)
