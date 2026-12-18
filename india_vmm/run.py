@@ -44,6 +44,21 @@ MIX = STRATEGY == "mix"
 BOT_PROTECTED = (rules.PROTECTED - set(rules_mix.ETFS)) if MIX else rules.PROTECTED
 
 
+def held_px(close, t, last_good):
+    """Price for valuing a holding: today's close, else the last good close saved in state, else 0."""
+    try:
+        v = float(close.get(t, 0.0) or 0.0)
+    except (TypeError, ValueError):
+        v = 0.0
+    if v == v and v > 0:
+        return v
+    try:
+        g = float(last_good.get(t, 0.0) or 0.0)
+    except (TypeError, ValueError):
+        g = 0.0
+    return g if g == g and g > 0 else 0.0
+
+
 def pd_date(d):
     return d.date() if hasattr(d, "date") else d
 
@@ -211,9 +226,9 @@ def main():
             print(msg)
             notify(msg)
             raise SystemExit(msg)
-    def px(t):  # a holding with no price today counts as 0, not NaN (NaN made equity unusable)
-        v = float(sig["close"].get(t, 0.0) or 0.0)
-        return v if v == v else 0.0
+    last_good = dict(state.get("last_close", {}))
+    def px(t):  # no price today -> last good close (0 made equity swing ~6% when NINSYS-BE had no quote)
+        return held_px(sig["close"], t, last_good)
     held_value = sum(q * px(t) for t, q in ledger.items())
     total = held_value + cash + blocked  # money in open buy orders is not a loss
     budget = float(os.environ.get("INDIA_VMM_BUDGET_INR", "0") or 0)
@@ -290,6 +305,7 @@ def main():
                 except Exception:
                     pass
             state_out["lines"] = lines
+            state_out["last_close"] = {t: px(t) for t in ledger if px(t) > 0}
             state_out["keep_cut"] = float(sig["keep_cut"]) if sig["keep_cut"] == sig["keep_cut"] else None
             state_out["market_ok"] = bool(sig["market_ok"])
             state_out["equity"], state_out["cash"] = round(equity, 2), round(cash, 2)
