@@ -27,7 +27,7 @@ function Save-Status([string]$State, [string]$ErrorText = '') {
     $temp = "$statusPath.tmp"
     [IO.File]::WriteAllText($temp, ($status | ConvertTo-Json), [Text.UTF8Encoding]::new($false))
     if ([IO.File]::Exists($statusPath)) {
-        [IO.File]::Replace($temp, $statusPath, $null)
+        [IO.File]::Replace($temp, $statusPath, "$statusPath.previous")
     } else {
         [IO.File]::Move($temp, $statusPath)
     }

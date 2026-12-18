@@ -33,3 +33,15 @@ This review follows the issue IDs in the Graham handover. **Corrected** means th
 - The offline sample verifies that raw prices and adjusted closes use different share units around dated splits. The panel divides vendor split-adjusted volume by later split ratios to estimate raw traded value. The volume convention is a separate assumption beyond the sampled price validation. The cash ledger uses raw prices and vendor unadjusted per-share dividends to avoid double-counting distributions. Some dividend records lack payment dates or compatible currency evidence. Undated payments remain receivables and cannot fund new trades.
 - The vendor reports statements in their disclosed currencies. In a 12-symbol Canadian sample ending November 26, 2024, 312 of 319 annual rows had dates on all populated statement sections. Only 193 of the 319 rows reported CAD. The current sector snapshot covered 5,022 Canadian catalog symbols across 29 labels. Historical classification vintages are unavailable.
 - The archive contains no verified Canadian terminal settlement table. Dated Canadian payouts, original filing vintages, matched live VMM order and fill evidence, and future market observations are needed to resolve the remaining promotion gates.
+
+### Corporate-action correction found during execution
+
+The first full-market training replay was quarantined after malformed archived
+cash dividends created impossible account growth. The same vendor placeholder was
+present in both dividend amount fields. The corrected panel records the failed
+checks and withholds unverified cash. It checks aggregate same-session dividends
+against the previous observed as-traded share price, and corroborates split units
+with the effective session's opening print. A contradictory split, or one with an
+uncorroborated share count after trading started, quarantines the instrument from
+that session. Affected holdings carry recorded uncertainty. Evidence-backed
+issuer distributions can be greater than the mechanical audit threshold.

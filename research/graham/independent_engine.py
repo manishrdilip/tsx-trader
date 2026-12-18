@@ -41,10 +41,18 @@ class Terminal:
 
 
 @dataclass(frozen=True)
+class Review:
+    date: object
+    sym: str
+    reason: str
+
+
+@dataclass(frozen=True)
 class Actions:
     splits: tuple = ()
     dividends: tuple = ()
     terminals: tuple = ()
+    reviews: tuple = ()
 
 
 @dataclass
@@ -172,6 +180,8 @@ def _schedule_actions(actions, dates, first, stop, columns):
             raise ValueError("Invalid documented per-share settlement")
         seen.add(key)
         add(terminal.date, "terminal", terminal)
+    for review in getattr(actions, "reviews", ()):
+        add(review.date, "review", review)
     return {
         day: tuple((kind, item) for _, kind, item in sorted(events, key=lambda row: row[0]))
         for day, events in schedule.items()
@@ -407,6 +417,10 @@ class _Book:
             elif action.sym in self.ledger.shares:
                 if kind == "split":
                     self._split(action, day, fx)
+                elif kind == "review":
+                    self.unresolved.append(dict(symbol=action.sym, date=day.date().isoformat(),
+                                                reason=action.reason))
+                    self.count["unverified_corporate_action"] += 1
                 else:
                     self.ledger.dividend_ex(action.sym, action.event_id, action.per_share * fx)
                     lot = self.position[action.sym]

@@ -14,7 +14,7 @@ PyArrow 26.0.1. SciPy 1.15.3 is available to the original code. The Canadian
 VMM tests use the same Python with yfinance installed for imports and inject
 prices through fixtures. No data-provider account or broker is used for replay.
 
-    powershell -NoProfile -File research/graham/run_independent.ps1 -Lab D:\UniversalQuantLab -Output D:\UniversalQuantLab\results\graham-independent-audit-v1 -Python D:\UniversalQuantLab\venv-graham-audit\Scripts\python.exe
+    powershell -NoProfile -File research/graham/run_independent.ps1 -Lab D:\UniversalQuantLab -Output D:\UniversalQuantLab\results\graham-independent-audit-v3 -Python D:\UniversalQuantLab\venv-graham-audit\Scripts\python.exe
 
 The supervisor prepares a checked panel per market, runs Canada before the US
 and writes STATUS.json. The runner checks the identity of its source and
