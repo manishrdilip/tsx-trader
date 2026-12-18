@@ -1,0 +1,57 @@
+{
+  "status": "complete",
+  "completed_at": "2026-12-17T21:56:48.8414284-05:00",
+  "execution_engine_commit": "04d7cd9",
+  "window_cutoff": "2026-11-30",
+  "offline_regression_tests_passed": 104,
+  "outcome": "no promotion",
+  "market_replay_counts": {
+    "CA": {
+      "configurations_per_earlier_window": 97,
+      "train": 97,
+      "check": 97,
+      "final": 5,
+      "finalists": 2,
+      "stress": 9,
+      "promotion_count": 0
+    },
+    "US": {
+      "configurations_per_earlier_window": 97,
+      "train": 97,
+      "check": 97,
+      "final": 8,
+      "finalists": 5,
+      "stress": 18,
+      "promotion_count": 0
+    }
+  },
+  "issuer_replay": {
+    "replays": 5,
+    "cash_acquisitions_checked": 4,
+    "listing_continuities_checked": 1,
+    "canadian_finalists_ahead_of_reconciled_reference": 0
+  },
+  "verification": {
+    "status": "PASS",
+    "enacted_replays": 433,
+    "checkpoint_failed_replays": 0,
+    "replays_verified": 433,
+    "artifact_hashes_verified": 1299,
+    "fills_checked": 141282,
+    "exact_share_inventory_runs": 182,
+    "errors": {},
+    "alerts": {
+      "drawdown_over_80_percent_runs": 4,
+      "runs_with_unresolved_events": 217,
+      "unresolved_events": 1190
+    }
+  },
+  "private_artifact_sha256": {
+    "CA/SUMMARY.json": "1a4d439ce0ef3f24ee698513c70a858616493c0c17b21d4661dce7e7a81d429b",
+    "US/SUMMARY.json": "ee33a1a904b4f46984d22a32ba4765b682755f1681e47b6928e1f18eb4da78d7",
+    "issuer_replay_CA/SUMMARY_PRIVATE.json": "ba1ff4dacf4238aa975940254e9313971831e750f65945bfa919f25784ee31cf",
+    "VERIFICATION.json": "3fc37d5d43677aa23af477758445870a7db809d6ba1ce8ee55594f86c267b2f1",
+    "FINAL_REPORT.md": "21e303fb6cc7338df227c7933553a1ee98ff3e29a60206334b0dc071dc153f58",
+    "MONEY_TABLE.md": "a50e8da048c724e8e781717cf7fd6cb4846f4bf3e2c5f6dbc6b20b6486dac765"
+  }
+}

@@ -65,15 +65,32 @@ def title_for(name, summary):
     return name
 
 
-def money_lines(summaries):
+def issuer_comparison(root, summaries):
+    overlay = root / "issuer_replay_CA"
+    status = overlay / "SUMMARY_PRIVATE.json"
+    if "CA" not in summaries or not status.is_file():
+        return {}
+    check = overlay / "final" / "CHECKPOINT.json"
+    completed = json.loads(status.read_text(encoding="utf-8"))
+    results = json.loads(check.read_text(encoding="utf-8"))["results"] if check.is_file() else {}
+    if completed["status"] != "PASS" or set(results) != set(final_names(summaries["CA"])):
+        raise ValueError("Canadian issuer replay lacks the original frozen controls and finalists")
+    return results
+
+
+def money_lines(summaries, issuer=None):
     rows = []
     for market, item in summaries.items():
-        ref = item["final"][item["reference"]]
+        period = issuer if market == "CA" and issuer else item["final"]
+        ref = period[item["reference"]]
         for name in final_names(item):
-            if name not in item["final"]:
+            if name not in period:
                 continue
-            tested = item["final"][name]
-            rows.append((MARKETS[market], title_for(name, item),
+            tested = period[name]
+            title = title_for(name, item)
+            if name == item["reference"] and market == "CA" and issuer:
+                title += " with issuer reconciliation"
+            rows.append((MARKETS[market], title,
                          money(tested.get("ending_cad")), money(tested.get("net_profit_cad"), signed=True),
                          money(tested["ending_cad"] - ref["ending_cad"], signed=True),
                          percent(tested.get("cagr")), percent(tested.get("max_drawdown"))))
@@ -91,7 +108,7 @@ def period_dates(item):
     return periods
 
 
-def final_report(summaries, requested):
+def final_report(summaries, requested, issuer=None):
     promoted = [(market, name) for market, summary in summaries.items() for name in summary["promoted"]]
     verdict = ("The audit recorded promotions in the completed markets." if promoted
                else "No candidate passed all criteria for promotion.")
@@ -109,7 +126,11 @@ def final_report(summaries, requested):
         lines += [f"- **{MARKETS[market]}** completed {count} against {matrix['configured_in_each_of_train_and_check']} "
                   f"configured strategies per window. The frozen list had {len(picks)} candidates and "
                   f"the final window completed {matrix['completed_final']} account replays."]
-    lines += ["", "## Final window account outcomes", "", *money_lines(summaries), ""]
+    lines += ["", "## Final window account outcomes", ""]
+    if issuer:
+        lines += ["Canada includes the issuer-reconciled replay for the frozen comparison. "
+                  "The archived base Canadian stress tests and gates are shown in their original scope below.", ""]
+    lines += [*money_lines(summaries, issuer), ""]
     for market, item in summaries.items():
         lines += [f"## {MARKETS[market]}", ""]
         periods = period_dates(item)
@@ -117,8 +138,9 @@ def final_report(summaries, requested):
             lines += report_table(("Window", "First session", "Last session"), periods) + [""]
         lines += ["### Weekly P&L and execution", ""]
         rows = []
+        final = issuer if market == "CA" and issuer else item["final"]
         for name in final_names(item):
-            tested = item["final"].get(name)
+            tested = final.get(name)
             if not tested:
                 continue
             count = tested.get("weekly_observations")
@@ -131,6 +153,9 @@ def final_report(summaries, requested):
             ))
         lines += report_table(("Rule", "Mean week", "Median week", "5th pct week", "95th pct week",
                                "Weeks at least C$150", "Closed trades", "Annual gross turnover / equity"), rows) + [""]
+        if market == "CA" and issuer:
+            lines += ["The following gates use the original frozen experiment before the issuer reconciliation. "
+                      "Use the corrected table above to compare final Canadian profit and drawdown.", ""]
         for name in item["matrix"].get("frozen_finalists", []):
             state = item["validation"].get(name, {})
             bootstrap = state.get("bootstrap", {})
@@ -319,13 +344,14 @@ def failed_experiments(summaries):
 
 def write_reports(root, out, markets):
     summaries = load_markets(root, markets)
+    issuer = issuer_comparison(root, summaries)
     out.mkdir(parents=True, exist_ok=True)
     documents = (
-        final_report(summaries, markets),
+        final_report(summaries, markets, issuer),
         strategy_matrix(summaries),
         data_audit(summaries),
         failed_experiments(summaries),
-        ["# Final window money table", "", *money_lines(summaries), ""],
+        ["# Final window money table", "", *money_lines(summaries, issuer), ""],
     )
     for filename, lines in zip(REPORTS, documents, strict=True):
         destination = out / filename
@@ -333,7 +359,7 @@ def write_reports(root, out, markets):
         body = "\n".join(lines).rstrip() + "\n"
         temporary.write_text(body, encoding="utf-8")
         temporary.replace(destination)
-    return "\n".join(money_lines(summaries))
+    return "\n".join(money_lines(summaries, issuer))
 
 
 def main():
