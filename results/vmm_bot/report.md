@@ -1,17 +1,17 @@
-# VMM bot — 2026-12-17 (LIVE)
-Signals from close of 2026-12-16. Account equity $1,892.80, cash $139.55.
-XIU above 200-day: NO (new buys paused). Momentum share 100%.
+# VMM bot — 2026-12-18 (LIVE)
+Signals from close of 2026-12-17. Account equity $1,918.76, cash $501.63.
+XIU above 200-day: yes. Momentum share 100%.
 
 No orders today.
 
 | Holding | Close | Sell line (200d) | % above | 12m % | High | 28% line |
 |---|---|---|---|---|---|---|
-| SOIL.TO | 7.18 | 6.56 | 9.4 | 186 | 8.66 | 6.24 |
-| FTG.TO | 37.96 | 24.6 | 54.3 | 237 | 37.96 | 27.33 |
-| DRX.TO | 23.28 | 14.6 | 59.4 | 192 | 26.0 | 18.72 |
-| BDT.TO | 82.81 | 63.37 | 30.7 | 200 | 84.19 | 60.62 |
-| QTRH.TO | 2.2 | 2.17 | 1.5 | 137 | 2.33 | 1.68 |
+| SOIL.TO | 7.21 | 6.58 | 9.6 | 209 | 8.66 | 6.24 |
+| FTG.TO | 39 | 24.7 | 57.9 | 239 | 39 | 28.08 |
+| DRX.TO | 23.38 | 14.67 | 59.4 | 200 | 26 | 18.72 |
+| BDT.TO | 84.37 | 63.63 | 32.6 | 205 | 84.37 | 60.75 |
+| QTRH.TO | 2.31 | 2.17 | 6.2 | 146 | 2.33 | 1.68 |
 
-- Open orders already waiting: ['VFV.TO'] (no duplicates placed)
 - Slow mode: no review today (only the 28% emergency sell)
-- Slow mode: buys wait for the quarterly review or a deposit
+- Price check: BB.TO: BUY skipped, no broker quote
+- Price check: GTE.TO: BUY skipped, no broker quote
