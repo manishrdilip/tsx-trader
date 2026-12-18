@@ -24,6 +24,19 @@ execution code require a new output folder. The private summary names the
 selected configurations, the benchmark results, the stresses and every failed
 test condition. The report command can also be run directly.
 
+Run the read-only verifier against the private output directory after replay.
+It checks checkpoint hashes, opening-fill chronology, cash, whole shares and the
+last equity value, and reports outstanding valuation events independently.
+
+    D:\UniversalQuantLab\venv-graham-audit\Scripts\python.exe research/graham/verify_independent_results.py D:\UniversalQuantLab\results\graham-independent-audit-v3
+
+The post-freeze Canadian sensitivity uses the same finalists and reference. It
+credits four documented cash acquisitions on modeled sessions and carries the
+Shawcor holding through its Mattr ticker change. It writes a separate private
+checkpoint and retains the original evidence.
+
+    D:\UniversalQuantLab\venv-graham-audit\Scripts\python.exe research/graham/replay_verified_canada.py D:\UniversalQuantLab\results\graham-independent-audit-v3
+
 The point-in-time claim for fundamentals is limited to using observed
 vendor filing dates. The received statement payloads do not establish their
 original versions. The Canadian VMM reference is a read-only reconstruction
