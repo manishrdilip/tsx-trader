@@ -1,16 +1,22 @@
 {
   "date": "2026-12-22",
   "sent": [
-    "ai:INDSWFTLAB.NS"
+    "ai:INDSWFTLAB.NS",
+    "ai:TFCILTD.NS"
   ],
   "seen_orders": {},
   "log": [
     {
       "time": "12:25",
       "text": "India VMM AI drop check: INDSWFTLAB -13.66% vs Nifty -0.94% (-3.14 sigma).\nKEEP - no agreement or AI error, so KEEP (bot's own rules stay in charge) Error: HTTPError: HTTP Error 402: Payment Required\nNo action: the bot keeps it under its normal rules."
+    },
+    {
+      "time": "12:30",
+      "text": "India VMM AI drop check: TFCILTD -8.86% vs Nifty -0.97% (-3.18 sigma).\nKEEP - no agreement or AI error, so KEEP (bot's own rules stay in charge) Error: HTTPError: HTTP Error 400: Bad Request\nNo action: the bot keeps it under its normal rules."
     }
   ],
   "ai_seen": {
-    "INDSWFTLAB.NS:ai": "2026-12-22"
+    "INDSWFTLAB.NS:ai": "2026-12-22",
+    "TFCILTD.NS:ai": "2026-12-22"
   }
 }
