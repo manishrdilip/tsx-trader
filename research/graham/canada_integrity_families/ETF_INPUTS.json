@@ -1,0 +1,74 @@
+{
+  "action_audit": {
+    "dividend_price_crosscheck_pass": 913,
+    "missing_payment_dates": 2,
+    "split_open_crosscheck_pass": 7,
+    "split_price_quarantined_symbols": 0,
+    "validated_panel_event_count": 920
+  },
+  "sources": {
+    "XEG.TO": {
+      "dividend_sha": "94b707342a6170edfd58ff84cd7d3a6d9d5f05d5c4858ebb23edaa5211574b50",
+      "sources": [
+        "9ae4aa23517e540e926e35ea082b34156cda0ae76ab569cc9bb78273492d62c6"
+      ],
+      "split_sha": "073e15830046a8a0635ef88abdf2129f2f8444271a131fef84cf5c7efcd82920"
+    },
+    "XFN.TO": {
+      "dividend_sha": "5a9aca14e2e83f0fd38ee841d656bddf0f1f7eca824e4b5e5e9b21cb6f491247",
+      "sources": [
+        "131d62af771bbe6d2402ff8af96422a9bf370ee9210b36fa71edd45875af457c"
+      ],
+      "split_sha": "75b0ae70082944bec48863a466b339bd8ba074d333de4b195e7c884556995bcc"
+    },
+    "XHC.TO": {
+      "dividend_sha": "375ead4f7974e7fbed6918af1599b126f030d98874c4c3b80a491369c5c01020",
+      "sources": [
+        "12d37f097bcec079976ee2ea34016ea119dae022cd8db4e4d6fc8921167c6c4e"
+      ],
+      "split_sha": "6123a4d6a427421af868bf4325b658b3e71ab9b523e66c6da2adcad98b8466a7"
+    },
+    "XIT.TO": {
+      "dividend_sha": "edaa8d720e6029f6dab5c290eb6be8b1abc69b4a7bd960f68add259b1accad93",
+      "sources": [
+        "33ddc9a6388d39af872f2a3fb104cfa99fe76e4fe55c991c4f59e53e0dca4ccf"
+      ],
+      "split_sha": "231acdb2ffde5f3579d6d975819faf63af4bdcc7e621fe5ba2409c7f7a589da5"
+    },
+    "XIU.TO": {
+      "dividend_sha": "f1da4466233ed3801a632fa71afc0ebd886f5586fb88c548ee4e53c7d5d8e940",
+      "sources": [
+        "b7abad5a07cb009d544f6aa9f83572b7274197b672ca4746ff965975b91defcc"
+      ],
+      "split_sha": "a1f9c580ff4a17e22b20244c8ee7857536406d8dcbe36dfad34cc6dd5c005979"
+    },
+    "XMA.TO": {
+      "dividend_sha": "526485e5cadb3c5bad7cd0331934185ed3dc4dbc291d4018014e177677e0f722",
+      "sources": [
+        "1208a0397ad6d988502dc1a3587902f617361905850078aae974e4af074cabec"
+      ],
+      "split_sha": "b74db27335ab4579072288c2e2641df7b72829236984bfc31e2e1aff4e5fe0ae"
+    },
+    "XRE.TO": {
+      "dividend_sha": "9bddfd5eee2d52eb90fd72df4f4570b4e0d31c2abc33905b845c9da4733d4605",
+      "sources": [
+        "61c23651e20517972979ae7e075ee35608974e249c09f868164160d46efc1a82"
+      ],
+      "split_sha": "fe3aad9149db44903fa01cdd131943b60d5613a1ecf2d1ef11c4db26dad3de4f"
+    },
+    "XST.TO": {
+      "dividend_sha": "69e6fb0242c6abc8c4a8bed59bb2dea60ddc1456c39abe8a64561227a7ad22a9",
+      "sources": [
+        "bf535d62ea289d60c4d383f6ed76e537278e1ab5e1390d79b89867d7429e2f49"
+      ],
+      "split_sha": "19d6db905f6d4c34e84f6297c33ea526c620ccdcc0f2e8a406d1d9af840f38e9"
+    },
+    "XUT.TO": {
+      "dividend_sha": "6c2ddddeac5cf51003391d51c29067aec511c6eef79f3e4e5cc9b217e4ffb756",
+      "sources": [
+        "c9848f64baafdf63f184b11e305fbb0cef0e5ec87596715023386ac86ab98f70"
+      ],
+      "split_sha": "01686daa83e83c7fb56f93d125fca665a54a9b90f3bdbd0879f3cfdcc1b1d0e9"
+    }
+  }
+}

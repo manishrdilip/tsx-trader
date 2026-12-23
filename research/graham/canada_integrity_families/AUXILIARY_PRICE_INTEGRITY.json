@@ -1,0 +1,47 @@
+{
+  "checksum_failures": 0,
+  "coverage": [
+    {
+      "count": 4,
+      "group": "daily_reference",
+      "status": "saved"
+    },
+    {
+      "count": 2,
+      "group": "final_exchange_session",
+      "status": "saved"
+    },
+    {
+      "count": 216,
+      "group": "intraday_1h",
+      "status": "empty"
+    },
+    {
+      "count": 6081,
+      "group": "intraday_1h",
+      "status": "saved"
+    },
+    {
+      "count": 378,
+      "group": "intraday_1m",
+      "status": "empty"
+    },
+    {
+      "count": 3836,
+      "group": "intraday_1m",
+      "status": "saved"
+    },
+    {
+      "count": 198,
+      "group": "intraday_5m",
+      "status": "empty"
+    },
+    {
+      "count": 2302,
+      "group": "intraday_5m",
+      "status": "saved"
+    }
+  ],
+  "saved_objects_checked": 12225,
+  "scope": "Checksum only. Intraday prices do not establish corporate consideration, first public disclosure or executable quotes."
+}

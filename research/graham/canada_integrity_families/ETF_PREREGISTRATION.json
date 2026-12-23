@@ -1,0 +1,65 @@
+{
+  "acceptance": "0.1% geometric per session, preferably <=20% drawdown, positive adjusted paired interval in every window; prospective fills required.",
+  "alpha": 0.0020833333333333333,
+  "cases": {
+    "reversal_4_3": [
+      "reversal",
+      0.04,
+      3
+    ],
+    "reversal_6_5": [
+      "reversal",
+      0.06,
+      5
+    ],
+    "sector_12_1": [
+      "relative",
+      252,
+      21
+    ],
+    "sector_6m": [
+      "relative",
+      126,
+      0
+    ]
+  },
+  "cash": 5000,
+  "code": "1826a2e913910cf8c9983a1e9751598bbdbe64dc4fda468341e386be8ebeeed4",
+  "execution": "Whole shares, CAD, no leverage. Simulated next-open print, no verified book. Cash payouts only on documented pay dates, missing assets block results.",
+  "fees": [
+    0.003,
+    0.005
+  ],
+  "hypothesis": {
+    "relative": "Persistent sector-level repricing creates intermediate continuation after diversification.",
+    "reversal": "Temporary uncompensated sell pressure could reverse in liquid sector baskets."
+  },
+  "inference": "24 historical candidate/cost/window comparisons versus matched XIU. Bonferroni; all periods are development. No promotion from this protocol.",
+  "next_step": "Only allocate across independently profitable families after adjusted cross-period gates clear. No combination grid before this.",
+  "settlement_sessions": 2,
+  "symbols": [
+    "XEG.TO",
+    "XFN.TO",
+    "XMA.TO",
+    "XIT.TO",
+    "XRE.TO",
+    "XUT.TO",
+    "XST.TO",
+    "XHC.TO",
+    "XIU.TO"
+  ],
+  "windows": {
+    "2011-18": [
+      "2011-01-01",
+      "2018-12-31"
+    ],
+    "2019-22": [
+      "2019-01-01",
+      "2022-12-31"
+    ],
+    "2023-26": [
+      "2023-01-01",
+      "2026-11-27"
+    ]
+  }
+}

@@ -1,0 +1,138 @@
+[
+  {
+    "archived_ledger_final_open_missing": 21,
+    "archived_ledgers_held_on_document_date": 21,
+    "event": "share_conversion",
+    "gross_currency": null,
+    "gross_notional_range": null,
+    "proved_quantity_cash_examples": 0,
+    "proved_quantity_share_conversions": 21,
+    "source": "https://www.sec.gov/Archives/edgar/data/1322422/000106299326003325/exhibit99-1.htm",
+    "symbol": "ASCU.TO"
+  },
+  {
+    "archived_ledger_final_open_missing": 20,
+    "archived_ledgers_held_on_document_date": 20,
+    "event": "cash_takeover",
+    "gross_currency": "CAD",
+    "gross_notional_range": [
+      256.0,
+      1472.0
+    ],
+    "proved_quantity_cash_examples": 20,
+    "proved_quantity_share_conversions": 0,
+    "source": "https://ir.cifinancial.com/news/news-details/2025/CI-Financial-and-Mubadala-Capital-Announce-Completion-of-Take-Private-Transaction-by-Mubadala-Capital/default.aspx",
+    "symbol": "CIX.TO"
+  },
+  {
+    "archived_ledger_final_open_missing": 17,
+    "archived_ledgers_held_on_document_date": 17,
+    "event": "cash_takeover",
+    "gross_currency": "CAD",
+    "gross_notional_range": [
+      233.75,
+      913.75
+    ],
+    "proved_quantity_cash_examples": 17,
+    "proved_quantity_share_conversions": 0,
+    "source": "https://www.h2oinnovation.com/wp-content/uploads/2023/12/HEO_press_release_closing-transaction_ENG.pdf",
+    "symbol": "HEO.TO"
+  },
+  {
+    "archived_ledger_final_open_missing": 14,
+    "archived_ledgers_held_on_document_date": 9,
+    "event": "cash_takeover",
+    "gross_currency": "USD",
+    "gross_notional_range": [
+      310.0,
+      465.0
+    ],
+    "proved_quantity_cash_examples": 9,
+    "proved_quantity_share_conversions": 0,
+    "source": "https://www.sec.gov/Archives/edgar/data/88941/000119312523007227/d445992d8k.htm",
+    "symbol": "SW.TO"
+  },
+  {
+    "archived_ledger_final_open_missing": 14,
+    "archived_ledgers_held_on_document_date": 14,
+    "event": "cash_takeover",
+    "gross_currency": "USD",
+    "gross_notional_range": [
+      159.0,
+      530.0
+    ],
+    "proved_quantity_cash_examples": 14,
+    "proved_quantity_share_conversions": 0,
+    "source": "https://www.adventinternational.com/news/u-s-private-equity-firm-advent-international-and-bci-complete-acquisition-of-maxar-technologies/",
+    "symbol": "MAXR.TO"
+  },
+  {
+    "archived_ledger_final_open_missing": 12,
+    "archived_ledgers_held_on_document_date": 12,
+    "event": "cash_and_contingent_right",
+    "gross_currency": "USD",
+    "gross_notional_range": [
+      246.0,
+      430.5
+    ],
+    "proved_quantity_cash_examples": 12,
+    "proved_quantity_share_conversions": 0,
+    "source": "https://cdcc.ca/u_avis_en/035-23_en.pdf",
+    "symbol": "RFP.TO"
+  },
+  {
+    "archived_ledger_final_open_missing": 0,
+    "archived_ledgers_held_on_document_date": 0,
+    "event": "mixed_cash_and_shares_default",
+    "gross_currency": "CAD",
+    "gross_notional_range": null,
+    "proved_quantity_cash_examples": 0,
+    "proved_quantity_share_conversions": 0,
+    "source": "https://www.cdcc.ca/u_avis_en/148-25_en.pdf",
+    "symbol": "PKI.TO"
+  },
+  {
+    "archived_ledger_final_open_missing": 0,
+    "archived_ledgers_held_on_document_date": 0,
+    "event": "spinoff",
+    "gross_currency": null,
+    "gross_notional_range": null,
+    "proved_quantity_cash_examples": 0,
+    "proved_quantity_share_conversions": 0,
+    "source": "https://www.tcenergy.com/siteassets/pdfs/investors/reports-and-filings/annual-and-quarterly-reports/2024/tce-2024-annual-report.pdf#page=96",
+    "symbol": "TRP.TO"
+  },
+  {
+    "archived_ledger_final_open_missing": 0,
+    "archived_ledgers_held_on_document_date": 35,
+    "event": "share_consolidation",
+    "gross_currency": null,
+    "gross_notional_range": null,
+    "proved_quantity_cash_examples": 0,
+    "proved_quantity_share_conversions": 0,
+    "source": "https://www.sec.gov/Archives/edgar/data/1791703/000121390025109899/ea026065501ex99-111_titan.htm",
+    "symbol": "TI.TO"
+  },
+  {
+    "archived_ledger_final_open_missing": 0,
+    "archived_ledgers_held_on_document_date": 0,
+    "event": "insolvency",
+    "gross_currency": null,
+    "gross_notional_range": null,
+    "proved_quantity_cash_examples": 0,
+    "proved_quantity_share_conversions": 0,
+    "source": "https://www.sec.gov/Archives/edgar/data/1119664/000119312509151611/d8k.htm",
+    "symbol": "NT.TO"
+  },
+  {
+    "archived_ledger_final_open_missing": 0,
+    "archived_ledgers_held_on_document_date": 0,
+    "event": "cash_takeover",
+    "gross_currency": "USD",
+    "gross_notional_range": null,
+    "proved_quantity_cash_examples": 0,
+    "proved_quantity_share_conversions": 0,
+    "source": "https://www.sec.gov/Archives/edgar/data/1259942/000110465923075744/tm2319856d1_ex99-1.htm",
+    "symbol": "BLU.TO"
+  }
+]

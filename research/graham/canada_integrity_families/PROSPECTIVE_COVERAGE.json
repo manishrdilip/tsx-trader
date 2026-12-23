@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-23T15:44:42.276900+00:00",
+  "latest_calendar_received": "2026-12-23T15:34:44.686173+00:00",
+  "scheduled_estimates": 56,
+  "blocked_metadata": 56,
+  "coverage": {
+    "unmatched_or_ambiguous_wire": 93
+  },
+  "active_gaps": {},
+  "events": {
+    "baseline_or_late": 13,
+    "prospective": 40
+  },
+  "observations": {
+    "estimates_frozen": 0,
+    "quotes": 0
+  },
+  "mature": {}
+}

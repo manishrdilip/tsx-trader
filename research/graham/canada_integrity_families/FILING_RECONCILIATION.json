@@ -1,0 +1,35 @@
+[
+  {
+    "archive_clock_days_before_release": 35,
+    "archive_currency_matches": true,
+    "archive_eps_consistent_with": "adjusted",
+    "archive_reported_net_income_matches": true,
+    "issuer_release_date": "2024-12-05",
+    "issuer_reporting_currency": "CAD",
+    "period": "2024-10-31",
+    "source": "https://www.td.com/content/dam/tdcom/canada/about-td/pdf/quarterly-results/2024/q4/2024-q4-earnings-newsrelease-en.pdf",
+    "symbol": "TD.TO"
+  },
+  {
+    "archive_clock_days_before_release": 27,
+    "archive_currency_matches": true,
+    "archive_eps_consistent_with": "adjusted",
+    "archive_reported_net_income_matches": true,
+    "issuer_release_date": "2025-02-27",
+    "issuer_reporting_currency": "CAD",
+    "period": "2025-01-31",
+    "source": "https://www.rbc.com/investor-relations/_assets-custom/pdf/2025q1release.pdf",
+    "symbol": "RY.TO"
+  },
+  {
+    "archive_clock_days_before_release": 0,
+    "archive_currency_matches": true,
+    "archive_eps_consistent_with": "unassessed",
+    "archive_reported_net_income_matches": true,
+    "issuer_release_date": "2024-11-12",
+    "issuer_reporting_currency": "USD",
+    "period": "2024-09-30",
+    "source": "https://www.shopify.com/investors/press-releases/shopify-q3-2024-revenue-growth-accelerates-to-26-free-cash-flow-margin-expands-to-20",
+    "symbol": "SHOP.TO"
+  }
+]

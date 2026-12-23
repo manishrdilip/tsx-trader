@@ -1,0 +1,60 @@
+{
+  "annual_lookback_panels": {
+    "2011-18": {
+      "eligible_three_year_sequences": 1237,
+      "issuer_count": 489
+    },
+    "2019-22": {
+      "eligible_three_year_sequences": 2114,
+      "issuer_count": 623
+    },
+    "2023-26": {
+      "eligible_three_year_sequences": 918,
+      "issuer_count": 358
+    }
+  },
+  "covered_metrics": [
+    "same-currency annual revenue",
+    "net income"
+  ],
+  "existing_catalyst_coverage": [
+    {
+      "cohort": "mining_result_headline",
+      "mean_xiu_excess": -0.0305215865373611,
+      "observed": 4,
+      "period": "2024-26",
+      "rows": 4
+    },
+    {
+      "cohort": "other_tagged_headline",
+      "mean_xiu_excess": -0.0332994384296012,
+      "observed": 132,
+      "period": "2024-26",
+      "rows": 152
+    }
+  ],
+  "existing_earnings_drift_coverage": [
+    {
+      "mean_xiu_excess": 0.0035349937740309,
+      "observed": 1364,
+      "period": "2018-21",
+      "rows": 1823
+    },
+    {
+      "mean_xiu_excess": 0.000857153982239,
+      "observed": 946,
+      "period": "2022-24",
+      "rows": 1238
+    },
+    {
+      "mean_xiu_excess": 0.0094491876929784,
+      "observed": 556,
+      "period": "2024-26",
+      "rows": 707
+    }
+  ],
+  "fundamental_archive_rows": 11136,
+  "latest_vendor_data": true,
+  "original_vintages_independently_verified": 0,
+  "reason": "Filing dates and units support coverage measurement. Latest numeric values do not prove original-as-filed values. No strategy fitted on these sequences."
+}

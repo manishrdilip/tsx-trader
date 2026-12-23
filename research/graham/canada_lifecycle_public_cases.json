@@ -1,0 +1,103 @@
+[
+  {
+    "symbol": "ASCU.TO",
+    "stage": "completed",
+    "type": "share_conversion",
+    "effective": "2026-06-24",
+    "successor": "HBM.TO",
+    "shares_per_share": 0.242,
+    "fraction": "round_down_no_cash",
+    "source": "https://www.sec.gov/Archives/edgar/data/1322422/000106299326003325/exhibit99-1.htm",
+    "terms": "https://www.sec.gov/Archives/edgar/data/1322422/000106299326001351/exhibit99-2.htm"
+  },
+  {
+    "symbol": "CIX.TO",
+    "stage": "completed",
+    "type": "cash_takeover",
+    "effective": "2025-08-12",
+    "currency": "CAD",
+    "cash_per_share": 32,
+    "source": "https://ir.cifinancial.com/news/news-details/2025/CI-Financial-and-Mubadala-Capital-Announce-Completion-of-Take-Private-Transaction-by-Mubadala-Capital/default.aspx"
+  },
+  {
+    "symbol": "HEO.TO",
+    "stage": "completed",
+    "type": "cash_takeover",
+    "effective": "2023-12-08",
+    "currency": "CAD",
+    "cash_per_share": 4.25,
+    "source": "https://www.h2oinnovation.com/wp-content/uploads/2023/12/HEO_press_release_closing-transaction_ENG.pdf"
+  },
+  {
+    "symbol": "SW.TO",
+    "stage": "completed",
+    "type": "cash_takeover",
+    "effective": "2023-01-12",
+    "currency": "USD",
+    "cash_per_share": 31,
+    "source": "https://www.sec.gov/Archives/edgar/data/88941/000119312523007227/d445992d8k.htm"
+  },
+  {
+    "symbol": "MAXR.TO",
+    "stage": "completed",
+    "type": "cash_takeover",
+    "effective": "2023-05-03",
+    "currency": "USD",
+    "cash_per_share": 53,
+    "source": "https://www.adventinternational.com/news/u-s-private-equity-firm-advent-international-and-bci-complete-acquisition-of-maxar-technologies/"
+  },
+  {
+    "symbol": "RFP.TO",
+    "stage": "completed",
+    "type": "cash_and_contingent_right",
+    "effective": "2023-03-01",
+    "currency": "USD",
+    "cash_per_share": 20.5,
+    "contingent_rights_per_share": 1,
+    "source": "https://cdcc.ca/u_avis_en/035-23_en.pdf"
+  },
+  {
+    "symbol": "PKI.TO",
+    "stage": "completed",
+    "type": "mixed_cash_and_shares_default",
+    "effective": "2025-10-31",
+    "currency": "CAD",
+    "cash_per_share": 19.8,
+    "successor": "SUNC.US",
+    "shares_per_share": 0.295,
+    "source": "https://www.cdcc.ca/u_avis_en/148-25_en.pdf"
+  },
+  {
+    "symbol": "TRP.TO",
+    "stage": "completed",
+    "type": "spinoff",
+    "effective": "2024-10-01",
+    "successor": "SOBO.TO",
+    "shares_per_share": 0.2,
+    "source": "https://www.tcenergy.com/siteassets/pdfs/investors/reports-and-filings/annual-and-quarterly-reports/2024/tce-2024-annual-report.pdf#page=96"
+  },
+  {
+    "symbol": "TI.TO",
+    "stage": "completed",
+    "type": "share_consolidation",
+    "effective": "2025-11-03",
+    "old_shares_per_new": 1.5,
+    "source": "https://www.sec.gov/Archives/edgar/data/1791703/000121390025109899/ea026065501ex99-111_titan.htm"
+  },
+  {
+    "symbol": "NT.TO",
+    "stage": "issuer_expectation_only",
+    "type": "insolvency",
+    "effective": "2009-07-20",
+    "source": "https://www.sec.gov/Archives/edgar/data/1119664/000119312509151611/d8k.htm"
+  },
+  {
+    "symbol": "BLU.TO",
+    "stage": "completed",
+    "type": "cash_takeover",
+    "effective": "2023-06-28",
+    "currency": "USD",
+    "cash_per_share": 14.75,
+    "source": "https://www.sec.gov/Archives/edgar/data/1259942/000110465923075744/tm2319856d1_ex99-1.htm"
+  }
+]

@@ -1,0 +1,161 @@
+{
+  "data_limits": "Saved objects and known local ledgers only. Last dated bar and delisted flag are detection leads, not a legal terminal date or recovery. No assumed recovery.",
+  "delisted_common_catalog": 2969,
+  "delisted_price_objects_in_scope": 3512,
+  "delisted_price_symbols_lacking_processed_cash_terms": 3508,
+  "delisted_unique_common_names_with_price_objects": 2929,
+  "delisted_unique_symbols_in_scope": 3512,
+  "integrity_failures": 0,
+  "objects": [
+    {
+      "count": 2528,
+      "group": "daily_TO_active",
+      "status": "saved"
+    },
+    {
+      "count": 1,
+      "group": "daily_TO_delisted",
+      "status": "empty"
+    },
+    {
+      "count": 1454,
+      "group": "daily_TO_delisted",
+      "status": "saved"
+    },
+    {
+      "count": 1522,
+      "group": "daily_V_active",
+      "status": "saved"
+    },
+    {
+      "count": 2058,
+      "group": "daily_V_delisted",
+      "status": "saved"
+    },
+    {
+      "count": 595,
+      "group": "dividends_TO_active",
+      "status": "empty"
+    },
+    {
+      "count": 1937,
+      "group": "dividends_TO_active",
+      "status": "saved"
+    },
+    {
+      "count": 625,
+      "group": "dividends_TO_delisted",
+      "status": "empty"
+    },
+    {
+      "count": 830,
+      "group": "dividends_TO_delisted",
+      "status": "saved"
+    },
+    {
+      "count": 1411,
+      "group": "dividends_V_active",
+      "status": "empty"
+    },
+    {
+      "count": 111,
+      "group": "dividends_V_active",
+      "status": "saved"
+    },
+    {
+      "count": 1904,
+      "group": "dividends_V_delisted",
+      "status": "empty"
+    },
+    {
+      "count": 154,
+      "group": "dividends_V_delisted",
+      "status": "saved"
+    },
+    {
+      "count": 1787,
+      "group": "splits_TO_active",
+      "status": "empty"
+    },
+    {
+      "count": 745,
+      "group": "splits_TO_active",
+      "status": "saved"
+    },
+    {
+      "count": 1040,
+      "group": "splits_TO_delisted",
+      "status": "empty"
+    },
+    {
+      "count": 415,
+      "group": "splits_TO_delisted",
+      "status": "saved"
+    },
+    {
+      "count": 707,
+      "group": "splits_V_active",
+      "status": "empty"
+    },
+    {
+      "count": 815,
+      "group": "splits_V_active",
+      "status": "saved"
+    },
+    {
+      "count": 857,
+      "group": "splits_V_delisted",
+      "status": "empty"
+    },
+    {
+      "count": 1201,
+      "group": "splits_V_delisted",
+      "status": "saved"
+    }
+  ],
+  "panel_action_counts": {
+    "dividends": 51739,
+    "reviews": 6629,
+    "splits": 1460,
+    "terminals": 0
+  },
+  "row_counts": {
+    "daily_TO_active_files": 2528,
+    "daily_TO_active_rows": 6277735,
+    "daily_TO_delisted_files": 1454,
+    "daily_TO_delisted_rows": 3556433,
+    "daily_V_active_files": 1522,
+    "daily_V_active_rows": 5649760,
+    "daily_V_delisted_files": 2058,
+    "daily_V_delisted_rows": 5290883,
+    "dividend_rows_missing_pay_date": 25624,
+    "dividend_rows_other_reported_currency": 598,
+    "dividends_TO_active_files": 1937,
+    "dividends_TO_active_rows": 116265,
+    "dividends_TO_delisted_files": 830,
+    "dividends_TO_delisted_rows": 37756,
+    "dividends_V_active_files": 111,
+    "dividends_V_active_rows": 1862,
+    "dividends_V_delisted_files": 154,
+    "dividends_V_delisted_rows": 2156,
+    "splits_TO_active_files": 745,
+    "splits_TO_active_rows": 1237,
+    "splits_TO_delisted_files": 415,
+    "splits_TO_delisted_rows": 725,
+    "splits_V_active_files": 815,
+    "splits_V_active_rows": 1508,
+    "splits_V_delisted_files": 1201,
+    "splits_V_delisted_rows": 2120
+  },
+  "saved_ledger_scan": {
+    "dividend_amount_unverified": 146,
+    "execution_ledgers_read": 302,
+    "issue_rows": 582,
+    "no_final_open": 281,
+    "split_inconsistent_with_open": 2,
+    "split_unconfirmed_by_open": 12,
+    "unpriced_split_fraction": 141
+  },
+  "terminal_or_fraction_symbols_in_saved_ledgers": 66,
+  "terminal_terms_processed_by_prior_panel_or_cash_patch": 4
+}
