@@ -176,6 +176,11 @@ def prices(tickers):
     C = pd.DataFrame({t: D[t]["Close"] for t in lv})
     V = pd.DataFrame({t: D[t]["Volume"] for t in lv})
     C = C.dropna(how="all")
+    # Yahoo sometimes returns a day with most tickers blank (23 Dec 2026: 22 Dec close missing for held
+    # stocks). Drop days where under half the tickers have a close, then carry the last close forward
+    # a few days so one missing bar is not treated as "no price data".
+    C = C[C.notna().sum(axis=1) >= 0.5 * C.notna().sum(axis=1).max()]
+    C = C.ffill(limit=3)
     # use completed sessions only
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).date()
     C = C[C.index.date < today]
@@ -261,10 +266,15 @@ def main(snap_path, out_path):
         px = float(close.get(t, np.nan))
         if actual.get(t, 0) > 0 and px == px:
             halt_equity += actual[t] * px
-    halted, eq_peak = loss_halt(eq_hist, halt_equity, today_d)
-    if halted:
-        guard.append(f"LOSS HALT: account ${halt_equity:,.0f} is {(1-halt_equity/eq_peak)*100:.0f}% below its 7-day high ${eq_peak:,.0f}")
-    eq_hist[today_d.isoformat()] = round(halt_equity, 2)
+    missing_px = [t for t in held if float(close.get(t, np.nan)) != float(close.get(t, np.nan))]
+    if missing_px:
+        # Equity is unknowable without prices: never trip (or record) a loss halt from missing data.
+        guard.append(f"NO PRICE DATA for {', '.join(sorted(missing_px))}: equity unknown")
+    else:
+        halted, eq_peak = loss_halt(eq_hist, halt_equity, today_d)
+        if halted:
+            guard.append(f"LOSS HALT: account ${halt_equity:,.0f} is {(1-halt_equity/eq_peak)*100:.0f}% below its 7-day high ${eq_peak:,.0f}")
+        eq_hist[today_d.isoformat()] = round(halt_equity, 2)
     if guard:
         notes.append("GUARD MODE: " + "; ".join(guard) + " -> no new buys, no VEQT selling (sell rules still active)")
     if open_syms:
