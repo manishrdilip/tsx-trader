@@ -1,5 +1,5 @@
-# India VMM bot - 2026-12-23 AM (LIVE)
-Signals from close of 2026-12-21. Equity Rs 23,820, cash Rs 2,754.
+# India VMM bot - 2026-12-23 PM (LIVE)
+Signals from close of 2026-12-22. Equity Rs 22,945, cash Rs 2,754.
 Strategy: vmm. Market NIFTYBEES.NS above 200-day. Ranking: riskadj.
 
 | Status | Action | Qty | Stock | Limit | Why |
@@ -8,15 +8,15 @@ Strategy: vmm. Market NIFTYBEES.NS above 200-day. Ranking: riskadj.
 
 | Holding | Qty | Close | 200d | % above | 12m % |
 |---|---|---|---|---|---|
-| CUPID.NS | 5 | 431.70 | 230.81 | 87.0 | 447 |
-| GCSL.NS | 2 | 915.40 | 545.54 | 67.8 | 179 |
-| INDSWFTLAB.NS | 7 | 326.85 | 251.20 | 30.1 | 241 |
-| MBAPL.NS | 12 | 196.68 | 141.85 | 38.7 | 142 |
-| NINSYS.NS | 1 | 1426.50 | 736.81 | 93.6 | 250 |
-| NRL.NS | 11 | 203.03 | 110.53 | 83.7 | 247 |
-| SBC.NS | 31 | 82.79 | 46.85 | 76.7 | 201 |
-| SHILPAMED.NS | 2 | 965.85 | 687.38 | 40.5 | 195 |
-| SHREEJISPG.NS | 2 | 958.75 | 610.49 | 57.0 | 189 |
-| TFCILTD.NS | 14 | 168.06 | 110.44 | 52.2 | 161 |
+| CUPID.NS | 5 | 402.90 | 232.41 | 73.4 | 411 |
+| GCSL.NS | 2 | 842.50 | 547.94 | 53.8 | 157 |
+| INDSWFTLAB.NS | 7 | 309.25 | 252.00 | 22.7 | 223 |
+| MBAPL.NS | 12 | 192.93 | 142.34 | 35.5 | 137 |
+| NINSYS.NS | 1 | 1426.20 | 742.33 | 92.1 | 250 |
+| NRL.NS | 11 | 206.67 | 111.30 | 85.7 | 253 |
+| SBC.NS | 31 | 78.02 | 47.08 | 65.7 | 183 |
+| SHILPAMED.NS | 2 | 940.70 | 690.39 | 36.3 | 187 |
+| SHREEJISPG.NS | 2 | 908.90 | 613.04 | 48.3 | 174 |
+| TFCILTD.NS | 14 | 156.66 | 110.87 | 41.3 | 143 |
 
-- slots 10, slot value Rs 2382, cap 15% = Rs 3573
+- slots 10, slot value Rs 2294, cap 15% = Rs 3442
