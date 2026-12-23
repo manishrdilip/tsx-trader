@@ -1,0 +1,116 @@
+[
+  {
+    "symbol": "NVEI.TO",
+    "effective": "2024-11-15",
+    "type": "cash_takeover",
+    "currency": "USD",
+    "cash_per_share": 34,
+    "source": "https://www.nuvei.com/posts/nuvei-announces-completion-of-going-private-transaction"
+  },
+  {
+    "symbol": "CPLF.TO",
+    "effective": "2024-08-29",
+    "type": "cash_takeover",
+    "currency": "CAD",
+    "cash_per_share": 12,
+    "source": "https://www.ifs.com/fr/insights/news/ifs-completes-copperleaf-acquisition"
+  },
+  {
+    "symbol": "SNC.TO",
+    "effective": "2023-09-18",
+    "type": "ticker_continuity",
+    "successor": "ATRL.TO",
+    "shares_per_share": 1,
+    "source": "https://www.atkinsrealis.com/en/media/press-releases/2023/12-09-2023"
+  },
+  {
+    "symbol": "SCL.TO",
+    "effective": "2023-06-07",
+    "type": "ticker_continuity",
+    "successor": "MATR.TO",
+    "shares_per_share": 1,
+    "source": "https://www.m-x.ca/f_circulaires_en/079-23_en.pdf"
+  },
+  {
+    "effective": "2020-03-31",
+    "currency": "CAD",
+    "source": "https://www.investpsp.com/en/news/psp-investments-and-atrf-complete-acquisition-of-altagas-canada-inc/",
+    "type": "cash_takeover",
+    "symbol": "ACI.TO",
+    "cash_per_share": 33.5
+  },
+  {
+    "effective": "2023-04-06",
+    "currency": "CAD",
+    "source": "https://www.thomabravo.com/press-releases/magnet-forensics-announces-closing-of-plan-of-arrangement-with-thoma-bravo",
+    "type": "cash_takeover",
+    "symbol": "MAGT.TO",
+    "coverage": "Publicly traded subordinate voting shares outside the named rollover group",
+    "cash_per_share": 44.25
+  },
+  {
+    "effective": "2021-12-17",
+    "terms_source": "https://www.sec.gov/Archives/edgar/data/1017413/000101741321000048/a1192021acqofstormresltd.htm",
+    "currency": "CAD",
+    "source": "https://www.cnrl.com/content/uploads/2022/09/q421-interim-report.pdf#page=43",
+    "type": "cash_takeover",
+    "symbol": "SRX.TO",
+    "cash_per_share": 6.28
+  },
+  {
+    "effective": "2019-05-01",
+    "terms_source": "https://www.morganstanley.com/press-releases/morgan-stanley-to-acquire-solium--creating-a-leading-provider-of",
+    "currency": "CAD",
+    "source": "https://www.morganstanley.com/press-releases/morgan-stanley-completes-acquisition-of-solium/",
+    "type": "cash_takeover",
+    "symbol": "SUM.TO",
+    "cash_per_share": 19.15
+  },
+  {
+    "effective": "2019-09-27",
+    "currency": "CAD",
+    "source": "https://www.globenewswire.com/news-release/2019/09/27/1921862/0/en/Valener-Announces-Closing-of-Arrangement.html",
+    "type": "cash_takeover",
+    "symbol": "VNR.TO",
+    "coverage": "Common shares; the acquirer alone received the September 30 record-date common dividend",
+    "cash_per_share": 26.0
+  },
+  {
+    "symbol": "BITF.TO",
+    "type": "share_conversion",
+    "shares_per_share": 1,
+    "source": "https://www.sec.gov/Archives/edgar/data/1812477/000121390026038080/ea028450001ex99-1.htm",
+    "effective": "2026-04-01",
+    "successor": "KEEL.TO"
+  },
+  {
+    "type": "mixed_cash_and_shares_default",
+    "successor": "ACB.TO",
+    "shares_per_share": 3.575,
+    "effective": "2018-07-25",
+    "symbol": "LEAF.TO",
+    "currency": "CAD",
+    "terms_source": "https://www.sec.gov/Archives/edgar/data/1683541/000106299318003989/exhibit99-178.htm",
+    "cash_per_share": 1E-06,
+    "source": "https://www.sec.gov/Archives/edgar/data/1683541/000168354119000008/acb_ex99-7.htm"
+  },
+  {
+    "symbol": "LSG.TO",
+    "type": "share_conversion",
+    "shares_per_share": 0.1467,
+    "source": "https://www.sec.gov/Archives/edgar/data/1279944/000110262416002465/exh99_1.htm",
+    "effective": "2016-04-01",
+    "successor": "THO.TO"
+  },
+  {
+    "type": "cash_or_shares_election",
+    "successor": "RYAM.US",
+    "effective": "2017-11-17",
+    "coverage": "Holder election and cash/stock proration must be settled before assigning the actual consideration",
+    "symbol": "TMB.TO",
+    "election_share_ratio": 0.2542,
+    "terms_source": "https://www.sec.gov/Archives/edgar/data/1597672/000089882217000154/pressrelease.htm",
+    "election_cash_cad": 4.75,
+    "source": "https://www.sec.gov/Archives/edgar/data/1597672/000159767217000059/announcetembecacquisitionc.htm"
+  }
+]

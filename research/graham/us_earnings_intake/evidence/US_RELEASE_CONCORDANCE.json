@@ -1,0 +1,62 @@
+{
+  "cases": [
+    {
+      "symbol": "NVDA.US",
+      "calendar_http": 200,
+      "filing_http": 200,
+      "filing_accession_matched": true,
+      "provider_filing_has_clock": false,
+      "provider_eps_matches_adjusted": true,
+      "provider_eps_matches_gaap": false,
+      "provider_fiscal_matches_issuer": false,
+      "provider_currency_explicit": false,
+      "provider_cal_clock_explicit": false,
+      "wire_clock_independently_proved": false,
+      "sec_acceptance_et": "2026-11-17T16:20:51-05:00",
+      "sec_minus_scheduled_issuer_seconds": null,
+      "issuer_revenue_and_guidance_available": true,
+      "matched_revenue_consensus_before_release": false,
+      "matched_eps_consensus_before_release": false,
+      "admitted_models": [],
+      "publication_source": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027/",
+      "sec_index": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088-index.html"
+    },
+    {
+      "symbol": "WMT.US",
+      "calendar_http": 200,
+      "filing_http": 200,
+      "filing_accession_matched": true,
+      "provider_filing_has_clock": false,
+      "provider_eps_matches_adjusted": true,
+      "provider_eps_matches_gaap": false,
+      "provider_fiscal_matches_issuer": true,
+      "provider_currency_explicit": true,
+      "provider_cal_clock_explicit": false,
+      "wire_clock_independently_proved": false,
+      "sec_acceptance_et": "2026-11-19T06:58:52-05:00",
+      "sec_minus_scheduled_issuer_seconds": 3532.0,
+      "issuer_revenue_and_guidance_available": true,
+      "matched_revenue_consensus_before_release": false,
+      "matched_eps_consensus_before_release": false,
+      "admitted_models": [],
+      "publication_source": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000168/earningsreleasefy27q3.htm",
+      "sec_index": "https://www.sec.gov/Archives/edgar/data/104169/0000104169-26-000168-index.html"
+    }
+  ],
+  "models": {
+    "deterministic": {
+      "needs": "same vintage, comparable actual, stamped executable quote",
+      "tested_on_returns": false
+    },
+    "statistical": {
+      "needs": "same observable input, passing development event sample and fresh evaluation",
+      "tested_on_returns": false
+    },
+    "frozen_ai": {
+      "needs": "same observable input and validated features; no release-derived price access",
+      "tested_on_returns": false
+    }
+  },
+  "matched_factor_families_tested": 0,
+  "limitation": "Clock/basis concordance on two selected public records; fundamental surprise, guidance and text incremental predictive value cannot be measured from this sample."
+}

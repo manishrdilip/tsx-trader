@@ -1,0 +1,997 @@
+{
+  "protocol_sha256": "4b92273fe0505448c436b48e6f1a97a7a0011a6cda890fc7e618f871a938337b",
+  "calendars": {
+    "calendar_recent": {
+      "TSX": {
+        "events": 308,
+        "estimates": 219,
+        "actuals": 294,
+        "explicit_currency": 0,
+        "market_clock_label": 304,
+        "basis_explicit": 0,
+        "timestamp_explicit": 0
+      },
+      "US": {
+        "events": 2263,
+        "estimates": 1456,
+        "actuals": 2144,
+        "explicit_currency": 15,
+        "market_clock_label": 1577,
+        "basis_explicit": 0,
+        "timestamp_explicit": 0
+      },
+      "TSXV": {
+        "events": 1043,
+        "estimates": 102,
+        "actuals": 77,
+        "explicit_currency": 0,
+        "market_clock_label": 1043,
+        "basis_explicit": 0,
+        "timestamp_explicit": 0
+      }
+    },
+    "calendar_future": {
+      "TSXV": {
+        "events": 231,
+        "estimates": 14,
+        "actuals": 0,
+        "explicit_currency": 0,
+        "market_clock_label": 231,
+        "basis_explicit": 0,
+        "timestamp_explicit": 0
+      },
+      "US": {
+        "events": 1292,
+        "estimates": 1086,
+        "actuals": 0,
+        "explicit_currency": 15,
+        "market_clock_label": 804,
+        "basis_explicit": 0,
+        "timestamp_explicit": 0
+      },
+      "TSX": {
+        "events": 52,
+        "estimates": 42,
+        "actuals": 0,
+        "explicit_currency": 0,
+        "market_clock_label": 52,
+        "basis_explicit": 0,
+        "timestamp_explicit": 0
+      }
+    },
+    "calendar_named": {
+      "US": {
+        "events": 1,
+        "estimates": 1,
+        "actuals": 1,
+        "explicit_currency": 0,
+        "market_clock_label": 1,
+        "basis_explicit": 0,
+        "timestamp_explicit": 0
+      }
+    }
+  },
+  "quotes": {
+    "utc": "2026-12-23T15:53:03.739163+00:00",
+    "state_probe_start": "2026-12-23T15:53:03.740163+00:00",
+    "rows": {
+      "AAPL": {
+        "messages": 81,
+        "uncrossed_with_size": 81,
+        "fresh": 81,
+        "median_age_ms": 3253.05,
+        "descriptive_spread_bps": 2.927,
+        "window_large_enough_for_CAD2500_proxy_count": 10,
+        "price_sz_schema": [
+          "ap",
+          "as",
+          "bp",
+          "bs",
+          "s",
+          "t"
+        ],
+        "status_events_seen": 1,
+        "route_and_firm_size_verified": false
+      },
+      "MSFT": {
+        "messages": 30,
+        "uncrossed_with_size": 30,
+        "fresh": 30,
+        "median_age_ms": 3297.98,
+        "descriptive_spread_bps": 2.409,
+        "window_large_enough_for_CAD2500_proxy_count": 17,
+        "price_sz_schema": [
+          "ap",
+          "as",
+          "bp",
+          "bs",
+          "s",
+          "t"
+        ],
+        "status_events_seen": 1,
+        "route_and_firm_size_verified": false
+      },
+      "NVDA": {
+        "messages": 969,
+        "uncrossed_with_size": 969,
+        "fresh": 969,
+        "median_age_ms": 2870.18,
+        "descriptive_spread_bps": 1.473,
+        "window_large_enough_for_CAD2500_proxy_count": 788,
+        "price_sz_schema": [
+          "ap",
+          "as",
+          "bp",
+          "bs",
+          "s",
+          "t"
+        ],
+        "status_events_seen": 1,
+        "route_and_firm_size_verified": false
+      },
+      "AMD": {
+        "messages": 25,
+        "uncrossed_with_size": 25,
+        "fresh": 25,
+        "median_age_ms": 3759.4,
+        "descriptive_spread_bps": 8.188,
+        "window_large_enough_for_CAD2500_proxy_count": 2,
+        "price_sz_schema": [
+          "ap",
+          "as",
+          "bp",
+          "bs",
+          "s",
+          "t"
+        ],
+        "status_events_seen": 1,
+        "route_and_firm_size_verified": false
+      },
+      "F": {
+        "messages": 84,
+        "uncrossed_with_size": 84,
+        "fresh": 84,
+        "median_age_ms": 2891.46,
+        "descriptive_spread_bps": 7.952,
+        "window_large_enough_for_CAD2500_proxy_count": 76,
+        "price_sz_schema": [
+          "ap",
+          "as",
+          "bp",
+          "bs",
+          "s",
+          "t"
+        ],
+        "status_events_seen": 1,
+        "route_and_firm_size_verified": false
+      },
+      "KO": {
+        "messages": 55,
+        "uncrossed_with_size": 55,
+        "fresh": 54,
+        "median_age_ms": 2210.49,
+        "descriptive_spread_bps": 2.135,
+        "window_large_enough_for_CAD2500_proxy_count": 38,
+        "price_sz_schema": [
+          "ap",
+          "as",
+          "bp",
+          "bs",
+          "s",
+          "t"
+        ],
+        "status_events_seen": 1,
+        "route_and_firm_size_verified": false
+      },
+      "GME": {
+        "messages": 14,
+        "uncrossed_with_size": 14,
+        "fresh": 14,
+        "median_age_ms": 3510.51,
+        "descriptive_spread_bps": 28.382,
+        "window_large_enough_for_CAD2500_proxy_count": 3,
+        "price_sz_schema": [
+          "ap",
+          "as",
+          "bp",
+          "bs",
+          "s",
+          "t"
+        ],
+        "status_events_seen": 1,
+        "route_and_firm_size_verified": false
+      },
+      "SPY": {
+        "messages": 946,
+        "uncrossed_with_size": 946,
+        "fresh": 946,
+        "median_age_ms": 3184.32,
+        "descriptive_spread_bps": 0.411,
+        "window_large_enough_for_CAD2500_proxy_count": 927,
+        "price_sz_schema": [
+          "ap",
+          "as",
+          "bp",
+          "bs",
+          "s",
+          "t"
+        ],
+        "status_events_seen": 1,
+        "route_and_firm_size_verified": false
+      },
+      "RY.TO": {
+        "messages": 0,
+        "uncrossed_with_size": 0,
+        "fresh": 0,
+        "median_age_ms": null,
+        "descriptive_spread_bps": null,
+        "window_large_enough_for_CAD2500_proxy_count": 0,
+        "price_sz_schema": [],
+        "status_events_seen": 0,
+        "route_and_firm_size_verified": false
+      },
+      "SHOP.TO": {
+        "messages": 0,
+        "uncrossed_with_size": 0,
+        "fresh": 0,
+        "median_age_ms": null,
+        "descriptive_spread_bps": null,
+        "window_large_enough_for_CAD2500_proxy_count": 0,
+        "price_sz_schema": [],
+        "status_events_seen": 0,
+        "route_and_firm_size_verified": false
+      },
+      "CNQ.TO": {
+        "messages": 0,
+        "uncrossed_with_size": 0,
+        "fresh": 0,
+        "median_age_ms": null,
+        "descriptive_spread_bps": null,
+        "window_large_enough_for_CAD2500_proxy_count": 0,
+        "price_sz_schema": [],
+        "status_events_seen": 0,
+        "route_and_firm_size_verified": false
+      },
+      "SU.TO": {
+        "messages": 0,
+        "uncrossed_with_size": 0,
+        "fresh": 0,
+        "median_age_ms": null,
+        "descriptive_spread_bps": null,
+        "window_large_enough_for_CAD2500_proxy_count": 0,
+        "price_sz_schema": [],
+        "status_events_seen": 0,
+        "route_and_firm_size_verified": false
+      },
+      "PNG.V": {
+        "messages": 0,
+        "uncrossed_with_size": 0,
+        "fresh": 0,
+        "median_age_ms": null,
+        "descriptive_spread_bps": null,
+        "window_large_enough_for_CAD2500_proxy_count": 0,
+        "price_sz_schema": [],
+        "status_events_seen": 0,
+        "route_and_firm_size_verified": false
+      },
+      "SYH.V": {
+        "messages": 0,
+        "uncrossed_with_size": 0,
+        "fresh": 0,
+        "median_age_ms": null,
+        "descriptive_spread_bps": null,
+        "window_large_enough_for_CAD2500_proxy_count": 0,
+        "price_sz_schema": [],
+        "status_events_seen": 0,
+        "route_and_firm_size_verified": false
+      },
+      "NILI.V": {
+        "messages": 0,
+        "uncrossed_with_size": 0,
+        "fresh": 0,
+        "median_age_ms": null,
+        "descriptive_spread_bps": null,
+        "window_large_enough_for_CAD2500_proxy_count": 0,
+        "price_sz_schema": [],
+        "status_events_seen": 0,
+        "route_and_firm_size_verified": false
+      },
+      "XIU.TO": {
+        "messages": 0,
+        "uncrossed_with_size": 0,
+        "fresh": 0,
+        "median_age_ms": null,
+        "descriptive_spread_bps": null,
+        "window_large_enough_for_CAD2500_proxy_count": 0,
+        "price_sz_schema": [],
+        "status_events_seen": 0,
+        "route_and_firm_size_verified": false
+      }
+    },
+    "controls": [
+      200
+    ],
+    "state_controls": [
+      200
+    ]
+  },
+  "endpoint_matrix": {
+    "calendar_recent": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:06.807575+00:00",
+      "rows": 8376,
+      "fields": [
+        "actual",
+        "before_after_market",
+        "code",
+        "currency",
+        "date",
+        "difference",
+        "estimate",
+        "percent",
+        "report_date"
+      ]
+    },
+    "calendar_future": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:06.489038+00:00",
+      "rows": 7317,
+      "fields": [
+        "actual",
+        "before_after_market",
+        "code",
+        "currency",
+        "date",
+        "difference",
+        "estimate",
+        "percent",
+        "report_date"
+      ]
+    },
+    "calendar_named": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:05.991671+00:00",
+      "rows": 1,
+      "fields": [
+        "actual",
+        "before_after_market",
+        "code",
+        "currency",
+        "date",
+        "difference",
+        "estimate",
+        "percent",
+        "report_date"
+      ]
+    },
+    "estimate_trends": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:06.520449+00:00",
+      "rows": 936,
+      "fields": [
+        "code",
+        "date",
+        "earningsEstimateAvg",
+        "earningsEstimateGrowth",
+        "earningsEstimateHigh",
+        "earningsEstimateLow",
+        "earningsEstimateNumberOfAnalysts",
+        "earningsEstimateYearAgoEps",
+        "epsRevisionsDownLast30days",
+        "epsRevisionsUpLast30days",
+        "epsRevisionsUpLast7days",
+        "epsTrend30daysAgo",
+        "epsTrend60daysAgo",
+        "epsTrend7daysAgo",
+        "epsTrend90daysAgo",
+        "epsTrendCurrent",
+        "growth",
+        "period",
+        "revenueEstimateAvg",
+        "revenueEstimateGrowth",
+        "revenueEstimateHigh",
+        "revenueEstimateLow",
+        "revenueEstimateNumberOfAnalysts",
+        "revenueEstimateYearAgoEps"
+      ],
+      "forward_rows_with_eps": 60,
+      "forward_rows_with_revenue": 60
+    },
+    "valuation_fx": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:07.469669+00:00",
+      "rows": 39,
+      "fields": [
+        "adjusted_close",
+        "close",
+        "date",
+        "high",
+        "low",
+        "open",
+        "volume"
+      ]
+    },
+    "AAPL_news": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:08.992646+00:00",
+      "rows": 10,
+      "fields": [
+        "content",
+        "date",
+        "link",
+        "sentiment",
+        "symbols",
+        "tags",
+        "title"
+      ]
+    },
+    "AAPL_filings_overview": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:08.858745+00:00",
+      "rows": 1,
+      "fields": [
+        "data",
+        "links",
+        "meta"
+      ]
+    },
+    "AAPL_8k": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:09.163632+00:00",
+      "rows": 20,
+      "fields": [
+        "accession_number",
+        "exhibits",
+        "filed_at",
+        "item_sections",
+        "items",
+        "period_of_report"
+      ]
+    },
+    "US_active": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:12.460327+00:00",
+      "rows": 50236,
+      "fields": [
+        "Code",
+        "Country",
+        "Currency",
+        "Exchange",
+        "Isin",
+        "Name",
+        "Type"
+      ]
+    },
+    "US_delisted": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:13.803479+00:00",
+      "rows": 60535,
+      "fields": [
+        "Code",
+        "Country",
+        "Currency",
+        "Exchange",
+        "Isin",
+        "Name",
+        "Type"
+      ]
+    },
+    "US_symbol_changes": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:11.208940+00:00",
+      "rows": 260,
+      "fields": [
+        "company_name",
+        "effective",
+        "exchange",
+        "new_symbol",
+        "old_symbol"
+      ]
+    },
+    "NVDA_splits": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:11.342468+00:00",
+      "rows": 2,
+      "fields": [
+        "date",
+        "split"
+      ]
+    },
+    "AAPL_dividends": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:13.232107+00:00",
+      "rows": 12,
+      "fields": [
+        "currency",
+        "date",
+        "declarationDate",
+        "paymentDate",
+        "period",
+        "recordDate",
+        "unadjustedValue",
+        "value"
+      ]
+    },
+    "ATVI_delisted_daily": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:13.444067+00:00",
+      "rows": 9,
+      "fields": [
+        "adjusted_close",
+        "close",
+        "date",
+        "high",
+        "low",
+        "open",
+        "volume"
+      ]
+    },
+    "GE_spinoff_history": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:14.834729+00:00",
+      "rows": 7,
+      "fields": [
+        "adjusted_close",
+        "close",
+        "date",
+        "high",
+        "low",
+        "open",
+        "volume"
+      ]
+    },
+    "US_delayed_book": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:15.503823+00:00",
+      "rows": 0,
+      "fields": []
+    },
+    "daily_AAPL.US": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:15.671826+00:00",
+      "rows": 31,
+      "fields": [
+        "adjusted_close",
+        "close",
+        "date",
+        "high",
+        "low",
+        "open",
+        "volume"
+      ]
+    },
+    "daily_MSFT.US": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:16.160481+00:00",
+      "rows": 31,
+      "fields": [
+        "adjusted_close",
+        "close",
+        "date",
+        "high",
+        "low",
+        "open",
+        "volume"
+      ]
+    },
+    "daily_NVDA.US": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:16.999710+00:00",
+      "rows": 31,
+      "fields": [
+        "adjusted_close",
+        "close",
+        "date",
+        "high",
+        "low",
+        "open",
+        "volume"
+      ]
+    },
+    "daily_AMD.US": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:17.716730+00:00",
+      "rows": 31,
+      "fields": [
+        "adjusted_close",
+        "close",
+        "date",
+        "high",
+        "low",
+        "open",
+        "volume"
+      ]
+    },
+    "daily_F.US": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:17.850825+00:00",
+      "rows": 31,
+      "fields": [
+        "adjusted_close",
+        "close",
+        "date",
+        "high",
+        "low",
+        "open",
+        "volume"
+      ]
+    },
+    "daily_KO.US": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:18.380826+00:00",
+      "rows": 31,
+      "fields": [
+        "adjusted_close",
+        "close",
+        "date",
+        "high",
+        "low",
+        "open",
+        "volume"
+      ]
+    },
+    "daily_GME.US": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:19.142252+00:00",
+      "rows": 31,
+      "fields": [
+        "adjusted_close",
+        "close",
+        "date",
+        "high",
+        "low",
+        "open",
+        "volume"
+      ]
+    },
+    "daily_SPY.US": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:19.904219+00:00",
+      "rows": 31,
+      "fields": [
+        "adjusted_close",
+        "close",
+        "date",
+        "high",
+        "low",
+        "open",
+        "volume"
+      ]
+    },
+    "daily_RY.TO": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:20.034684+00:00",
+      "rows": 32,
+      "fields": [
+        "adjusted_close",
+        "close",
+        "date",
+        "high",
+        "low",
+        "open",
+        "volume"
+      ]
+    },
+    "daily_SHOP.TO": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:20.577687+00:00",
+      "rows": 32,
+      "fields": [
+        "adjusted_close",
+        "close",
+        "date",
+        "high",
+        "low",
+        "open",
+        "volume"
+      ]
+    },
+    "daily_CNQ.TO": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:21.353364+00:00",
+      "rows": 32,
+      "fields": [
+        "adjusted_close",
+        "close",
+        "date",
+        "high",
+        "low",
+        "open",
+        "volume"
+      ]
+    },
+    "daily_SU.TO": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:22.160972+00:00",
+      "rows": 32,
+      "fields": [
+        "adjusted_close",
+        "close",
+        "date",
+        "high",
+        "low",
+        "open",
+        "volume"
+      ]
+    },
+    "daily_PNG.V": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:22.255957+00:00",
+      "rows": 32,
+      "fields": [
+        "adjusted_close",
+        "close",
+        "date",
+        "high",
+        "low",
+        "open",
+        "volume"
+      ]
+    },
+    "daily_SYH.V": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:22.764310+00:00",
+      "rows": 32,
+      "fields": [
+        "adjusted_close",
+        "close",
+        "date",
+        "high",
+        "low",
+        "open",
+        "volume"
+      ]
+    },
+    "daily_NILI.V": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:23.433487+00:00",
+      "rows": 25,
+      "fields": [
+        "adjusted_close",
+        "close",
+        "date",
+        "high",
+        "low",
+        "open",
+        "volume"
+      ]
+    },
+    "daily_XIU.TO": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:24.263588+00:00",
+      "rows": 32,
+      "fields": [
+        "adjusted_close",
+        "close",
+        "date",
+        "high",
+        "low",
+        "open",
+        "volume"
+      ]
+    },
+    "intraday_AAPL.US_1m": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:25.189212+00:00",
+      "rows": 6018,
+      "fields": [
+        "close",
+        "datetime",
+        "gmtoffset",
+        "high",
+        "low",
+        "open",
+        "timestamp",
+        "volume"
+      ]
+    },
+    "intraday_AAPL.US_5m": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:24.951560+00:00",
+      "rows": 378,
+      "fields": [
+        "close",
+        "datetime",
+        "gmtoffset",
+        "high",
+        "low",
+        "open",
+        "timestamp",
+        "volume"
+      ]
+    },
+    "intraday_AAPL.US_1h": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:25.586859+00:00",
+      "rows": 38,
+      "fields": [
+        "close",
+        "datetime",
+        "gmtoffset",
+        "high",
+        "low",
+        "open",
+        "timestamp",
+        "volume"
+      ]
+    },
+    "intraday_AMD.US_1m": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:27.107279+00:00",
+      "rows": 6067,
+      "fields": [
+        "close",
+        "datetime",
+        "gmtoffset",
+        "high",
+        "low",
+        "open",
+        "timestamp",
+        "volume"
+      ]
+    },
+    "intraday_AMD.US_5m": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:27.217285+00:00",
+      "rows": 378,
+      "fields": [
+        "close",
+        "datetime",
+        "gmtoffset",
+        "high",
+        "low",
+        "open",
+        "timestamp",
+        "volume"
+      ]
+    },
+    "intraday_AMD.US_1h": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:27.432059+00:00",
+      "rows": 38,
+      "fields": [
+        "close",
+        "datetime",
+        "gmtoffset",
+        "high",
+        "low",
+        "open",
+        "timestamp",
+        "volume"
+      ]
+    },
+    "intraday_RY.TO_1m": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:27.808059+00:00",
+      "rows": 0,
+      "fields": []
+    },
+    "intraday_RY.TO_5m": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:30.138768+00:00",
+      "rows": 378,
+      "fields": [
+        "close",
+        "datetime",
+        "gmtoffset",
+        "high",
+        "low",
+        "open",
+        "timestamp",
+        "volume"
+      ]
+    },
+    "intraday_RY.TO_1h": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:29.676012+00:00",
+      "rows": 38,
+      "fields": [
+        "close",
+        "datetime",
+        "gmtoffset",
+        "high",
+        "low",
+        "open",
+        "timestamp",
+        "volume"
+      ]
+    },
+    "intraday_PNG.V_1m": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:30.461049+00:00",
+      "rows": 0,
+      "fields": []
+    },
+    "intraday_PNG.V_5m": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:30.388930+00:00",
+      "rows": 373,
+      "fields": [
+        "close",
+        "datetime",
+        "gmtoffset",
+        "high",
+        "low",
+        "open",
+        "timestamp",
+        "volume"
+      ]
+    },
+    "intraday_PNG.V_1h": {
+      "status": 200,
+      "error": null,
+      "received_utc": "2026-12-23T15:53:30.856127+00:00",
+      "rows": 33,
+      "fields": [
+        "close",
+        "datetime",
+        "gmtoffset",
+        "high",
+        "low",
+        "open",
+        "timestamp",
+        "volume"
+      ]
+    }
+  },
+  "liquidity": {
+    "label": "median across fixed names of latest 20 positive-volume daily dollar bars in CAD; not book depth",
+    "by_sample": {
+      "US": {
+        "symbols": 8,
+        "median_daily_CAD_turnover": 17170541090
+      },
+      "TSX": {
+        "symbols": 5,
+        "median_daily_CAD_turnover": 547727791
+      },
+      "TSXV": {
+        "symbols": 3,
+        "median_daily_CAD_turnover": 216362
+      }
+    }
+  }
+}

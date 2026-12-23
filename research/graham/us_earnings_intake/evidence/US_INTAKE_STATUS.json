@@ -1,0 +1,25 @@
+{
+  "mode": "OBSERVATION_ONLY",
+  "seal": "4b92273fe0505448c436b48e6f1a97a7a0011a6cda890fc7e618f871a938337b",
+  "latest": {
+    "calendar": {
+      "receipt_utc": "2026-12-23T16:02:03.024856+00:00",
+      "rows": 1292,
+      "estimates": 1086,
+      "revenue_estimates": 0,
+      "explicit_estimate_basis": 0
+    },
+    "trends": {
+      "receipt_utc": "2026-12-23T15:55:19.860092+00:00",
+      "rows": 42,
+      "estimates": 42,
+      "revenue_estimates": 42,
+      "explicit_estimate_basis": 0
+    }
+  },
+  "successful_epochs": 3,
+  "failed_epochs": 0,
+  "independently_matched_prerelease_consensus": 0,
+  "paper_orders": 0,
+  "recorded": "2026-12-23T16:02:04.306710+00:00"
+}

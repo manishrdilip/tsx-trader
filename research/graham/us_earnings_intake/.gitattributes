@@ -1,0 +1,2 @@
+# The protocol's original bytes are sealed in the observation database.
+protocol.json -text whitespace=cr-at-eol

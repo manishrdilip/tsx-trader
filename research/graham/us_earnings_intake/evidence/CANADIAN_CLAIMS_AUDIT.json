@@ -1,0 +1,97 @@
+{
+  "actual_cash_receipts": 0,
+  "archived_issues": 422,
+  "distinct_symbol_reason_dates": 71,
+  "limitation": "Scope is saved Canadian account ledgers and documented events. A missing receipt is not a zero-dollar entitlement or economic recovery estimate. Historical audit records are never rewritten.",
+  "matched_public_sources": {
+    "ACI.TO": [
+      "https://www.investpsp.com/en/news/psp-investments-and-atrf-complete-acquisition-of-altagas-canada-inc/"
+    ],
+    "ASCU.TO": [
+      "https://www.sec.gov/Archives/edgar/data/1322422/000106299326003325/exhibit99-1.htm"
+    ],
+    "BITF.TO": [
+      "https://www.sec.gov/Archives/edgar/data/1812477/000121390026038080/ea028450001ex99-1.htm"
+    ],
+    "CIX.TO": [
+      "https://ir.cifinancial.com/news/news-details/2025/CI-Financial-and-Mubadala-Capital-Announce-Completion-of-Take-Private-Transaction-by-Mubadala-Capital/default.aspx"
+    ],
+    "CPLF.TO": [
+      "https://www.ifs.com/fr/insights/news/ifs-completes-copperleaf-acquisition"
+    ],
+    "GIVX.TO": [
+      "https://www.newsfilecorp.com/release/229279"
+    ],
+    "HEO.TO": [
+      "https://www.h2oinnovation.com/wp-content/uploads/2023/12/HEO_press_release_closing-transaction_ENG.pdf"
+    ],
+    "LEAF.TO": [
+      "https://www.sec.gov/Archives/edgar/data/1683541/000106299318003989/exhibit99-178.htm",
+      "https://www.sec.gov/Archives/edgar/data/1683541/000168354119000008/acb_ex99-7.htm"
+    ],
+    "LSG.TO": [
+      "https://www.sec.gov/Archives/edgar/data/1279944/000110262416002465/exh99_1.htm"
+    ],
+    "MAGT.TO": [
+      "https://www.thomabravo.com/press-releases/magnet-forensics-announces-closing-of-plan-of-arrangement-with-thoma-bravo"
+    ],
+    "MAXR.TO": [
+      "https://www.adventinternational.com/news/u-s-private-equity-firm-advent-international-and-bci-complete-acquisition-of-maxar-technologies/"
+    ],
+    "NSU.TO": [
+      "https://www.zijinmining.com/upload/file/2019/03/13/4bf4c42ec80648099e3650a429cec913.pdf"
+    ],
+    "NVEI.TO": [
+      "https://www.nuvei.com/posts/nuvei-announces-completion-of-going-private-transaction"
+    ],
+    "RFP.TO": [
+      "https://cdcc.ca/u_avis_en/035-23_en.pdf"
+    ],
+    "SCL.TO": [
+      "https://www.m-x.ca/f_circulaires_en/079-23_en.pdf"
+    ],
+    "SNC.TO": [
+      "https://www.atkinsrealis.com/en/media/press-releases/2023/12-09-2023"
+    ],
+    "SRX.TO": [
+      "https://www.cnrl.com/content/uploads/2022/09/q421-interim-report.pdf#page=43",
+      "https://www.sec.gov/Archives/edgar/data/1017413/000101741321000048/a1192021acqofstormresltd.htm"
+    ],
+    "SUM.TO": [
+      "https://www.morganstanley.com/press-releases/morgan-stanley-completes-acquisition-of-solium/",
+      "https://www.morganstanley.com/press-releases/morgan-stanley-to-acquire-solium--creating-a-leading-provider-of"
+    ],
+    "SW.TO": [
+      "https://www.sec.gov/Archives/edgar/data/88941/000119312523007227/d445992d8k.htm"
+    ],
+    "TMB.TO": [
+      "https://www.sec.gov/Archives/edgar/data/1597672/000089882217000154/pressrelease.htm",
+      "https://www.sec.gov/Archives/edgar/data/1597672/000159767217000059/announcetembecacquisitionc.htm"
+    ],
+    "TRQ.TO": [
+      "https://www.sec.gov/Archives/edgar/data/1158041/000115752322001751/a53077747ex99_1.htm"
+    ],
+    "UNS.TO": [
+      "https://investor.lkqcorp.com/news/news-details/2023/LKQ-Corporation-Completes-Acquisition-of-Uni-Select-Inc/default.aspx"
+    ],
+    "VNR.TO": [
+      "https://www.globenewswire.com/news-release/2019/09/27/1921862/0/en/Valener-Announces-Closing-of-Arrangement.html"
+    ]
+  },
+  "public_cases_registered": 27,
+  "state_by_issue": {
+    "no_final_open": {
+      "confirmed_unsettled_entitlement": 180,
+      "public_terms_known_election_unconfirmed": 9,
+      "public_terms_known_lot_unconfirmed": 29,
+      "successor_continuity_confirmed": 9,
+      "unresolved_terms": 54
+    },
+    "unpriced_split_fraction": {
+      "confirmed_split_fraction_treatment_pending": 19,
+      "unresolved_terms": 122
+    }
+  },
+  "symbols": 66,
+  "verified_liquidations": 0
+}
