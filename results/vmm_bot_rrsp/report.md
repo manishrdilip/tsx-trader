@@ -1,18 +1,16 @@
-# VMM bot — 2026-12-22 (LIVE)
-Signals from close of 2026-12-21. Account equity $382.14, cash $3.32.
-XIU above 200-day: yes. Momentum share 100%.
+# VMM bot — 2026-12-23 (LIVE)
+Signals from close of 2026-12-22. Account equity $3.32, cash $3.32.
+XIU above 200-day: NO (new buys paused). Momentum share 100%.
 
 No orders today.
 
-| Holding | Close | Sell line (200d) | % above | 12m % | High | 28% line |
-|---|---|---|---|---|---|---|
-| DRX.TO | 24.77 | 14.82 | 67.2 | 208 | 26.0 | 18.72 |
-| MDP.TO | 6.84 | 4.74 | 44.3 | 157 | 7.23 | 5.21 |
-| LGD.TO | 2.09 | 1.66 | 25.6 | 155 | 2.14 | 1.54 |
-| FTG.TO | 41.39 | 24.92 | 66.1 | 260 | 41.44 | 29.84 |
-| SOIL.TO | 7.31 | 6.62 | 10.5 | 225 | 8.35 | 6.01 |
-| BDT.TO | 86.93 | 64.18 | 35.4 | 208 | 86.93 | 62.59 |
-| MATR.TO | 19.36 | 15.61 | 24.0 | 147 | 19.36 | 13.94 |
-| QTRH.TO | 2.34 | 2.19 | 6.9 | 146 | 2.42 | 1.74 |
-| GUD.TO | 13.18 | 9.61 | 37.1 | 118 | 13.18 | 9.49 |
-
+- GUARD MODE: LOSS HALT: account $3 is 99% below its 7-day high $382 -> no new buys, no VEQT selling (sell rules still active)
+- DRX.TO: no price data, left alone
+- MDP.TO: no price data, left alone
+- LGD.TO: no price data, left alone
+- FTG.TO: no price data, left alone
+- SOIL.TO: no price data, left alone
+- BDT.TO: no price data, left alone
+- MATR.TO: no price data, left alone
+- QTRH.TO: no price data, left alone
+- GUD.TO: no price data, left alone
