@@ -1,0 +1,78 @@
+{
+  "status": "PASS_SIMULATED_LEDGER",
+  "fill_count": 129,
+  "direct_open_matches": {
+    "match": 129
+  },
+  "geometric_to_nov27": 0.0009678014526288692,
+  "nov27_ending_cad": 12927.532578176722,
+  "full_window": {
+    "avg_capital_utilization": 0.6507067781207453,
+    "cagr": 0.2739261545906202,
+    "current_underwater_sessions": 190,
+    "daily_geometric_net": 0.00096271857079851,
+    "ending_cad": 12875.612576728981,
+    "full_weeks": 203,
+    "longest_completed_peak_recovery_sessions": 162,
+    "longest_underwater_sessions": 190,
+    "max_drawdown": 0.2962668666660495,
+    "mean_weekly_cad": 39.051884621560205,
+    "median_weekly_cad": 52.15003275871277,
+    "net_cad": 7875.612576728981,
+    "positive_weeks": 123,
+    "return_ci": [
+      6.113572925566832e-05,
+      0.00183754819055052
+    ],
+    "sessions": 983,
+    "slippage": 88.82547022384406,
+    "total_fees": 208.14985551021283,
+    "trades": 64,
+    "unresolved": 3,
+    "weeks_at_least_cad150": 65,
+    "worst_month": -0.11054000510019513,
+    "worst_month_end": "2026-10-31"
+  },
+  "input_hashes": {
+    "equity.parquet": "0f07e12189fee493d3d4db1e2663cd0f1d4c0ed0c2bcca4e02f17f3a4d63561f",
+    "execution.json": "7bf861c9d6a49d8a11843698aafdceb12abe75aaddc038f52ec82a4a1b853735",
+    "trades.parquet": "6eb1923526cf16f62d3afa2f0937a8ac1baa1cea228da2cf223dc57b0a1a73c6"
+  },
+  "max_absolute_errors": {
+    "cash": 1.8189894035458565e-12,
+    "contributed": 0.0,
+    "equity": 5.4569682106375694e-12,
+    "invested": 0.0,
+    "receivables": 8.881784197001252e-16,
+    "stale_positions": 0.0,
+    "unsettled_cash": 9.094947017729282e-13
+  },
+  "totals": {
+    "declared_dividends": 164.12707999999995,
+    "fees": 208.14985551021283,
+    "slippage": 88.82547022384406
+  },
+  "closes": 64,
+  "sessions": 983,
+  "reconciliation_code_sha256": "a094009577228ee51a1d3818404aa89218823d66609774dd000d2cce94880a54",
+  "merger_sensitivity": {
+    "public_terms": [
+      "https://www.sec.gov/Archives/edgar/data/1322422/000106299326003325/exhibit99-1.htm",
+      "https://www.sec.gov/Archives/edgar/data/1322422/000106299326001351/exhibit99-2.htm",
+      "https://www.stockwatch.com/News/Item/Z-C%21ASCU-3836137/C/ASCU"
+    ],
+    "assumption": "Whole-share successor at published marks or hypothetical second opening sale; no reinvestment, no claim of broker receipt or executable fill.",
+    "results": {
+      "hypothetical_sale_at_second_open": {
+        "daily_net_nov27": 0.0009982407505537694,
+        "final_value_nov27": 13319.39682803672,
+        "max_drawdown": 0.27432288651837
+      },
+      "retain_successor_until_mark": {
+        "daily_net_nov27": 0.0009925351904707114,
+        "final_value_nov27": 13245.052578176721,
+        "max_drawdown": 0.28068348339575133
+      }
+    }
+  }
+}

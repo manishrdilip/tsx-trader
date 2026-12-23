@@ -1,0 +1,19 @@
+{
+  "alpha": 0.00625,
+  "cases": [
+    "reference",
+    "vol_base",
+    "vol_base+position_cap_6",
+    "vol_base+position_cap_8"
+  ],
+  "defence": "position_cap_6",
+  "fees": [
+    0.003,
+    0.0035,
+    0.004,
+    0.005
+  ],
+  "independent_sha256": "64d7af7866a5e3db5bb78f17317aff435f356de21f4fd8d33178ce54c1ec6f14",
+  "requirements": "0.10% per session; prefer <=20% DD; positive paired lower adjusted bound and consistent earlier positive returns; no unpriced terminal events.",
+  "significance": "Eight comparisons: two fixed combinations against frozen sizing at four costs in 2023-26. Historical carryover, no marketing or prospective promotion."
+}

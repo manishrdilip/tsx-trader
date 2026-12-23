@@ -1,0 +1,17 @@
+{
+  "next_calendar_rows": 283,
+  "next_estimates": 56,
+  "known_fiscal_period": 56,
+  "null_actual": 56,
+  "earlier_than_scheduled_ET_day": 56,
+  "explicit_CAD": 0,
+  "basis_available": 0,
+  "cumulative_calendar_epochs": 3,
+  "last_receipt": "2026-12-23T15:04:44.317115+00:00",
+  "decisions": 160,
+  "outcomes": 0,
+  "quotes": 0,
+  "expectations": 0,
+  "orders": 0,
+  "prospective_events": 40
+}

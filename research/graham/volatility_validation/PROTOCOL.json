@@ -1,0 +1,73 @@
+{
+  "base_volatility": "20 trading-session sample SD of log total returns; new risk budget scaled by min(1, 1.8%/vol)",
+  "capital": 5000,
+  "code": "b53bed209eca54c99c772ee744519125679b854ca37cdfb683af86736cfec2b0",
+  "defend": {
+    "position_cap_6": [
+      "cap",
+      0.06
+    ],
+    "position_cap_8": [
+      "cap",
+      0.08
+    ],
+    "trail_20": [
+      "trail",
+      0.2
+    ],
+    "trail_24": [
+      "trail",
+      0.24
+    ],
+    "vol_band_35": [
+      "vol_exit",
+      0.035
+    ],
+    "vol_band_45": [
+      "vol_exit",
+      0.045
+    ],
+    "xiu_sma200_10": [
+      "market",
+      10
+    ],
+    "xiu_sma200_5": [
+      "market",
+      5
+    ]
+  },
+  "fees": [
+    0.003,
+    0.0035,
+    0.004,
+    0.005
+  ],
+  "input": "42a22dfffc838e0729c9fec0703505d44cc2a7961ef613b218eec7b1ccc8bddb",
+  "paired_bootstrap": {
+    "block": 20,
+    "draws": 6000
+  },
+  "selection": [
+    "2011-18",
+    "2019-22"
+  ],
+  "selection_rule": "Find minimum worst drawdown across independent 2011-18 and 2019-22, conditional on positive CAGR and >=50% of matched baseline net/session in each. Break ties on net return then name.",
+  "windows": {
+    "2003-10": [
+      "2003-01-01",
+      "2010-12-31"
+    ],
+    "2011-18": [
+      "2011-01-01",
+      "2018-12-31"
+    ],
+    "2019-22": [
+      "2019-01-01",
+      "2022-12-31"
+    ],
+    "2023-26": [
+      "2023-01-01",
+      "2026-11-30"
+    ]
+  }
+}
