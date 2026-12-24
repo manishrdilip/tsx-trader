@@ -1,8 +1,10 @@
 # VMM bot — 2026-12-24 (LIVE)
-Signals from close of 2026-12-23. Account equity $1,946.49, cash $426.40.
+Signals from close of 2026-12-23. Account equity $2,294.31, cash $426.40.
 XIU above 200-day: yes. Momentum share 100%.
 
-No orders today.
+| Status | Action | Shares | Stock | Limit | Why |
+|---|---|---|---|---|---|
+| PENDING | BUY | 1 | CDR.TO | 3.49 | rank 16, 12m 100%, sell line 3.43 |
 
 | Holding | Close | Sell line (200d) | % above | 12m % | High | 28% line |
 |---|---|---|---|---|---|---|
@@ -13,6 +15,6 @@ No orders today.
 | QTRH.TO | 2.35 | 2.2 | 6.8 | 153 | 2.42 | 1.74 |
 | TOT.TO | 37.45 | 28.67 | 30.6 | 154 | 38.01 | 27.37 |
 
+- Open orders already waiting: ['VEQT.TO'] (no duplicates placed)
 - Slow mode: no review today (only the 28% emergency sell)
 - Price check: BB.TO: BUY skipped, no broker quote
-- Price check: GTE.TO: BUY skipped, no broker quote
