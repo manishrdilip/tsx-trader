@@ -1,0 +1,9 @@
+# Install torch==2.7.1 separately from the official cu126 index.
+pandas==2.2.3
+huggingface_hub==0.34.4
+safetensors==0.5.3
+einops==0.8.1
+exchange_calendars==4.13.3
+requests==2.32.5
+matplotlib==3.10.6
+tqdm==4.67.1
