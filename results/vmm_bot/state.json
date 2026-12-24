@@ -1,6 +1,6 @@
 {
   "last_rebalance_month": "2026-12",
-  "mom_share": 1.0,
+  "mom_share": 1,
   "ledger": {
     "SOIL.TO": 38,
     "FTG.TO": 13,
@@ -9,19 +9,18 @@
     "QTRH.TO": 14,
     "TOT.TO": 2
   },
-  "last_run_date": "2026-12-23",
+  "last_run_date": "2026-12-24",
   "run_slots": {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "slots": [
-      "AM",
-      "PM"
+      "AM"
     ]
   },
   "fund_date": "2026-11-17",
   "peaks": {
     "SOIL.TO": 8.66,
     "FTG.TO": 41.44,
-    "DRX.TO": 26.0,
+    "DRX.TO": 26,
     "BDT.TO": 86.93,
     "QTRH.TO": 2.42,
     "TOT.TO": 38.01
@@ -45,7 +44,8 @@
     "2026-12-18": 4488.61,
     "2026-12-21": 4563.64,
     "2026-12-22": 4584.16,
-    "2026-12-23": 426.4
+    "2026-12-23": 426.4,
+    "2026-12-24": 4559.55
   },
   "entry": {
     "SOIL.TO": "2026-11-10",
@@ -53,9 +53,20 @@
     "DRX.TO": "2026-11-24",
     "BDT.TO": "2026-11-24",
     "QTRH.TO": "2026-11-24",
-    "TOT.TO": "2026-12-21"
+    "TOT.TO": "2026-12-21",
+    "BB.TO": "2026-12-24",
+    "GTE.TO": "2026-12-24"
   },
   "last_review_month": "2026-11",
   "funded_cad": 4597.23,
-  "pending": {}
+  "pending": {
+    "BB.TO": {
+      "units": 20,
+      "pre_units": 0
+    },
+    "GTE.TO": {
+      "units": 3,
+      "pre_units": 0
+    }
+  }
 }
