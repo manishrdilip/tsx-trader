@@ -10,13 +10,16 @@
     "BDT.TO": 1,
     "MATR.TO": 1,
     "QTRH.TO": 1,
-    "GUD.TO": 1
+    "GUD.TO": 1,
+    "TOT.TO": 3,
+    "SDE.TO": 6
   },
   "last_run_date": "2026-12-24",
   "run_slots": {
     "date": "2026-12-24",
     "slots": [
-      "AM"
+      "AM",
+      "PM"
     ]
   },
   "fund_date": null,
@@ -29,7 +32,9 @@
     "BDT.TO": 86.93,
     "MATR.TO": 19.36,
     "QTRH.TO": 2.42,
-    "GUD.TO": 13.24
+    "GUD.TO": 13.24,
+    "TOT.TO": 37.45,
+    "SDE.TO": 15.28
   },
   "rebuy_blocks": {},
   "equity_hist": {
@@ -41,7 +46,7 @@
     "2026-12-21": 376.5,
     "2026-12-22": 382.14,
     "2026-12-23": 3.32,
-    "2026-12-24": 722.78
+    "2026-12-24": 724.04
   },
   "entry": {
     "DRX.TO": "2026-11-30",
@@ -53,23 +58,15 @@
     "MATR.TO": "2026-12-01",
     "QTRH.TO": "2026-12-02",
     "GUD.TO": "2026-12-10",
-    "GTE.TO": "2026-12-24",
     "TOT.TO": "2026-12-24",
-    "SDE.TO": "2026-12-24"
+    "SDE.TO": "2026-12-24",
+    "GTE.TO": "2026-12-24"
   },
   "last_review_month": "2026-12",
   "funded_cad": 0,
   "pending": {
     "GTE.TO": {
       "units": 10,
-      "pre_units": 0
-    },
-    "TOT.TO": {
-      "units": 3,
-      "pre_units": 0
-    },
-    "SDE.TO": {
-      "units": 6,
       "pre_units": 0
     }
   }
