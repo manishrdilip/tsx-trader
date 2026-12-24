@@ -1,16 +1,6 @@
 {
-  "date": "2026-12-23",
-  "sent": [
-    "ai:GCSL.NS"
-  ],
+  "date": "2026-12-24",
+  "sent": [],
   "seen_orders": {},
-  "log": [
-    {
-      "time": "09:20",
-      "text": "India VMM AI drop check: GCSL -10.18% vs Nifty -0.58% (-6.21 sigma).\nKEEP - no agreement or AI error, so KEEP (bot's own rules stay in charge) Error: HTTPError: HTTP Error 400: Bad Request\nNo action: the bot keeps it under its normal rules."
-    }
-  ],
-  "ai_seen": {
-    "GCSL.NS:ai": "2026-12-23"
-  }
+  "log": []
 }
