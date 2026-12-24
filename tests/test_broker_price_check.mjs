@@ -59,3 +59,10 @@ test("daily order limit stops everything", () => {
   const many = Array.from({ length: 3 }, (_, i) => ({ symbol: "X" + i, action: "BUY" }));
   assert.equal(preTradeCheck([o("SELL", "AAA", 1, 1)], snap, many, 3).keep.length, 0);
 });
+
+const { avgCost } = await import("../vmm_bot/broker.mjs");
+test("average buy price: read as a number, null when missing or zero", () => {
+  assert.equal(avgCost({ cost_basis: "118.2" }), 118.2);
+  assert.equal(avgCost({ average_purchase_price: 9.5 }), 9.5);
+  for (const p of [{}, { cost_basis: null }, { cost_basis: "0" }, { cost_basis: "n/a" }, null]) assert.equal(avgCost(p), null);
+});

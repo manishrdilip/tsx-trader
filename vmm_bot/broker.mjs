@@ -23,6 +23,12 @@ const st = new Snaptrade({ auth: SnaptradeAuth.personalApiKey({ clientId: SNAPTR
 const acct = VMM_ACCOUNT_ID;
 const num = (v) => (v == null ? null : Number(v));
 
+// Average price paid per share as the broker reports it (null when it does not). Unit-tested.
+export function avgCost(p) {
+  const v = Number(p?.cost_basis ?? p?.average_purchase_price ?? NaN);
+  return Number.isFinite(v) && v > 0 ? v : null;
+}
+
 async function snapshot(out) {
   const [pos, bal, ord] = await Promise.all([
     st.accountInformation.getAllAccountPositions({ accountId: acct }),
@@ -32,7 +38,7 @@ async function snapshot(out) {
   const raw = pos.data?.results ?? pos.data ?? [];
   const positions = raw.map((p) => {
     const i = p.instrument ?? p.symbol?.symbol ?? {};
-    return { symbol: i.raw_symbol || i.symbol, units: num(p.units), price: num(p.price), currency: i.currency?.code || i.currency || p.currency };
+    return { symbol: i.raw_symbol || i.symbol, units: num(p.units), price: num(p.price), avg_cost: avgCost(p), currency: i.currency?.code || i.currency || p.currency };
   });
   const cad = (bal.data || []).find((b) => (b.currency?.code || b.currency) === "CAD") || (bal.data || [])[0] || {};
   const snap = {

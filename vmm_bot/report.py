@@ -40,9 +40,12 @@ def main(plan_path, exec_path):
     else:
         L.append("No orders today.")
     if plan["holdings"]:
-        L += ["", "| Holding | Close | Sell line (200d) | % above | 12m % | High | 28% line |", "|---|---|---|---|---|---|---|"]
-        L += [f"| {h['ticker']} | {h['close']} | {h['sell_line']} | {h['pct_above']} | {h['r12_pct']} | {h.get('high','')} | {h.get('trail_line','')} |" for h in plan["holdings"]]
-    L += [""] + [f"- {n}" for n in plan["notes"]]
+        on = f"+{plan['profit_exit']:g}%" if plan.get("profit_exit") else "rule OFF"
+        L += ["", f"| Holding | Close | Sell line (200d) | % above | 12m % | High | 28% line | Buy price | Gain % | Profit sell ({on}) |", "|---|---|---|---|---|---|---|---|---|---|"]
+        L += [f"| {h['ticker']} | {h['close']} | {h['sell_line']} | {h['pct_above']} | {h['r12_pct']} | {h.get('high','')} | {h.get('trail_line','')} "
+              f"| {h.get('buy','?')} | {h.get('gain_pct','?')} | {h.get('profit_line','?')} |" for h in plan["holdings"]]
+    alerts = plan.get("alerts") or []
+    L += [""] + [f"- ALERT: {a}" for a in alerts] + [f"- {n}" for n in plan["notes"]]
     md = "\n".join(L)
     open(os.path.join(OUT, "report.md"), "w").write(md + "\n")
     with open(os.path.join(OUT, "log.jsonl"), "a") as f:
@@ -65,9 +68,10 @@ def main(plan_path, exec_path):
         body.append(f"{len(errs)} order error(s) - check report.md")
     pc = plan.get("price_check") or []
     body += ["PRICE CHECK: " + w for w in pc]
+    body += ["ALERT: " + a for a in alerts]
     title = f"VMM {plan.get('run_slot','')} run: {len(sells)} sell, {len(buys)} buy" + (" (GUARD)" if plan.get("guard") else "")
-    push(title, "\n".join(body), "high" if (sells or errs or pc or plan.get("guard")) else "default",
-         "warning" if (errs or pc or plan.get("guard")) else "moneybag")
+    push(title, "\n".join(body), "high" if (sells or errs or pc or alerts or plan.get("guard")) else "default",
+         "warning" if (errs or pc or alerts or plan.get("guard")) else "moneybag")
     print(md)
 
 
