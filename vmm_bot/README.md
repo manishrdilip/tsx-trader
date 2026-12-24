@@ -30,3 +30,19 @@ close since it started tracking it (`VMM_TRAIL_PCT`). After such a sale it buys 
 price is 10% below the sale price and the normal buy rules hold (`VMM_REBUY_DROP_PCT`). Highs are kept in
 `results/vmm_bot/state.json` (`peaks`, `rebuy_blocks`). Evidence: Stock project doc
 `claude/vmm-exit-rules-grid-2026-11-09.md`. Set `VMM_TRAIL_PCT=0` to switch it off.
+
+## Profit exit (added Dec 2026, OFF by default)
+Sells the whole holding (also when it is 1 share) once the close is 25% above the broker's average buy price.
+Checked every run in both accounts, including TFSA slow mode and its 6-month hold. All other sell rules stay.
+| Repo variable | Default | Meaning |
+|---|---|---|
+| `VMM_TFSA_PROFIT_EXIT` | `false` | `true` switches it on for the TFSA |
+| `VMM_RRSP_PROFIT_EXIT` | `false` | same for the RRSP. The test says leave it OFF there |
+| `VMM_PROFIT_EXIT_PCT` | `25` | gain that triggers the sale |
+
+- A stock sold this way is never bought back (`profit_blocks` in `state.json`), like the 28% rule.
+- The buy price is saved in `state.json` (`avg_cost`). If the broker gives none, or it does not fit the stock's price
+  history (a split, for example), the rule is skipped for that stock and a phone alert is sent.
+- With the rule on, a holding with no price is re-downloaded up to 3 times, then a phone alert is sent.
+- `report.md` always shows buy price, gain and profit-sell price, also while the rule is off.
+- Evidence: `results/profit_exit/REPORT.md` and `STRESS.md`.

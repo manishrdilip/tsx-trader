@@ -2,9 +2,6 @@
 # No broker secrets, no orders, does not touch vmm_bot/. Writes results/profit_exit/ only.
 name: Profit-exit backtest (research only)
 on:
-  push:
-    branches: [claude/profit-exit-test]
-    paths: ["lab/profit_exit_stress.py", ".github/workflows/profit_exit_test.yml"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -18,7 +15,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install pandas numpy requests
-      - run: python lab/profit_exit_stress.py
+      - run: python lab/profit_exit_test.py && python lab/profit_exit_stress.py
         env:
           EODHD_API_KEY: ${{ secrets.EODHD_API_KEY }}
       - name: Commit report
