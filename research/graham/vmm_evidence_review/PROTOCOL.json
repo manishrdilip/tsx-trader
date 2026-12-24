@@ -1,0 +1,13 @@
+{
+  "purpose": "Audit frozen development ledgers for incremental returns over the exact matched archived VMM reference. No new optimization.",
+  "windows": ["2003-10", "2011-18", "2019-22", "2023-26"],
+  "cost_per_side": ["0.003", "0.0035", "0.004", "0.005"],
+  "cases": ["vol_base", "vol_base+position_cap_6", "vol_base+position_cap_8"],
+  "reference": "reference",
+  "ledger_requirements": "Identical dates, fixed C$5,000, no contributions, finite positive equity, exact cash/invested/unsettled/receivable reconciliation and matched archived fee labels.",
+  "primary_statistic": "Mean of paired chronological daily log-return differences, as an equivalent geometric daily percentage.",
+  "bootstrap": {"primary_block": 21, "sensitivity_block": 63, "replicates": 16000, "alpha": 0.05, "comparisons": 48, "seed": 20261223},
+  "stress": "Subtract the top five positive relative sessions from cumulative log outperformance; keep the same total number of sessions and do not rerun the strategy.",
+  "objective": {"minimum_geometric_net_per_session": 0.001, "preferred_maximum_drawdown": 0.2},
+  "promotion": "Never advance using this audit alone. All returns are development proxies. Require dated corporate-action clearance, verifiable fills and prospective paired evidence against frozen VMM under identical funding and cost rules. The existing Kronos test has a momentum control only and cannot directly demonstrate superiority to VMM."
+}
