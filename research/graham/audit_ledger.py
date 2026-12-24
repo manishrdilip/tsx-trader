@@ -33,12 +33,19 @@ class Ledger:
         self.events.append(("buy", sym, n, px, fee))
         return n
 
-    def sell(self, sym, px, slip=0.0):
+    def sell(self, sym, px, slip=0.0, *, units=None):
         if not self.valid(px) or not 0 <= slip < 1:
             return False
-        n = self.shares.pop(sym, 0)
+        held = self.shares.get(sym, 0)
+        n = held if units is None else units
         if not n:
             return False
+        if (units is not None and type(n) is not int) or n < 0 or n > held:
+            raise ValueError("invalid sale quantity")
+        if n == held:
+            self.shares.pop(sym)
+        else:
+            self.shares[sym] = held - n
         gross = n * px * (1 - slip)
         fee = gross * self.fee
         self.cash += gross - fee

@@ -1,0 +1,975 @@
+{
+  "input_sha256": "915d693fba3206562754da9e3792f3199b96b23c63c7dc2b2d1a6d69cfcd23e1",
+  "later_slice_gate": {
+    "RRSP": {
+      "B": {
+        "by_cost": {
+          "0.003": false,
+          "0.005": false
+        },
+        "passes_matched_proxy": false
+      },
+      "C": {
+        "by_cost": {
+          "0.003": false,
+          "0.005": false
+        },
+        "passes_matched_proxy": false
+      },
+      "D": {
+        "by_cost": {
+          "0.003": false,
+          "0.005": false
+        },
+        "passes_matched_proxy": false
+      },
+      "E": {
+        "by_cost": {
+          "0.003": true,
+          "0.005": false
+        },
+        "passes_matched_proxy": false
+      },
+      "F": {
+        "by_cost": {
+          "0.003": false,
+          "0.005": false
+        },
+        "passes_matched_proxy": false
+      }
+    },
+    "TFSA": {
+      "B": {
+        "by_cost": {
+          "0.003": true,
+          "0.005": true
+        },
+        "passes_matched_proxy": true
+      },
+      "C": {
+        "by_cost": {
+          "0.003": true,
+          "0.005": true
+        },
+        "passes_matched_proxy": true
+      },
+      "D": {
+        "by_cost": {
+          "0.003": false,
+          "0.005": false
+        },
+        "passes_matched_proxy": false
+      },
+      "E": {
+        "by_cost": {
+          "0.003": false,
+          "0.005": false
+        },
+        "passes_matched_proxy": false
+      },
+      "F": {
+        "by_cost": {
+          "0.003": false,
+          "0.005": false
+        },
+        "passes_matched_proxy": false
+      }
+    }
+  },
+  "panels": {
+    "RRSP": {
+      "earlier": {
+        "0.003": {
+          "A": {
+            "CAGR": 0.14953663247716142,
+            "average_loss_CAD": -117.2502328745247,
+            "average_win_CAD": 403.0997129187908,
+            "closed_positions": 398,
+            "ending_CAD": 40397.69221676176,
+            "fees_CAD": 2813.268252917789,
+            "full_profit_exits": 0,
+            "max_drawdown": 0.266099815836767,
+            "partial_fills": 0,
+            "return_drawdown": 0.5619569183350782,
+            "slippage_CAD": 1282.1724648381478,
+            "terminal_issues": 47,
+            "trades_per_year": 26.546658144631117,
+            "win_rate": 0.4371859296482412,
+            "winners_became_losses": "42"
+          },
+          "B": {
+            "CAGR": 0.12316599416189544,
+            "average_loss_CAD": -101.28477802605677,
+            "average_win_CAD": 205.26238067187344,
+            "closed_positions": 409,
+            "ending_CAD": 28526.559546161196,
+            "fees_CAD": 2187.1026586563266,
+            "full_profit_exits": 0,
+            "max_drawdown": 0.19277788261308082,
+            "partial_fills": 194,
+            "return_drawdown": 0.6389010631945705,
+            "slippage_CAD": 1022.9937332358365,
+            "terminal_issues": 48,
+            "trades_per_year": 27.280359751643537,
+            "win_rate": 0.5476772616136919,
+            "winners_became_losses": "0"
+          },
+          "C": {
+            "CAGR": 0.12811040916141048,
+            "average_loss_CAD": -102.03303526872963,
+            "average_win_CAD": 263.33461991876516,
+            "closed_positions": 408,
+            "ending_CAD": 30468.42059367242,
+            "fees_CAD": 2349.777940193726,
+            "full_profit_exits": 0,
+            "max_drawdown": 0.20870141342256465,
+            "partial_fills": 147,
+            "return_drawdown": 0.6138454314251389,
+            "slippage_CAD": 1094.410491056323,
+            "terminal_issues": 48,
+            "trades_per_year": 27.2136596055515,
+            "win_rate": 0.48284313725490197,
+            "winners_became_losses": "26"
+          },
+          "D": {
+            "CAGR": 0.09451184323476691,
+            "average_loss_CAD": -94.77575766317076,
+            "average_win_CAD": 159.43617706434105,
+            "closed_positions": 607,
+            "ending_CAD": 19363.403189704746,
+            "fees_CAD": 2718.4072756053383,
+            "full_profit_exits": 263,
+            "max_drawdown": 0.29269143621846694,
+            "partial_fills": 0,
+            "return_drawdown": 0.3229060762960711,
+            "slippage_CAD": 1206.9308854551305,
+            "terminal_issues": 44,
+            "trades_per_year": 40.48698867786705,
+            "win_rate": 0.4958813838550247,
+            "winners_became_losses": "7"
+          },
+          "E": {
+            "CAGR": 0.15852078859950192,
+            "average_loss_CAD": -115.99359751720884,
+            "average_win_CAD": 413.7877373228572,
+            "closed_positions": 413,
+            "ending_CAD": 45399.00502652276,
+            "fees_CAD": 3011.49148528366,
+            "full_profit_exits": 27,
+            "max_drawdown": 0.27580143420514824,
+            "partial_fills": 0,
+            "return_drawdown": 0.5747641924210954,
+            "slippage_CAD": 1367.5165933673381,
+            "terminal_issues": 47,
+            "trades_per_year": 27.547160336011686,
+            "win_rate": 0.44552058111380144,
+            "winners_became_losses": "42"
+          },
+          "F": {
+            "CAGR": 0.1055319965186634,
+            "average_loss_CAD": -99.72897073350619,
+            "average_win_CAD": 168.61524001551007,
+            "closed_positions": 645,
+            "ending_CAD": 22501.5119081341,
+            "fees_CAD": 2922.8132141315346,
+            "full_profit_exits": 263,
+            "max_drawdown": 0.25378002648797016,
+            "partial_fills": 0,
+            "return_drawdown": 0.4158404346437638,
+            "slippage_CAD": 1306.3007435596578,
+            "terminal_issues": 42,
+            "trades_per_year": 43.0215942293645,
+            "win_rate": 0.4945736434108527,
+            "winners_became_losses": "31"
+          }
+        },
+        "0.005": {
+          "A": {
+            "CAGR": 0.14372241338118097,
+            "average_loss_CAD": -113.24180605833384,
+            "average_win_CAD": 387.7835214445371,
+            "closed_positions": 400,
+            "ending_CAD": 37440.391655149,
+            "fees_CAD": 4461.587363960499,
+            "full_profit_exits": 0,
+            "max_drawdown": 0.2672213244249051,
+            "partial_fills": 0,
+            "return_drawdown": 0.5378403601976385,
+            "slippage_CAD": 1221.0934736592765,
+            "terminal_issues": 48,
+            "trades_per_year": 26.680058436815195,
+            "win_rate": 0.4275,
+            "winners_became_losses": "46"
+          },
+          "B": {
+            "CAGR": 0.1169995551953038,
+            "average_loss_CAD": -98.80755188300098,
+            "average_win_CAD": 193.38731029764878,
+            "closed_positions": 409,
+            "ending_CAD": 26266.560753510355,
+            "fees_CAD": 3461.8894615921104,
+            "full_profit_exits": 0,
+            "max_drawdown": 0.19583195431860956,
+            "partial_fills": 194,
+            "return_drawdown": 0.5974487442685218,
+            "slippage_CAD": 972.2547604681855,
+            "terminal_issues": 47,
+            "trades_per_year": 27.280359751643537,
+            "win_rate": 0.5452322738386308,
+            "winners_became_losses": "0"
+          },
+          "C": {
+            "CAGR": 0.12182697549697252,
+            "average_loss_CAD": -99.23240216059109,
+            "average_win_CAD": 249.77081199311195,
+            "closed_positions": 408,
+            "ending_CAD": 28020.913589122534,
+            "fees_CAD": 3715.103173088199,
+            "full_profit_exits": 0,
+            "max_drawdown": 0.21195646161194348,
+            "partial_fills": 147,
+            "return_drawdown": 0.5747735859075491,
+            "slippage_CAD": 1039.2366254534124,
+            "terminal_issues": 48,
+            "trades_per_year": 27.2136596055515,
+            "win_rate": 0.47794117647058826,
+            "winners_became_losses": "27"
+          },
+          "D": {
+            "CAGR": 0.08681712034859324,
+            "average_loss_CAD": -89.90369327938213,
+            "average_win_CAD": 150.57464267779838,
+            "closed_positions": 607,
+            "ending_CAD": 17419.867444558295,
+            "fees_CAD": 4238.507034495346,
+            "full_profit_exits": 262,
+            "max_drawdown": 0.3015112830184612,
+            "partial_fills": 0,
+            "return_drawdown": 0.2879398723638396,
+            "slippage_CAD": 1132.6712873945826,
+            "terminal_issues": 45,
+            "trades_per_year": 40.48698867786705,
+            "win_rate": 0.4876441515650741,
+            "winners_became_losses": "7"
+          },
+          "E": {
+            "CAGR": 0.1526853366622134,
+            "average_loss_CAD": -112.95120381300374,
+            "average_win_CAD": 404.5767543471996,
+            "closed_positions": 411,
+            "ending_CAD": 42088.83514107923,
+            "fees_CAD": 4766.7985700140225,
+            "full_profit_exits": 28,
+            "max_drawdown": 0.2793639382109855,
+            "partial_fills": 0,
+            "return_drawdown": 0.5465463353645167,
+            "slippage_CAD": 1298.4140446020956,
+            "terminal_issues": 47,
+            "trades_per_year": 27.41376004382761,
+            "win_rate": 0.43309002433090027,
+            "winners_became_losses": "45"
+          },
+          "F": {
+            "CAGR": 0.09672688830961818,
+            "average_loss_CAD": -95.06236889193463,
+            "average_win_CAD": 156.2813635827313,
+            "closed_positions": 645,
+            "ending_CAD": 19959.307371929524,
+            "fees_CAD": 4540.118318144619,
+            "full_profit_exits": 263,
+            "max_drawdown": 0.2581981619475495,
+            "partial_fills": 0,
+            "return_drawdown": 0.3746226835234687,
+            "slippage_CAD": 1219.9372503657335,
+            "terminal_issues": 43,
+            "trades_per_year": 43.0215942293645,
+            "win_rate": 0.49147286821705427,
+            "winners_became_losses": "32"
+          }
+        }
+      },
+      "later": {
+        "0.003": {
+          "A": {
+            "CAGR": 0.06055926896774766,
+            "average_loss_CAD": -40.106300485352556,
+            "average_win_CAD": 152.53100248069308,
+            "closed_positions": 201,
+            "ending_CAD": 8442.284106817297,
+            "fees_CAD": 378.83056456053924,
+            "full_profit_exits": 0,
+            "max_drawdown": 0.4516544003014473,
+            "partial_fills": 0,
+            "return_drawdown": 0.1340832037224228,
+            "slippage_CAD": 130.42139997202156,
+            "terminal_issues": 15,
+            "trades_per_year": 22.561539643515673,
+            "win_rate": 0.39303482587064675,
+            "winners_became_losses": "20"
+          },
+          "B": {
+            "CAGR": 0.03579547133096783,
+            "average_loss_CAD": -49.626334756228246,
+            "average_win_CAD": 113.93330717585745,
+            "closed_positions": 201,
+            "ending_CAD": 6839.8350482895285,
+            "fees_CAD": 458.7239159811448,
+            "full_profit_exits": 0,
+            "max_drawdown": 0.44569228325616683,
+            "partial_fills": 91,
+            "return_drawdown": 0.08031431702036888,
+            "slippage_CAD": 167.32173676747078,
+            "terminal_issues": 18,
+            "trades_per_year": 22.561539643515673,
+            "win_rate": 0.5024875621890548,
+            "winners_became_losses": "2"
+          },
+          "C": {
+            "CAGR": 0.05531225228905767,
+            "average_loss_CAD": -45.690154356733196,
+            "average_win_CAD": 137.3760491598466,
+            "closed_positions": 204,
+            "ending_CAD": 8077.377388700397,
+            "fees_CAD": 439.41794295653307,
+            "full_profit_exits": 0,
+            "max_drawdown": 0.4143920606058086,
+            "partial_fills": 64,
+            "return_drawdown": 0.13347806955614813,
+            "slippage_CAD": 154.16086519360533,
+            "terminal_issues": 15,
+            "trades_per_year": 22.898279041180086,
+            "win_rate": 0.45588235294117646,
+            "winners_became_losses": "9"
+          },
+          "D": {
+            "CAGR": 0.0017580032093200693,
+            "average_loss_CAD": -45.58279927292211,
+            "average_win_CAD": 73.58983154132855,
+            "closed_positions": 331,
+            "ending_CAD": 5078.856578396893,
+            "fees_CAD": 649.8578601437836,
+            "full_profit_exits": 164,
+            "max_drawdown": 0.5797290308746572,
+            "partial_fills": 0,
+            "return_drawdown": 0.0030324567439165657,
+            "slippage_CAD": 217.08928093487026,
+            "terminal_issues": 16,
+            "trades_per_year": 37.15358020897357,
+            "win_rate": 0.5105740181268882,
+            "winners_became_losses": "2"
+          },
+          "E": {
+            "CAGR": 0.08489243450556061,
+            "average_loss_CAD": -40.8538833401768,
+            "average_win_CAD": 183.04951390310362,
+            "closed_positions": 203,
+            "ending_CAD": 10333.055344268225,
+            "fees_CAD": 433.09061670355277,
+            "full_profit_exits": 12,
+            "max_drawdown": 0.40824261080358193,
+            "partial_fills": 0,
+            "return_drawdown": 0.2079460405626422,
+            "slippage_CAD": 147.9783479896188,
+            "terminal_issues": 17,
+            "trades_per_year": 22.786032575291948,
+            "win_rate": 0.39901477832512317,
+            "winners_became_losses": "22"
+          },
+          "F": {
+            "CAGR": 0.02909269105865575,
+            "average_loss_CAD": -52.91423043284065,
+            "average_win_CAD": 92.79140429995056,
+            "closed_positions": 343,
+            "ending_CAD": 6455.452221379913,
+            "fees_CAD": 736.1646124841435,
+            "full_profit_exits": 147,
+            "max_drawdown": 0.41430707615357365,
+            "partial_fills": 0,
+            "return_drawdown": 0.07022011626919882,
+            "slippage_CAD": 263.19260728263873,
+            "terminal_issues": 17,
+            "trades_per_year": 38.500537799631225,
+            "win_rate": 0.4868804664723032,
+            "winners_became_losses": "11"
+          }
+        },
+        "0.005": {
+          "A": {
+            "CAGR": 0.06351255453001192,
+            "average_loss_CAD": -40.87507438677928,
+            "average_win_CAD": 165.94718098371757,
+            "closed_positions": 189,
+            "ending_CAD": 8654.04438098505,
+            "fees_CAD": 654.2577500845189,
+            "full_profit_exits": 0,
+            "max_drawdown": 0.5157100922134636,
+            "partial_fills": 0,
+            "return_drawdown": 0.12315553930195862,
+            "slippage_CAD": 137.06233602869514,
+            "terminal_issues": 18,
+            "trades_per_year": 21.21458205285802,
+            "win_rate": 0.4021164021164021,
+            "winners_became_losses": "21"
+          },
+          "B": {
+            "CAGR": 0.02825509000534132,
+            "average_loss_CAD": -49.11449218504349,
+            "average_win_CAD": 111.2639938270425,
+            "closed_positions": 200,
+            "ending_CAD": 6408.792810669377,
+            "fees_CAD": 725.4649851511122,
+            "full_profit_exits": 0,
+            "max_drawdown": 0.5095145675134175,
+            "partial_fills": 85,
+            "return_drawdown": 0.055454920834225714,
+            "slippage_CAD": 159.37356287252894,
+            "terminal_issues": 15,
+            "trades_per_year": 22.449293177627535,
+            "win_rate": 0.485,
+            "winners_became_losses": "4"
+          },
+          "C": {
+            "CAGR": 0.04875807307028057,
+            "average_loss_CAD": -45.96422462283993,
+            "average_win_CAD": 137.57661532067883,
+            "closed_positions": 202,
+            "ending_CAD": 7641.272885494749,
+            "fees_CAD": 722.6048805136688,
+            "full_profit_exits": 0,
+            "max_drawdown": 0.42841355046740937,
+            "partial_fills": 64,
+            "return_drawdown": 0.113810763028117,
+            "slippage_CAD": 152.71107721006865,
+            "terminal_issues": 15,
+            "trades_per_year": 22.67378610940381,
+            "win_rate": 0.44554455445544555,
+            "winners_became_losses": "10"
+          },
+          "D": {
+            "CAGR": -0.046783747686785504,
+            "average_loss_CAD": -47.73252635942013,
+            "average_win_CAD": 68.10483468686435,
+            "closed_positions": 282,
+            "ending_CAD": 3262.77576146699,
+            "fees_CAD": 893.4430184200547,
+            "full_profit_exits": 137,
+            "max_drawdown": 0.649505167948127,
+            "partial_fills": 0,
+            "return_drawdown": -0.07202983131694175,
+            "slippage_CAD": 180.39737130773074,
+            "terminal_issues": 18,
+            "trades_per_year": 31.653503380454826,
+            "win_rate": 0.4929078014184397,
+            "winners_became_losses": "2"
+          },
+          "E": {
+            "CAGR": 0.0629210286336277,
+            "average_loss_CAD": -36.326989341196644,
+            "average_win_CAD": 160.36795856161467,
+            "closed_positions": 210,
+            "ending_CAD": 8611.256327235349,
+            "fees_CAD": 677.2207214626515,
+            "full_profit_exits": 11,
+            "max_drawdown": 0.5379607509174997,
+            "partial_fills": 0,
+            "return_drawdown": 0.11696211763834997,
+            "slippage_CAD": 137.43496738183495,
+            "terminal_issues": 15,
+            "trades_per_year": 23.57175783650891,
+            "win_rate": 0.36666666666666664,
+            "winners_became_losses": "21"
+          },
+          "F": {
+            "CAGR": 0.03464265610013406,
+            "average_loss_CAD": -54.32488602144446,
+            "average_win_CAD": 91.70966617864865,
+            "closed_positions": 345,
+            "ending_CAD": 6772.312642393821,
+            "fees_CAD": 1226.868360063102,
+            "full_profit_exits": 152,
+            "max_drawdown": 0.46579572826432303,
+            "partial_fills": 0,
+            "return_drawdown": 0.07437306526880716,
+            "slippage_CAD": 264.8608226451277,
+            "terminal_issues": 17,
+            "trades_per_year": 38.7250307314075,
+            "win_rate": 0.4956521739130435,
+            "winners_became_losses": "8"
+          }
+        }
+      }
+    },
+    "TFSA": {
+      "earlier": {
+        "0.003": {
+          "A": {
+            "CAGR": 0.08179759577365253,
+            "average_loss_CAD": -293.0498117128666,
+            "average_win_CAD": 580.168844963299,
+            "closed_positions": 180,
+            "ending_CAD": 16251.86083055613,
+            "fees_CAD": 1520.034608777105,
+            "full_profit_exits": 0,
+            "max_drawdown": 0.4127251480707136,
+            "partial_fills": 0,
+            "return_drawdown": 0.19818902762774676,
+            "slippage_CAD": 776.9408203681706,
+            "terminal_issues": 17,
+            "trades_per_year": 12.006026296566837,
+            "win_rate": 0.4111111111111111,
+            "winners_became_losses": "36"
+          },
+          "B": {
+            "CAGR": 0.08301675066736713,
+            "average_loss_CAD": -311.13957591385446,
+            "average_win_CAD": 286.7330264535253,
+            "closed_positions": 181,
+            "ending_CAD": 16528.629300276618,
+            "fees_CAD": 1316.4224207992427,
+            "full_profit_exits": 0,
+            "max_drawdown": 0.2950774244655784,
+            "partial_fills": 110,
+            "return_drawdown": 0.2813388751027657,
+            "slippage_CAD": 700.535461586952,
+            "terminal_issues": 5,
+            "trades_per_year": 12.072726442658876,
+            "win_rate": 0.6298342541436464,
+            "winners_became_losses": "0"
+          },
+          "C": {
+            "CAGR": 0.08681183859801522,
+            "average_loss_CAD": -288.2471857595774,
+            "average_win_CAD": 394.95200383913794,
+            "closed_positions": 181,
+            "ending_CAD": 17418.59826019743,
+            "fees_CAD": 1362.1434638244657,
+            "full_profit_exits": 0,
+            "max_drawdown": 0.3295380358486629,
+            "partial_fills": 83,
+            "return_drawdown": 0.2634349578932451,
+            "slippage_CAD": 719.9392644876835,
+            "terminal_issues": 6,
+            "trades_per_year": 12.072726442658876,
+            "win_rate": 0.5248618784530387,
+            "winners_became_losses": "19"
+          },
+          "D": {
+            "CAGR": 0.05735433232346354,
+            "average_loss_CAD": -295.3194674515175,
+            "average_win_CAD": 273.4500619497896,
+            "closed_positions": 343,
+            "ending_CAD": 11537.079405683593,
+            "fees_CAD": 2485.0549857246515,
+            "full_profit_exits": 214,
+            "max_drawdown": 0.4951026180773467,
+            "partial_fills": 0,
+            "return_drawdown": 0.11584332263519448,
+            "slippage_CAD": 1325.9790341709847,
+            "terminal_issues": 20,
+            "trades_per_year": 22.878150109569027,
+            "win_rate": 0.5743440233236151,
+            "winners_became_losses": "7"
+          },
+          "E": {
+            "CAGR": 0.08037259951956877,
+            "average_loss_CAD": -197.30148857562307,
+            "average_win_CAD": 445.34432886221396,
+            "closed_positions": 194,
+            "ending_CAD": 15933.846965838617,
+            "fees_CAD": 1352.1366523524864,
+            "full_profit_exits": 39,
+            "max_drawdown": 0.40811532452321364,
+            "partial_fills": 0,
+            "return_drawdown": 0.1969359999246908,
+            "slippage_CAD": 723.136627513111,
+            "terminal_issues": 11,
+            "trades_per_year": 12.93982834185537,
+            "win_rate": 0.41237113402061853,
+            "winners_became_losses": "45"
+          },
+          "F": {
+            "CAGR": 0.07921498848498776,
+            "average_loss_CAD": -375.0322983141287,
+            "average_win_CAD": 378.6322851727058,
+            "closed_positions": 358,
+            "ending_CAD": 15679.790524114214,
+            "fees_CAD": 3051.0801643378577,
+            "full_profit_exits": 189,
+            "max_drawdown": 0.4064145498170135,
+            "partial_fills": 0,
+            "return_drawdown": 0.1949117927019443,
+            "slippage_CAD": 1654.9539538944368,
+            "terminal_issues": 20,
+            "trades_per_year": 23.8786523009496,
+            "win_rate": 0.553072625698324,
+            "winners_became_losses": "15"
+          }
+        },
+        "0.005": {
+          "A": {
+            "CAGR": 0.07695276241006854,
+            "average_loss_CAD": -283.5218919037108,
+            "average_win_CAD": 563.6933172090821,
+            "closed_positions": 180,
+            "ending_CAD": 15194.185053134279,
+            "fees_CAD": 2437.9180658269725,
+            "full_profit_exits": 0,
+            "max_drawdown": 0.4168401524421055,
+            "partial_fills": 0,
+            "return_drawdown": 0.1846097645805761,
+            "slippage_CAD": 747.9292016819724,
+            "terminal_issues": 16,
+            "trades_per_year": 12.006026296566837,
+            "win_rate": 0.40555555555555556,
+            "winners_became_losses": "37"
+          },
+          "B": {
+            "CAGR": 0.07765648249777057,
+            "average_loss_CAD": -302.0440876268775,
+            "average_win_CAD": 270.9989518636848,
+            "closed_positions": 181,
+            "ending_CAD": 15343.71921389893,
+            "fees_CAD": 2105.2378106872584,
+            "full_profit_exits": 0,
+            "max_drawdown": 0.3003151860712252,
+            "partial_fills": 110,
+            "return_drawdown": 0.2585832688439303,
+            "slippage_CAD": 672.6627788386945,
+            "terminal_issues": 6,
+            "trades_per_year": 12.072726442658876,
+            "win_rate": 0.6298342541436464,
+            "winners_became_losses": "0"
+          },
+          "C": {
+            "CAGR": 0.08226968270508128,
+            "average_loss_CAD": -281.0956405134123,
+            "average_win_CAD": 377.3257655092131,
+            "closed_positions": 181,
+            "ending_CAD": 16358.51521166146,
+            "fees_CAD": 2183.97396705356,
+            "full_profit_exits": 0,
+            "max_drawdown": 0.3324884754061336,
+            "partial_fills": 83,
+            "return_drawdown": 0.2474361934036635,
+            "slippage_CAD": 693.1990777546762,
+            "terminal_issues": 6,
+            "trades_per_year": 12.072726442658876,
+            "win_rate": 0.5248618784530387,
+            "winners_became_losses": "19"
+          },
+          "D": {
+            "CAGR": 0.04803183887194118,
+            "average_loss_CAD": -272.59646080221734,
+            "average_win_CAD": 255.30620363974288,
+            "closed_positions": 343,
+            "ending_CAD": 10102.613811488987,
+            "fees_CAD": 3852.249996727331,
+            "full_profit_exits": 214,
+            "max_drawdown": 0.5089715408853517,
+            "partial_fills": 0,
+            "return_drawdown": 0.09437038225828934,
+            "slippage_CAD": 1236.5925967035298,
+            "terminal_issues": 22,
+            "trades_per_year": 22.878150109569027,
+            "win_rate": 0.565597667638484,
+            "winners_became_losses": "8"
+          },
+          "E": {
+            "CAGR": 0.07484122691010464,
+            "average_loss_CAD": -190.29948549788958,
+            "average_win_CAD": 426.93507569033204,
+            "closed_positions": 194,
+            "ending_CAD": 14753.625325941519,
+            "fees_CAD": 2150.4159537613464,
+            "full_profit_exits": 39,
+            "max_drawdown": 0.4173695533171651,
+            "partial_fills": 0,
+            "return_drawdown": 0.17931645064974763,
+            "slippage_CAD": 690.9543811713459,
+            "terminal_issues": 11,
+            "trades_per_year": 12.93982834185537,
+            "win_rate": 0.4072164948453608,
+            "winners_became_losses": "46"
+          },
+          "F": {
+            "CAGR": 0.04462715259969796,
+            "average_loss_CAD": -296.08351583059056,
+            "average_win_CAD": 285.4113014684104,
+            "closed_positions": 346,
+            "ending_CAD": 9621.591060110717,
+            "fees_CAD": 3815.2263253490205,
+            "full_profit_exits": 181,
+            "max_drawdown": 0.3962827582520324,
+            "partial_fills": 0,
+            "return_drawdown": 0.11261441904902529,
+            "slippage_CAD": 1249.4858552492253,
+            "terminal_issues": 28,
+            "trades_per_year": 23.078250547845144,
+            "win_rate": 0.5549132947976878,
+            "winners_became_losses": "14"
+          }
+        }
+      },
+      "later": {
+        "0.003": {
+          "A": {
+            "CAGR": 0.11637653597244157,
+            "average_loss_CAD": -136.41678958296131,
+            "average_win_CAD": 448.17580950346445,
+            "closed_positions": 116,
+            "ending_CAD": 13332.571648884035,
+            "fees_CAD": 520.0537700449922,
+            "full_profit_exits": 0,
+            "max_drawdown": 0.43279222891783564,
+            "partial_fills": 0,
+            "return_drawdown": 0.26889700922641874,
+            "slippage_CAD": 208.62369429415472,
+            "terminal_issues": 5,
+            "trades_per_year": 13.02059004302397,
+            "win_rate": 0.39655172413793105,
+            "winners_became_losses": "25"
+          },
+          "B": {
+            "CAGR": 0.12355742811938009,
+            "average_loss_CAD": -202.87402739354607,
+            "average_win_CAD": 287.13707006695824,
+            "closed_positions": 126,
+            "ending_CAD": 14116.323915231515,
+            "fees_CAD": 647.1620493378285,
+            "full_profit_exits": 0,
+            "max_drawdown": 0.38607002117779454,
+            "partial_fills": 74,
+            "return_drawdown": 0.3200389083369903,
+            "slippage_CAD": 278.50545159888253,
+            "terminal_issues": 4,
+            "trades_per_year": 14.143054701905347,
+            "win_rate": 0.6190476190476191,
+            "winners_became_losses": "0"
+          },
+          "C": {
+            "CAGR": 0.12940589797827617,
+            "average_loss_CAD": -183.3455604521041,
+            "average_win_CAD": 371.1934469362827,
+            "closed_positions": 126,
+            "ending_CAD": 14784.591844396979,
+            "fees_CAD": 658.4072171983192,
+            "full_profit_exits": 0,
+            "max_drawdown": 0.4223862719632858,
+            "partial_fills": 62,
+            "return_drawdown": 0.3063686169931305,
+            "slippage_CAD": 281.0647213582992,
+            "terminal_issues": 4,
+            "trades_per_year": 14.143054701905347,
+            "win_rate": 0.5238095238095238,
+            "winners_became_losses": "12"
+          },
+          "D": {
+            "CAGR": 0.054395328464300174,
+            "average_loss_CAD": -148.7782192040842,
+            "average_win_CAD": 165.55136439423765,
+            "closed_positions": 211,
+            "ending_CAD": 8015.067324233994,
+            "fees_CAD": 896.8818055522165,
+            "full_profit_exits": 130,
+            "max_drawdown": 0.47907857572475854,
+            "partial_fills": 0,
+            "return_drawdown": 0.11354155919414673,
+            "slippage_CAD": 378.71443384814273,
+            "terminal_issues": 7,
+            "trades_per_year": 23.68400430239705,
+            "win_rate": 0.5450236966824644,
+            "winners_became_losses": "9"
+          },
+          "E": {
+            "CAGR": 0.07981636564504235,
+            "average_loss_CAD": -104.55971922268633,
+            "average_win_CAD": 345.19490923279574,
+            "closed_positions": 109,
+            "ending_CAD": 9910.217644933386,
+            "fees_CAD": 403.79609333001014,
+            "full_profit_exits": 19,
+            "max_drawdown": 0.5304950214813253,
+            "partial_fills": 0,
+            "return_drawdown": 0.1504563896229742,
+            "slippage_CAD": 171.3597186753154,
+            "terminal_issues": 7,
+            "trades_per_year": 12.234864781807007,
+            "win_rate": 0.3853211009174312,
+            "winners_became_losses": "22"
+          },
+          "F": {
+            "CAGR": 0.021623057890439057,
+            "average_loss_CAD": -145.48970103834054,
+            "average_win_CAD": 168.13546460269185,
+            "closed_positions": 203,
+            "ending_CAD": 6049.791637697177,
+            "fees_CAD": 720.8018082138631,
+            "full_profit_exits": 105,
+            "max_drawdown": 0.6454942508291284,
+            "partial_fills": 0,
+            "return_drawdown": 0.03349845155501314,
+            "slippage_CAD": 306.49625073343526,
+            "terminal_issues": 7,
+            "trades_per_year": 22.786032575291948,
+            "win_rate": 0.5270935960591133,
+            "winners_became_losses": "11"
+          }
+        },
+        "0.005": {
+          "A": {
+            "CAGR": 0.11195136605092237,
+            "average_loss_CAD": -135.79201680655106,
+            "average_win_CAD": 435.8904691499727,
+            "closed_positions": 116,
+            "ending_CAD": 12869.058822747678,
+            "fees_CAD": 845.9660696371174,
+            "full_profit_exits": 0,
+            "max_drawdown": 0.4383828126917464,
+            "partial_fills": 0,
+            "return_drawdown": 0.2553735292757524,
+            "slippage_CAD": 203.74722905761004,
+            "terminal_issues": 5,
+            "trades_per_year": 13.02059004302397,
+            "win_rate": 0.39655172413793105,
+            "winners_became_losses": "25"
+          },
+          "B": {
+            "CAGR": 0.1182967888125579,
+            "average_loss_CAD": -200.34425447868216,
+            "average_win_CAD": 276.929625702547,
+            "closed_positions": 126,
+            "ending_CAD": 13538.276575930515,
+            "fees_CAD": 1051.0497224544617,
+            "full_profit_exits": 0,
+            "max_drawdown": 0.39011689790888826,
+            "partial_fills": 74,
+            "return_drawdown": 0.30323420863503864,
+            "slippage_CAD": 271.72741235029696,
+            "terminal_issues": 5,
+            "trades_per_year": 14.143054701905347,
+            "win_rate": 0.6190476190476191,
+            "winners_became_losses": "0"
+          },
+          "C": {
+            "CAGR": 0.12315098679397884,
+            "average_loss_CAD": -180.75431495663506,
+            "average_win_CAD": 355.677465175397,
+            "closed_positions": 126,
+            "ending_CAD": 14070.895212898518,
+            "fees_CAD": 1060.6648968166378,
+            "full_profit_exits": 0,
+            "max_drawdown": 0.4352057363508304,
+            "partial_fills": 62,
+            "return_drawdown": 0.2829718831984873,
+            "slippage_CAD": 271.8336100562215,
+            "terminal_issues": 4,
+            "trades_per_year": 14.143054701905347,
+            "win_rate": 0.5238095238095238,
+            "winners_became_losses": "12"
+          },
+          "D": {
+            "CAGR": 0.04146784082931565,
+            "average_loss_CAD": -142.0398218291587,
+            "average_win_CAD": 155.09952486947458,
+            "closed_positions": 211,
+            "ending_CAD": 7180.859265664724,
+            "fees_CAD": 1410.4312882763154,
+            "full_profit_exits": 130,
+            "max_drawdown": 0.4847638549550952,
+            "partial_fills": 0,
+            "return_drawdown": 0.08554235305591608,
+            "slippage_CAD": 357.9157020838561,
+            "terminal_issues": 5,
+            "trades_per_year": 23.68400430239705,
+            "win_rate": 0.5402843601895735,
+            "winners_became_losses": "9"
+          },
+          "E": {
+            "CAGR": 0.07080793341385094,
+            "average_loss_CAD": -100.3098022374558,
+            "average_win_CAD": 329.6511454364809,
+            "closed_positions": 109,
+            "ending_CAD": 9197.49319651306,
+            "fees_CAD": 640.1040733450047,
+            "full_profit_exits": 19,
+            "max_drawdown": 0.5497060960534208,
+            "partial_fills": 0,
+            "return_drawdown": 0.12881052970343954,
+            "slippage_CAD": 163.73647434842582,
+            "terminal_issues": 6,
+            "trades_per_year": 12.234864781807007,
+            "win_rate": 0.3761467889908257,
+            "winners_became_losses": "24"
+          },
+          "F": {
+            "CAGR": 0.011507988417627901,
+            "average_loss_CAD": -142.1339054965354,
+            "average_win_CAD": 159.3685390729472,
+            "closed_positions": 203,
+            "ending_CAD": 5536.5787638330885,
+            "fees_CAD": 1156.309387129918,
+            "full_profit_exits": 105,
+            "max_drawdown": 0.6627117091191044,
+            "partial_fills": 0,
+            "return_drawdown": 0.01736499937948079,
+            "slippage_CAD": 295.35321904200293,
+            "terminal_issues": 6,
+            "trades_per_year": 22.786032575291948,
+            "win_rate": 0.5270935960591133,
+            "winners_became_losses": "11"
+          }
+        }
+      }
+    }
+  },
+  "protocol": {
+    "accounts": {
+      "RRSP": {
+        "calm": true,
+        "hold_days": 91,
+        "max_slots": 20,
+        "review_months": []
+      },
+      "TFSA": {
+        "calm": false,
+        "hold_days": 182,
+        "max_slots": 8,
+        "review_months": [
+          1,
+          4,
+          7,
+          10
+        ]
+      }
+    },
+    "decision": "Candidate must exceed same-account A return/drawdown with drawdown no worse in the later slice at both costs. Any proposed live implementation also needs a baseline parity check with production cash parking, intraday guards, limits, and accounting.",
+    "execution": "Signals from completed close. Next valid open, causal liquidity slippage, one session of settlement, long-only whole shares. Prioritize normal full exits. Half rounds down, one share skipped. No repeated partial per position. If stop threshold is breached, open gaps can lose money. New full profit exits bar re-entry for 5 completed sessions after the fill; normal entry qualifications still apply. Standard trailing exit retains original permanent reentry block.",
+    "fees_per_side": [
+      0.003,
+      0.005
+    ],
+    "historical_status": "Chronological training/check slices, no settings tuned, both dates previously studied in the lab. No untouched holdout.",
+    "known_baseline_limits": "Frozen production-informed research reference, not a broker replay. Uses fixed fresh cash, common-stock momentum sleeve, current public TFSA/RRSP settings. Does not replicate production parking, dynamic allocations, manual holdings, AI exclusions, order limits, intraday guards or account balances.",
+    "pinned_main": "4b81af2",
+    "position_basis": "Simulated execution price including opening slippage, excluding fee, adjusted for documented splits. Cross thresholds on raw closes. A winner-to-loss is a position that closed with negative cumulative net P&L after having closed at least 20% above entry during its lifetime.",
+    "rules": {
+      "A": "reference only",
+      "B": "half at +20%",
+      "C": "half at +30%",
+      "D": "activate 12% trailing at +15%",
+      "E": "activate entry-price stop at +20%",
+      "F": "full at +25%"
+    },
+    "starting_cad": 5000,
+    "windows": {
+      "earlier": [
+        "2003-01-01",
+        "2017-12-29"
+      ],
+      "later": [
+        "2018-01-02",
+        "2026-11-30"
+      ]
+    }
+  }
+}

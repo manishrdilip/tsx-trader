@@ -1,0 +1,362 @@
+{
+  "input_sha256": "915d693fba3206562754da9e3792f3199b96b23c63c7dc2b2d1a6d69cfcd23e1",
+  "later_slice_gate": {
+    "RRSP": {
+      "B": {
+        "by_cost": {
+          "0.005": false
+        },
+        "passes_matched_proxy": false
+      },
+      "C": {
+        "by_cost": {
+          "0.005": false
+        },
+        "passes_matched_proxy": false
+      },
+      "D": {
+        "by_cost": {
+          "0.005": false
+        },
+        "passes_matched_proxy": false
+      },
+      "E": {
+        "by_cost": {
+          "0.005": false
+        },
+        "passes_matched_proxy": false
+      },
+      "F": {
+        "by_cost": {
+          "0.005": false
+        },
+        "passes_matched_proxy": false
+      }
+    },
+    "TFSA": {
+      "B": {
+        "by_cost": {
+          "0.005": false
+        },
+        "passes_matched_proxy": false
+      },
+      "C": {
+        "by_cost": {
+          "0.005": true
+        },
+        "passes_matched_proxy": true
+      },
+      "D": {
+        "by_cost": {
+          "0.005": false
+        },
+        "passes_matched_proxy": false
+      },
+      "E": {
+        "by_cost": {
+          "0.005": false
+        },
+        "passes_matched_proxy": false
+      },
+      "F": {
+        "by_cost": {
+          "0.005": false
+        },
+        "passes_matched_proxy": false
+      }
+    }
+  },
+  "mode": "day_limits_at_open",
+  "panels": {
+    "RRSP": {
+      "later": {
+        "0.005": {
+          "A": {
+            "CAGR": 0.07825707200054088,
+            "average_loss_CAD": -39.57714467605407,
+            "average_win_CAD": 166.51666732757235,
+            "closed_positions": 196,
+            "ending_CAD": 9783.44963084829,
+            "fees_CAD": 677.7089401152613,
+            "full_profit_exits": 0,
+            "max_drawdown": 0.3980266395359553,
+            "partial_fills": 0,
+            "return_drawdown": 0.19661264907237852,
+            "slippage_CAD": 133.065471773237,
+            "terminal_issues": 18,
+            "trades_per_year": 22.000307314074984,
+            "unfilled_opening_buy_limits": 130,
+            "unfilled_opening_sell_limits": 14,
+            "win_rate": 0.4336734693877551,
+            "winners_became_losses": "19"
+          },
+          "B": {
+            "CAGR": 0.0468908954498275,
+            "average_loss_CAD": -50.9020373243363,
+            "average_win_CAD": 116.37539252460061,
+            "closed_positions": 206,
+            "ending_CAD": 7520.922495493592,
+            "fees_CAD": 756.0646434931007,
+            "full_profit_exits": 0,
+            "max_drawdown": 0.43786630736816834,
+            "partial_fills": 90,
+            "return_drawdown": 0.10708952632521351,
+            "slippage_CAD": 159.13171857595458,
+            "terminal_issues": 15,
+            "trades_per_year": 23.12277197295636,
+            "unfilled_opening_buy_limits": 48,
+            "unfilled_opening_sell_limits": 16,
+            "win_rate": 0.5,
+            "winners_became_losses": "2"
+          },
+          "C": {
+            "CAGR": 0.019645212418606617,
+            "average_loss_CAD": -45.031985624059466,
+            "average_win_CAD": 126.57447973426102,
+            "closed_positions": 201,
+            "ending_CAD": 5946.242464112733,
+            "fees_CAD": 698.542446653432,
+            "full_profit_exits": 0,
+            "max_drawdown": 0.45339881446283337,
+            "partial_fills": 61,
+            "return_drawdown": 0.043328768827685146,
+            "slippage_CAD": 145.56109939280137,
+            "terminal_issues": 16,
+            "trades_per_year": 22.561539643515673,
+            "unfilled_opening_buy_limits": 52,
+            "unfilled_opening_sell_limits": 16,
+            "win_rate": 0.42786069651741293,
+            "winners_became_losses": "13"
+          },
+          "D": {
+            "CAGR": -0.030754321620661385,
+            "average_loss_CAD": -48.159230295631275,
+            "average_win_CAD": 72.2894800201713,
+            "closed_positions": 293,
+            "ending_CAD": 3785.3830778716397,
+            "fees_CAD": 953.485889886142,
+            "full_profit_exits": 139,
+            "max_drawdown": 0.5730723156375247,
+            "partial_fills": 0,
+            "return_drawdown": -0.053665690666714866,
+            "slippage_CAD": 184.92431053391118,
+            "terminal_issues": 18,
+            "trades_per_year": 32.88821450522434,
+            "unfilled_opening_buy_limits": 130,
+            "unfilled_opening_sell_limits": 33,
+            "win_rate": 0.5017064846416383,
+            "winners_became_losses": "4"
+          },
+          "E": {
+            "CAGR": 0.06149000231467672,
+            "average_loss_CAD": -36.25759301809104,
+            "average_win_CAD": 155.80628017629618,
+            "closed_positions": 212,
+            "ending_CAD": 8508.518753726714,
+            "fees_CAD": 695.3606714121729,
+            "full_profit_exits": 13,
+            "max_drawdown": 0.47891721976737744,
+            "partial_fills": 0,
+            "return_drawdown": 0.1283938012179725,
+            "slippage_CAD": 137.0189828172028,
+            "terminal_issues": 18,
+            "trades_per_year": 23.796250768285187,
+            "unfilled_opening_buy_limits": 129,
+            "unfilled_opening_sell_limits": 13,
+            "win_rate": 0.39622641509433965,
+            "winners_became_losses": "23"
+          },
+          "F": {
+            "CAGR": -0.022043822119088174,
+            "average_loss_CAD": -53.21205010978368,
+            "average_win_CAD": 85.20809133801502,
+            "closed_positions": 352,
+            "ending_CAD": 4099.452086960749,
+            "fees_CAD": 1216.269685266578,
+            "full_profit_exits": 149,
+            "max_drawdown": 0.5304622651379665,
+            "partial_fills": 0,
+            "return_drawdown": -0.04155587224164731,
+            "slippage_CAD": 255.2232037197651,
+            "terminal_issues": 16,
+            "trades_per_year": 39.51075599262447,
+            "unfilled_opening_buy_limits": 133,
+            "unfilled_opening_sell_limits": 15,
+            "win_rate": 0.48011363636363635,
+            "winners_became_losses": "12"
+          }
+        }
+      }
+    },
+    "TFSA": {
+      "later": {
+        "0.005": {
+          "A": {
+            "CAGR": 0.09272305647944235,
+            "average_loss_CAD": -133.67387689826262,
+            "average_win_CAD": 413.39017770927575,
+            "closed_positions": 88,
+            "ending_CAD": 11016.794645569042,
+            "fees_CAD": 583.3743458117389,
+            "full_profit_exits": 0,
+            "max_drawdown": 0.4302374769728142,
+            "partial_fills": 0,
+            "return_drawdown": 0.21551599161432725,
+            "slippage_CAD": 142.86125992667672,
+            "terminal_issues": 6,
+            "trades_per_year": 9.877688998156117,
+            "unfilled_opening_buy_limits": 55,
+            "unfilled_opening_sell_limits": 15,
+            "win_rate": 0.4090909090909091,
+            "winners_became_losses": "16"
+          },
+          "B": {
+            "CAGR": 0.05754911455330669,
+            "average_loss_CAD": -158.48370193799965,
+            "average_win_CAD": 217.83366332959807,
+            "closed_positions": 92,
+            "ending_CAD": 8231.19240138459,
+            "fees_CAD": 589.4275358485311,
+            "full_profit_exits": 0,
+            "max_drawdown": 0.31411430392200723,
+            "partial_fills": 51,
+            "return_drawdown": 0.18321074155093492,
+            "slippage_CAD": 157.0823195073008,
+            "terminal_issues": 5,
+            "trades_per_year": 10.326674861708666,
+            "unfilled_opening_buy_limits": 58,
+            "unfilled_opening_sell_limits": 17,
+            "win_rate": 0.5652173913043478,
+            "winners_became_losses": "1"
+          },
+          "C": {
+            "CAGR": 0.07896085150661158,
+            "average_loss_CAD": -172.5778422153992,
+            "average_win_CAD": 279.93130828753095,
+            "closed_positions": 92,
+            "ending_CAD": 9840.486388823023,
+            "fees_CAD": 661.1397734259597,
+            "full_profit_exits": 0,
+            "max_drawdown": 0.34062672415253004,
+            "partial_fills": 48,
+            "return_drawdown": 0.2318105007851748,
+            "slippage_CAD": 176.1807794252336,
+            "terminal_issues": 5,
+            "trades_per_year": 10.326674861708666,
+            "unfilled_opening_buy_limits": 58,
+            "unfilled_opening_sell_limits": 18,
+            "win_rate": 0.5434782608695652,
+            "winners_became_losses": "3"
+          },
+          "D": {
+            "CAGR": -0.02321239110478357,
+            "average_loss_CAD": -109.24921212770788,
+            "average_win_CAD": 111.90929398420835,
+            "closed_positions": 121,
+            "ending_CAD": 4056.0173945066613,
+            "fees_CAD": 620.936133742407,
+            "full_profit_exits": 75,
+            "max_drawdown": 0.4248291728740813,
+            "partial_fills": 0,
+            "return_drawdown": -0.05463935291389155,
+            "slippage_CAD": 164.89263554963466,
+            "terminal_issues": 6,
+            "trades_per_year": 13.581822372464659,
+            "unfilled_opening_buy_limits": 110,
+            "unfilled_opening_sell_limits": 19,
+            "win_rate": 0.5702479338842975,
+            "winners_became_losses": "3"
+          },
+          "E": {
+            "CAGR": 0.03220074395697625,
+            "average_loss_CAD": -94.78954743735675,
+            "average_win_CAD": 273.635539589426,
+            "closed_positions": 83,
+            "ending_CAD": 6631.236440408971,
+            "fees_CAD": 429.7284185676459,
+            "full_profit_exits": 11,
+            "max_drawdown": 0.46910657004689815,
+            "partial_fills": 0,
+            "return_drawdown": 0.06864270511870477,
+            "slippage_CAD": 112.62674263873697,
+            "terminal_issues": 6,
+            "trades_per_year": 9.316456668715428,
+            "unfilled_opening_buy_limits": 59,
+            "unfilled_opening_sell_limits": 16,
+            "win_rate": 0.3855421686746988,
+            "winners_became_losses": "18"
+          },
+          "F": {
+            "CAGR": -0.01804867113149755,
+            "average_loss_CAD": -122.01479058792668,
+            "average_win_CAD": 135.83811775910021,
+            "closed_positions": 132,
+            "ending_CAD": 4251.0845509978435,
+            "fees_CAD": 676.0159475413807,
+            "full_profit_exits": 72,
+            "max_drawdown": 0.604573583191502,
+            "partial_fills": 0,
+            "return_drawdown": -0.02985355568501665,
+            "slippage_CAD": 191.19832522630702,
+            "terminal_issues": 8,
+            "trades_per_year": 14.816533497234174,
+            "unfilled_opening_buy_limits": 90,
+            "unfilled_opening_sell_limits": 14,
+            "win_rate": 0.553030303030303,
+            "winners_became_losses": "3"
+          }
+        }
+      }
+    }
+  },
+  "protocol": {
+    "accounts": {
+      "RRSP": {
+        "calm": true,
+        "hold_days": 91,
+        "max_slots": 20,
+        "review_months": []
+      },
+      "TFSA": {
+        "calm": false,
+        "hold_days": 182,
+        "max_slots": 8,
+        "review_months": [
+          1,
+          4,
+          7,
+          10
+        ]
+      }
+    },
+    "decision": "Candidate must exceed same-account A return/drawdown with drawdown no worse in the later slice at both costs. Any proposed live implementation also needs a baseline parity check with production cash parking, intraday guards, limits, and accounting.",
+    "execution": "Signals from completed close. Next valid open, causal liquidity slippage, one session of settlement, long-only whole shares. Prioritize normal full exits. Half rounds down, one share skipped. No repeated partial per position. If stop threshold is breached, open gaps can lose money. New full profit exits bar re-entry for 5 completed sessions after the fill; normal entry qualifications still apply. Standard trailing exit retains original permanent reentry block.",
+    "fees_per_side": [
+      0.003,
+      0.005
+    ],
+    "historical_status": "Chronological training/check slices, no settings tuned, both dates previously studied in the lab. No untouched holdout.",
+    "known_baseline_limits": "Frozen production-informed research reference, not a broker replay. Uses fixed fresh cash, common-stock momentum sleeve, current public TFSA/RRSP settings. Does not replicate production parking, dynamic allocations, manual holdings, AI exclusions, order limits, intraday guards or account balances.",
+    "pinned_main": "4b81af2",
+    "position_basis": "Simulated execution price including opening slippage, excluding fee, adjusted for documented splits. Cross thresholds on raw closes. A winner-to-loss is a position that closed with negative cumulative net P&L after having closed at least 20% above entry during its lifetime.",
+    "rules": {
+      "A": "reference only",
+      "B": "half at +20%",
+      "C": "half at +30%",
+      "D": "activate 12% trailing at +15%",
+      "E": "activate entry-price stop at +20%",
+      "F": "full at +25%"
+    },
+    "starting_cad": 5000,
+    "windows": {
+      "earlier": [
+        "2003-01-01",
+        "2017-12-29"
+      ],
+      "later": [
+        "2018-01-02",
+        "2026-11-30"
+      ]
+    }
+  }
+}

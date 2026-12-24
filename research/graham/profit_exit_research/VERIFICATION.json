@@ -1,0 +1,107 @@
+{
+  "closed_fill_legs_checked": 14933,
+  "comparisons": {
+    "RRSP/0.003/B": {
+      "lower_95_annualized_return": -0.08685041628460463,
+      "lower_family_adjusted_annualized_return": -0.1338584693362983,
+      "paired_annualized_return": -0.023432885576026703
+    },
+    "RRSP/0.003/C": {
+      "lower_95_annualized_return": -0.0676817526771392,
+      "lower_family_adjusted_annualized_return": -0.1102406324719378,
+      "paired_annualized_return": -0.004965185797707266
+    },
+    "RRSP/0.003/D": {
+      "lower_95_annualized_return": -0.13905399959475453,
+      "lower_family_adjusted_annualized_return": -0.19128796331292974,
+      "paired_annualized_return": -0.055637731148296385
+    },
+    "RRSP/0.003/E": {
+      "lower_95_annualized_return": -0.02704633750211328,
+      "lower_family_adjusted_annualized_return": -0.05918676286115226,
+      "paired_annualized_return": 0.023027318171284596
+    },
+    "RRSP/0.003/F": {
+      "lower_95_annualized_return": -0.11435011661857351,
+      "lower_family_adjusted_annualized_return": -0.17283173934696436,
+      "paired_annualized_return": -0.029775084760060164
+    },
+    "RRSP/0.005/B": {
+      "lower_95_annualized_return": -0.08679544396282571,
+      "lower_family_adjusted_annualized_return": -0.1257860530542613,
+      "paired_annualized_return": -0.03326933421001098
+    },
+    "RRSP/0.005/C": {
+      "lower_95_annualized_return": -0.069267299105278,
+      "lower_family_adjusted_annualized_return": -0.10974464400679952,
+      "paired_annualized_return": -0.01392298343392006
+    },
+    "RRSP/0.005/D": {
+      "lower_95_annualized_return": -0.19082336177329437,
+      "lower_family_adjusted_annualized_return": -0.24466370091337866,
+      "paired_annualized_return": -0.10406294642331548
+    },
+    "RRSP/0.005/E": {
+      "lower_95_annualized_return": -0.04249754308239834,
+      "lower_family_adjusted_annualized_return": -0.06863312090936036,
+      "paired_annualized_return": -0.0005582035405372784
+    },
+    "RRSP/0.005/F": {
+      "lower_95_annualized_return": -0.10963546712461798,
+      "lower_family_adjusted_annualized_return": -0.16732322097107188,
+      "paired_annualized_return": -0.027242256865482806
+    },
+    "TFSA/0.003/B": {
+      "lower_95_annualized_return": -0.07384549351200494,
+      "lower_family_adjusted_annualized_return": -0.12339733080504674,
+      "paired_annualized_return": 0.006455570171732669
+    },
+    "TFSA/0.003/C": {
+      "lower_95_annualized_return": -0.06700269835944939,
+      "lower_family_adjusted_annualized_return": -0.1160407514710571,
+      "paired_annualized_return": 0.01171341221098316
+    },
+    "TFSA/0.003/D": {
+      "lower_95_annualized_return": -0.15974736806257472,
+      "lower_family_adjusted_annualized_return": -0.22545683927852755,
+      "paired_annualized_return": -0.05571433505103454
+    },
+    "TFSA/0.003/E": {
+      "lower_95_annualized_return": -0.1020852493032112,
+      "lower_family_adjusted_annualized_return": -0.14545561171938828,
+      "paired_annualized_return": -0.03286498860371712
+    },
+    "TFSA/0.003/F": {
+      "lower_95_annualized_return": -0.1966693441399948,
+      "lower_family_adjusted_annualized_return": -0.2692377863984293,
+      "paired_annualized_return": -0.08516829988286696
+    },
+    "TFSA/0.005/B": {
+      "lower_95_annualized_return": -0.07614933145289969,
+      "lower_family_adjusted_annualized_return": -0.12777629967324886,
+      "paired_annualized_return": 0.005727183604438687
+    },
+    "TFSA/0.005/C": {
+      "lower_95_annualized_return": -0.06983444544168886,
+      "lower_family_adjusted_annualized_return": -0.12004747295983756,
+      "paired_annualized_return": 0.010108512622513046
+    },
+    "TFSA/0.005/D": {
+      "lower_95_annualized_return": -0.16975918442099108,
+      "lower_family_adjusted_annualized_return": -0.23521600140939433,
+      "paired_annualized_return": -0.06360818930756804
+    },
+    "TFSA/0.005/E": {
+      "lower_95_annualized_return": -0.11110929683080173,
+      "lower_family_adjusted_annualized_return": -0.1592092227306893,
+      "paired_annualized_return": -0.037131910869767505
+    },
+    "TFSA/0.005/F": {
+      "lower_95_annualized_return": -0.2033872412030869,
+      "lower_family_adjusted_annualized_return": -0.2751037145990689,
+      "paired_annualized_return": -0.0906409605074344
+    }
+  },
+  "notes": "Paired circular blocks of 21 trading sessions. Incremental return uncertainty is descriptive for these previously inspected periods.",
+  "runs": 48
+}

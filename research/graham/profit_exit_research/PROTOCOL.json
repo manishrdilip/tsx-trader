@@ -1,0 +1,13 @@
+{
+  "pinned_main": "4b81af2",
+  "starting_cad": 5000,
+  "windows": {"earlier": ["2003-01-01", "2017-12-29"], "later": ["2018-01-02", "2026-11-30"]},
+  "historical_status": "Chronological training/check slices, no settings tuned, both dates previously studied in the lab. No untouched holdout.",
+  "accounts": {"TFSA": {"max_slots":8,"review_months":[1,4,7,10],"hold_days":182,"calm":false}, "RRSP":{"max_slots":20,"review_months":[],"hold_days":91,"calm":true}},
+  "rules": {"A":"reference only","B":"half at +20%","C":"half at +30%","D":"activate 12% trailing at +15%","E":"activate entry-price stop at +20%","F":"full at +25%"},
+  "fees_per_side": [0.003,0.005],
+  "execution": "Signals from completed close. Next valid open, causal liquidity slippage, one session of settlement, long-only whole shares. Prioritize normal full exits. Half rounds down, one share skipped. No repeated partial per position. If stop threshold is breached, open gaps can lose money. New full profit exits bar re-entry for 5 completed sessions after the fill; normal entry qualifications still apply. Standard trailing exit retains original permanent reentry block.",
+  "position_basis": "Simulated execution price including opening slippage, excluding fee, adjusted for documented splits. Cross thresholds on raw closes. A winner-to-loss is a position that closed with negative cumulative net P&L after having closed at least 20% above entry during its lifetime.",
+  "decision": "Candidate must exceed same-account A return/drawdown with drawdown no worse in the later slice at both costs. Any proposed live implementation also needs a baseline parity check with production cash parking, intraday guards, limits, and accounting.",
+  "known_baseline_limits": "Frozen production-informed research reference, not a broker replay. Uses fixed fresh cash, common-stock momentum sleeve, current public TFSA/RRSP settings. Does not replicate production parking, dynamic allocations, manual holdings, AI exclusions, order limits, intraday guards or account balances."
+}

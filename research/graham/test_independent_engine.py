@@ -36,6 +36,16 @@ def config(**alt):
 
 
 class ReplayTests(unittest.TestCase):
+    def test_opening_limits_skip_gap_and_expire_the_unfilled_order(self):
+        p = make_panel([100, 104, 100, 101, 95, 100, 100], [100, 100, 100, 100, 100, 100, 100])
+        d = p.raw_open.index
+        _, trades, audit = run(p, FixtureStrategy({d[0]: ["A"], d[2]: ["A"], d[3]: []}),
+                               config(opening_limits=(1.01, .97)))
+        self.assertEqual(audit["counts"]["opening_buy_limit_not_filled"], 1)
+        self.assertEqual(audit["counts"]["opening_sell_limit_not_filled"], 1)
+        self.assertEqual(trades.iloc[0].entry, d[3])
+        self.assertEqual(trades.iloc[0].why, "final_open")
+
     def test_missing_open_does_not_fill_at_close_and_final_open_pays_fee(self):
         p = make_panel([10, np.nan, 30, 40], [10, 200, 29, 1000])
         d = p.raw_open.index

@@ -71,6 +71,7 @@ class Cfg:
     liquidity_slippage: bool = True
     fx_spread: float = 0.
     stale_mark_sessions: int = 20
+    opening_limits: tuple[float, float] | None = None
 
 
 @dataclass(frozen=True)
@@ -82,6 +83,8 @@ class Order:
     slip: float
     reason: str
     budget: float = 0.
+    fraction: float = 1.
+    limit: float | None = None
 
 
 TRADE_COLUMNS = (
@@ -289,6 +292,7 @@ class _Book:
         fee = self.ledger.events[-1][-1]
         self.position[symbol] = dict(
             entry_date=day, entry_px=float(price), basis_signal=causal_basis,
+            broker_average=float(price * (1 + order.slip)),
             cost=before - self.ledger.cash, sh=n, signal=order.signal, fee=fee,
             dividends=0., cash_in_lieu=0.,
         )
@@ -301,10 +305,12 @@ class _Book:
         self._log("buy", order, day, "filled", n, float(price))
         return True
 
-    def _close(self, symbol, day, shares, received, reason, price, fee=0., sell_signal=None):
-        lot = self.position.pop(symbol)
-        self.marks.pop(symbol, None)
-        self.last_mark_date.pop(symbol, None)
+    def _close(self, symbol, day, shares, received, reason, price, fee=0., sell_signal=None, partial_lot=None):
+        lot = partial_lot
+        if lot is None:
+            lot = self.position.pop(symbol)
+            self.marks.pop(symbol, None)
+            self.last_mark_date.pop(symbol, None)
         self.mark_gap.pop(symbol, None)
         pnl = received + lot["dividends"] + lot["cash_in_lieu"] - lot["cost"]
         closed = dict(
@@ -323,10 +329,18 @@ class _Book:
         if not Ledger.valid(price):
             self._log("sell", order, day, "no_valid_open")
             return False
+        held = shares
+        if order.fraction < 1:
+            shares = floor(held * order.fraction)
+            if shares == 0:
+                self._log("sell", order, day, "below_one_share")
+                return True
+            if self.convert_currency:
+                raise ValueError("Partial exits require CAD accounting")
         before = self.ledger.cash
         cad_price = float(price * fx)
         combined_slip = 1 - (1 - order.slip) * (1 - self.fx_spread)
-        if not self.ledger.sell(symbol, cad_price, combined_slip):
+        if not self.ledger.sell(symbol, cad_price, combined_slip, units=shares if shares != held else None):
             raise RuntimeError("Valid opening sell failed")
         fee = self.ledger.events[-1][-1]
         received = self.ledger.cash - before
@@ -337,7 +351,16 @@ class _Book:
         self.gross_turnover += shares * cad_price * (1 - order.slip)
         self.slippage_paid += shares * cad_price * order.slip
         self.fx_paid += shares * cad_price * (1 - order.slip) * self.fx_spread
-        self._close(symbol, day, shares, received, order.reason, float(price), fee, order.signal)
+        partial_lot = None
+        if shares != held:
+            remaining = self.position[symbol]
+            partial_lot = dict(remaining)
+            for key in ("cost", "fee", "dividends", "cash_in_lieu"):
+                partial_lot[key] *= shares / held
+                remaining[key] -= partial_lot[key]
+            remaining["sh"] = held - shares
+            remaining["partial_completed"] = True
+        self._close(symbol, day, shares, received, order.reason, float(price), fee, order.signal, partial_lot)
         self._log("sell", order, day, "filled", shares, float(price))
         return True
 
@@ -366,6 +389,8 @@ class _Book:
             amount = self.ledger.cash - before
         self.position[symbol]["cash_in_lieu"] += amount
         self.position[symbol]["sh"] = shares
+        if "broker_average" in self.position[symbol]:
+            self.position[symbol]["broker_average"] /= action.ratio
         self.count["splits_applied"] += 1
         if shares:
             self.marks[symbol] /= action.ratio
@@ -491,11 +516,28 @@ def run(panel, strat, cfg=None, start=None, end=None, *, actions=None, recovery=
     size = getattr(strat, "purchase_budget", None)
     keep_until_exit = getattr(strat, "keep_until_exit", False)
     use_slip = getattr(cfg, "liquidity_slippage", True)
+    exit_order = getattr(strat, "exit_order", None)
+    limits = cfg.opening_limits
+    if limits is not None and (len(limits) != 2 or not limits[0] >= 1 > limits[1] > 0):
+        raise ValueError("Expected opening buy markup and sell markdown multipliers")
 
-    def order(symbol, day, session, reason, budget=0.):
+    def order(symbol, day, session, reason, budget=0., fraction=1.):
         dv = liquidity[session, columns[symbol]] * fx_close[session] if session >= 0 else np.nan
+        limit = None
+        if limits is not None and reason != "final_open":
+            signal_price = closing[session, columns[symbol]]
+            if Ledger.valid(signal_price):
+                limit = round(signal_price * limits[0 if budget > 0 else 1], 2)
         return Order(day, session, session + 1 + delay, symbol, slippage(dv) if use_slip else 0.,
-                     reason, budget)
+                     reason, budget, fraction, limit)
+
+    def allowed_at_open(item, price, buying, splits):
+        if limits is None:
+            return True
+        if item.symbol in splits or item.limit is None or not Ledger.valid(price):
+            return False
+        compared = price * (1 + item.slip if buying else 1 - item.slip)
+        return compared <= item.limit if buying else compared >= item.limit
 
     for i in range(first, stop):
         day = dates[i]
@@ -521,6 +563,15 @@ def run(panel, strat, cfg=None, start=None, end=None, *, actions=None, recovery=
             break
 
         for symbol, sell_order in tuple(pending_sells.items()):
+            if limits is not None and i >= sell_order.ready:
+                price = opening[i, columns[symbol]]
+                if symbol in book.ledger.shares and allowed_at_open(sell_order, price, False, day_splits):
+                    book.sell(sell_order, day, i, price, fx_open[i])
+                elif symbol in book.ledger.shares:
+                    book.count["opening_sell_limit_not_filled"] += 1
+                    book._log("sell", sell_order, day, "opening_limit_not_filled")
+                pending_sells.pop(symbol)
+                continue
             if symbol not in book.ledger.shares or (
                 i >= sell_order.ready and book.sell(sell_order, day, i, opening[i, columns[symbol]], fx_open[i])
             ):
@@ -530,16 +581,27 @@ def run(panel, strat, cfg=None, start=None, end=None, *, actions=None, recovery=
             if symbol in book.restricted or symbol in book.ledger.shares:
                 pending_buys.pop(symbol)
                 continue
-            if i < buy_order.ready or len(book.ledger.shares) >= cfg.max_pos:
+            if i < buy_order.ready:
+                continue
+            if len(book.ledger.shares) >= cfg.max_pos:
+                if limits is not None:
+                    pending_buys.pop(symbol)
                 continue
             j = columns[symbol]
             px = opening[i, j]
+            if not allowed_at_open(buy_order, px, True, day_splits):
+                book.count["opening_buy_limit_not_filled"] += 1
+                book._log("buy", buy_order, day, "opening_limit_not_filled")
+                pending_buys.pop(symbol)
+                continue
             known_raw = closing[i-1, j]
             known_signal = signal[i-1, j]
             basis = float(px)
             if Ledger.valid(px) and Ledger.valid(known_raw) and Ledger.valid(known_signal):
                 basis *= known_signal / known_raw * day_splits.get(symbol, 1.)
             if book.buy(buy_order, day, px, basis, fx_open[i]):
+                pending_buys.pop(symbol)
+            elif limits is not None:
                 pending_buys.pop(symbol)
 
         stale = book.mark(day, closing[i], columns, fx_close[i])
@@ -556,8 +618,17 @@ def run(panel, strat, cfg=None, start=None, end=None, *, actions=None, recovery=
             begin_day(day, book.position, book.ledger.cash, equity)
         if getattr(strat, "daily_exits", False):
             for symbol, position in book.position.items():
-                if symbol not in pending_sells and strat.exit_now(day, symbol, position):
-                    pending_sells[symbol] = order(symbol, day, i, "exit_signal")
+                if exit_order is None:
+                    if symbol not in pending_sells and strat.exit_now(day, symbol, position):
+                        pending_sells[symbol] = order(symbol, day, i, "exit_signal")
+                    continue
+                pending = pending_sells.get(symbol)
+                if pending and pending.fraction == 1:
+                    continue
+                decision = exit_order(day, symbol, position)
+                if decision is not None and (pending is None or decision[1] == 1):
+                    reason, fraction = decision
+                    pending_sells[symbol] = order(symbol, day, i, reason, fraction=fraction)
         if day not in decisions:
             continue
         # A daily strategy may wait for yesterday's open fill. Keep a pending
