@@ -1,11 +1,11 @@
-# VMM shadow books (paper only) - 2026-12-22
+# VMM shadow books (paper only) - 2026-12-23
 Started 2026-12-09 with $10,000 each.
 
 | Book | Value | Return | Positions |
 |---|---|---|---|
-| live | $10,502 | +5.0% | BB.TO, BDT.TO, DRX.TO, FTG.TO, LGD.TO, MAL.TO, MATR.TO, QTRH.TO, SOIL.TO, TOT.TO |
-| calm | $10,182 | +1.8% | BDT.TO, GUD.TO, MATR.TO, QTRH.TO, TOT.TO |
-| calm_park | $10,210 | +2.1% | BDT.TO, GUD.TO, MATR.TO, QTRH.TO, TOT.TO |
+| live | $10,495 | +5.0% | BB.TO, BDT.TO, DRX.TO, FTG.TO, LGD.TO, MAL.TO, MATR.TO, QTRH.TO, SOIL.TO, TOT.TO |
+| calm | $10,164 | +1.6% | BDT.TO, GUD.TO, MATR.TO, QTRH.TO, TOT.TO |
+| calm_park | $10,244 | +2.4% | BDT.TO, GUD.TO, MATR.TO, QTRH.TO, TOT.TO |
 
 Pending buys next run: live - | calm -
 
