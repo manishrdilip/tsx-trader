@@ -36,7 +36,7 @@ def main():
     for i, r in enumerate(s["r12"][0]):
         for t in r: ranked_last[t] = i
     T = ["# Follow-up checks", "", __doc__, "", str(D["meta"]) + f" to {end}", "", "## 1. How ranked stocks looked when they stopped trading", ""]
-    C, REC = D["C"], np.full(C.shape[1], .95); cat = {"cash-deal-like": 0, "collapsed": 0, "unclear": 0}; fin = []
+    C = D["C"]; REC = np.full(C.shape[1], .95); cat = {"cash-deal-like": 0, "collapsed": 0, "unclear": 0}; fin = []
     for t in range(C.shape[1]):
         b = np.flatnonzero(D["bar"][:, t])
         if len(b) < 60 or b[-1] > len(idx) - 22: continue
