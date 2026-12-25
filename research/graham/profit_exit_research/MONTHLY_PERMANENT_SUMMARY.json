@@ -1,0 +1,107 @@
+{
+  "archive_sha256": "915d693fba3206562754da9e3792f3199b96b23c63c7dc2b2d1a6d69cfcd23e1",
+  "common_end": "2026-11-30",
+  "groups": [
+    {
+      "F_higher_CAGR": 3,
+      "F_higher_ratio": 7,
+      "F_no_worse_drawdown": 35,
+      "F_passes_ratio_and_drawdown": 7,
+      "fee": 0.003,
+      "fill_model": "next_open",
+      "jan_2018": {
+        "A_CAGR": 0.11637653597244157,
+        "A_end_CAD": 13332.571648884035,
+        "A_max_drawdown": 0.43279222891783564,
+        "A_ratio": 0.26889700922641874,
+        "F_CAGR": 0.03309779397896517,
+        "F_end_CAD": 6682.75542497515,
+        "F_max_drawdown": 0.5445761203065984,
+        "F_ratio": 0.06077716731378341
+      },
+      "median_CAD_gap_F_minus_A": -7316.385592883082,
+      "median_CAGR_A": 0.1664281694585794,
+      "median_CAGR_F": 0.07466972667577931,
+      "starts": 72
+    },
+    {
+      "F_higher_CAGR": 2,
+      "F_higher_ratio": 6,
+      "F_no_worse_drawdown": 35,
+      "F_passes_ratio_and_drawdown": 6,
+      "fee": 0.005,
+      "fill_model": "next_open",
+      "jan_2018": {
+        "A_CAGR": 0.11195136605092237,
+        "A_end_CAD": 12869.058822747678,
+        "A_max_drawdown": 0.4383828126917464,
+        "A_ratio": 0.2553735292757524,
+        "F_CAGR": 0.024669497976038235,
+        "F_end_CAD": 6212.419853996486,
+        "F_max_drawdown": 0.5553587951065881,
+        "F_ratio": 0.04442082882887179
+      },
+      "median_CAD_gap_F_minus_A": -7359.0509334503595,
+      "median_CAGR_A": 0.1531706815122369,
+      "median_CAGR_F": 0.06335317790476813,
+      "starts": 72
+    },
+    {
+      "F_higher_CAGR": 7,
+      "F_higher_ratio": 16,
+      "F_no_worse_drawdown": 43,
+      "F_passes_ratio_and_drawdown": 16,
+      "fee": 0.003,
+      "fill_model": "opening_limit",
+      "jan_2018": {
+        "A_CAGR": 0.09713439394082202,
+        "A_end_CAD": 11419.405077091502,
+        "A_max_drawdown": 0.4286573780999654,
+        "A_ratio": 0.22660147451881654,
+        "F_CAGR": 0.05673746035506033,
+        "F_end_CAD": 8175.082072770004,
+        "F_max_drawdown": 0.3925820363149174,
+        "F_ratio": 0.1445238322355312
+      },
+      "median_CAD_gap_F_minus_A": -4384.992256592173,
+      "median_CAGR_A": 0.12369859017014084,
+      "median_CAGR_F": 0.057040055355760955,
+      "starts": 72
+    },
+    {
+      "F_higher_CAGR": 7,
+      "F_higher_ratio": 11,
+      "F_no_worse_drawdown": 43,
+      "F_passes_ratio_and_drawdown": 11,
+      "fee": 0.005,
+      "fill_model": "opening_limit",
+      "jan_2018": {
+        "A_CAGR": 0.09272305647944235,
+        "A_end_CAD": 11016.794645569042,
+        "A_max_drawdown": 0.4302374769728142,
+        "A_ratio": 0.21551599161432725,
+        "F_CAGR": 0.050777272933343554,
+        "F_end_CAD": 7773.34333769875,
+        "F_max_drawdown": 0.40220902488453514,
+        "F_ratio": 0.12624598104908394
+      },
+      "median_CAD_gap_F_minus_A": -4626.379124331312,
+      "median_CAGR_A": 0.12006401679514023,
+      "median_CAGR_F": 0.04914615506421971,
+      "starts": 72
+    }
+  ],
+  "matched_pairs": 288,
+  "months_F_passes_all_four": [
+    "2019-11-01"
+  ],
+  "portfolio_replays": 576,
+  "scope": "Frozen TFSA research profiles, no ETF cash parking. The 72 common-end windows overlap.",
+  "shared_array_parity_checks": 4,
+  "signal_cache_parity_checks": 12,
+  "start_dates": [
+    "2016-01-01",
+    "2021-12-01"
+  ],
+  "starting_CAD": 5000
+}
