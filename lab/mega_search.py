@@ -9,12 +9,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import profit_exit_test as P
 D = P.D
 SCORES = ["r12", "r6", "r12_1", "r9", "avg3612", "r12/vol", "r6/vol", "mix/vol", "hi52", "resid", "r12*updays", "r12_1/vol"]
-F = ["score", "q", "keep", "hold", "trail", "slots", "review", "near", "volf", "r1cap", "gate", "sma", "dvmin", "profit", "reblock", "invvol", "refill", "cap"]
+F = ["score", "q", "keep", "hold", "trail", "slots", "review", "near", "volf", "r1cap", "gate", "sma", "dvmin", "profit", "reblock", "invvol", "refill", "cap", "idle", "seed"]
 GRID = dict(score=list(range(12)), q=[.03, .05, .1, .15, .2], keep=[.3, .4, .5, .6, .7, .85], hold=[0, 30, 91, 182, 270], trail=[0, .15, .2, .28, .35, .45],
             slots=[5, 8, 10, 15, 20, 30], review=[0, 1, 2], near=[0, .75, .85, .9, .95], volf=[0, 1, 2], r1cap=[9, .15, .3], gate=[0, 1, 2],
-            sma=[0, 1, 2], dvmin=[3e5, 1e6, 3e6], profit=[0, .25, .5, 1.0], reblock=[1, 60, 100000], invvol=[0, 1], refill=[0, 1], cap=[0])
-LIVE = {"TFSA live": dict(score=0, q=.1, keep=.4, hold=182, trail=.28, slots=8, review=2, near=0, volf=0, r1cap=9, gate=1, sma=1, dvmin=3e5, profit=0, reblock=100000, invvol=0, refill=1, cap=1),
-        "RRSP live": dict(score=0, q=.1, keep=.4, hold=0, trail=.28, slots=20, review=0, near=0, volf=2, r1cap=9, gate=1, sma=1, dvmin=3e5, profit=0, reblock=100000, invvol=0, refill=1, cap=1)}
+            sma=[0, 1, 2], dvmin=[3e5, 1e6, 3e6], profit=[0, .25, .5, 1.0], reblock=[1, 60, 100000], invvol=[0, 1], refill=[0, 1], cap=[0], idle=[0], seed=[0])
+LIVE = {"TFSA live": dict(score=0, q=.1, keep=.4, hold=182, trail=.28, slots=8, review=2, near=0, volf=0, r1cap=9, gate=1, sma=1, dvmin=3e5, profit=0, reblock=100000, invvol=0, refill=1, cap=1, idle=0, seed=0),
+        "RRSP live": dict(score=0, q=.1, keep=.4, hold=0, trail=.28, slots=20, review=0, near=0, volf=2, r1cap=9, gate=1, sma=1, dvmin=3e5, profit=0, reblock=100000, invvol=0, refill=1, cap=1, idle=0, seed=0)}
 
 
 @nb.njit(cache=True, error_model="numpy")
@@ -24,13 +24,18 @@ def slipf(dv):
 
 
 @nb.njit(cache=True, error_model="numpy")
-def book(p, i0, O, C, C5, SMA, BAR, LB, DV, J, REC, XOK, GEX, HI, R1, VOL, VMED, CALM, ORD, NEL, PR, DAYS, MON, YM, cost, W):
+def book(p, i0, O, C, C5, SMA, BAR, LB, DV, J, REC, XOK, GEX, HI, R1, VOL, VMED, CALM, ORD, NEL, PR, DAYS, MON, YM, cost, G, W):
     T, N = C.shape; sc = int(p[0]); slots = int(p[5]); rev = int(p[6]); hold = p[3]; trail = p[4]
     cash = 1.0; due = 0.0; np_ = 0; last_ym = -1; ntr = 0
     t_ = np.zeros(slots, np.int64); u = np.zeros(slots); co = np.zeros(slots); pk = np.zeros(slots); en = np.zeros(slots, np.int64); la = np.zeros(slots)
-    block = np.zeros(N, np.int64)
+    block = np.zeros(N, np.int64); ig = int(p[18]); seed = int(p[19]); c0 = cash
+    if seed > 0:
+        for t in range(N):
+            if ((t * 7919 + 13) * (seed * 104729 + 7)) % 1000 < 150: block[t] = 1 << 41
     for i in range(i0, T):
-        s = i - 1; cash += due; due = 0.0; k = 0
+        s = i - 1
+        if ig > 0 and i > i0: cash *= G[ig, i] / G[ig, s]; due *= G[ig, i] / G[ig, s]
+        c0 = cash + due; cash += due; due = 0.0; k = 0
         while k < np_:
             t = t_[k]
             if J[i, t] or i - LB[i, t] > 20:
@@ -80,16 +85,18 @@ def book(p, i0, O, C, C5, SMA, BAR, LB, DV, J, REC, XOK, GEX, HI, R1, VOL, VMED,
                 if p[17] == 1: per = min(per, .10 * eq)
                 pay = min(per, cash); px = a * (1 + slipf(DV[s, t])) * (1 + cost)
                 t_[np_] = t; u[np_] = pay / px; co[np_] = a; pk[np_] = C[i, t]; en[np_] = i; la[np_] = C[i, t]; np_ += 1; cash -= pay; ntr += 1
-        due = back; v = cash + due
+        due = back
+        if ig > 0: cash -= min(cash, .001 * abs(cash + due - c0))
+        v = cash + due
         for k in range(np_): v += u[k] * (C[i, t_[k]] if np.isfinite(C[i, t_[k]]) else la[k])
         W[i] = v
     return ntr
 
 
 @nb.njit(parallel=True, error_model="numpy")
-def many(PM, i0, me, ye, O, C, C5, SMA, BAR, LB, DV, J, REC, XOK, GEX, HI, R1, VOL, VMED, CALM, ORD, NEL, PR, DAYS, MON, YM, cost, M, DDn, NT):
+def many(PM, i0, me, ye, O, C, C5, SMA, BAR, LB, DV, J, REC, XOK, GEX, HI, R1, VOL, VMED, CALM, ORD, NEL, PR, DAYS, MON, YM, cost, G, M, DDn, NT):
     for b in nb.prange(len(PM)):
-        W = np.ones(len(C)); NT[b] = book(PM[b], i0, O, C, C5, SMA, BAR, LB, DV, J, REC, XOK, GEX, HI, R1, VOL, VMED, CALM, ORD, NEL, PR, DAYS, MON, YM, cost, W)
+        W = np.ones(len(C)); NT[b] = book(PM[b], i0, O, C, C5, SMA, BAR, LB, DV, J, REC, XOK, GEX, HI, R1, VOL, VMED, CALM, ORD, NEL, PR, DAYS, MON, YM, cost, G, W)
         prev = 1.0; lo = 0; mn = 1.0; j = 0
         for i in range(i0, len(C)):                       # month-end value and the lowest daily value inside each month
             mn = min(mn, W[i])
@@ -141,7 +148,7 @@ def main():
     dev = sys.argv[sys.argv.index("--parquet") + 1] if "--parquet" in sys.argv else None
     n = int(os.environ.get("BOOKS", "60000")); idx, i0, me, A = prep(dev); print("prep done", flush=True)
     PM = sample(n); nm = int(me[i0:].sum()); M, DDn, NT = (np.ones((len(PM), nm)), np.ones((len(PM), nm)), np.zeros(len(PM)))
-    t = time.time(); many(PM, i0, me, me, *A, .005, M, DDn, NT); print(len(PM), "books in", round(time.time() - t), "s", flush=True)
+    t = time.time(); many(PM, i0, me, me, *A, .005, np.ones((1, len(idx))), M, DDn, NT); print(len(PM), "books in", round(time.time() - t), "s", flush=True)
     mi = [str(d.date())[:7] for d in idx[i0:][me[i0:]]]; et = {}
     lv = lambda s: pd.Series(s, index=idx)
     def add(k, s):

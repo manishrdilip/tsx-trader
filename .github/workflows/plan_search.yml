@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install pandas numpy requests numba
-      - run: python -W ignore lab/mega_search.py && python -W ignore lab/mega_pick.py
+      - run: python -W ignore lab/mega_round2.py
         env:
           EODHD_API_KEY: ${{ secrets.EODHD_API_KEY }}
           BOOKS: '40000'
