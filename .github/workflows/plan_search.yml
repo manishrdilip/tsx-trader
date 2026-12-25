@@ -3,10 +3,10 @@ name: Plan search (research only)
 on:
   push:
     branches: [claude/better-plan-search]
-    paths: ["lab/mega_search.py", ".github/workflows/plan_search.yml"]
+    paths: ["lab/mega_*.py", ".github/workflows/plan_search.yml"]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -17,12 +17,13 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install pandas numpy requests numba
-      - run: python -W ignore lab/mega_search.py
+      - run: python -W ignore lab/mega_search.py && python -W ignore lab/mega_pick.py
         env:
           EODHD_API_KEY: ${{ secrets.EODHD_API_KEY }}
           BOOKS: '40000'
-      - uses: actions/upload-artifact@v4
-        with:
-          name: mega
-          path: /tmp/mega.npz
-          retention-days: 14
+      - name: Commit report
+        run: |
+          git config user.name "vmm-lab"; git config user.email "vmm-bot@users.noreply.github.com"
+          git add results/plan_search
+          git diff --cached --quiet || git commit -m "Mega search results"
+          git pull --rebase --autostash && git push
