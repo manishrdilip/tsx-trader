@@ -17,13 +17,13 @@ LIVE = {"TFSA live": dict(score=0, q=.1, keep=.4, hold=182, trail=.28, slots=8, 
         "RRSP live": dict(score=0, q=.1, keep=.4, hold=0, trail=.28, slots=20, review=0, near=0, volf=2, r1cap=9, gate=1, sma=1, dvmin=3e5, profit=0, reblock=100000, invvol=0, refill=1, cap=1)}
 
 
-@nb.njit(cache=True)
+@nb.njit(cache=True, error_model="numpy")
 def slipf(dv):
     if not np.isfinite(dv): return .01
     return .0005 if dv >= 5e6 else .001 if dv >= 1e6 else .0025 if dv >= 2e5 else .006
 
 
-@nb.njit(cache=True)
+@nb.njit(cache=True, error_model="numpy")
 def book(p, i0, O, C, C5, SMA, BAR, LB, DV, J, REC, XOK, GEX, HI, R1, VOL, VMED, CALM, ORD, NEL, PR, DAYS, MON, YM, cost, W):
     T, N = C.shape; sc = int(p[0]); slots = int(p[5]); rev = int(p[6]); hold = p[3]; trail = p[4]
     cash = 1.0; due = 0.0; np_ = 0; last_ym = -1; ntr = 0
@@ -76,7 +76,7 @@ def book(p, i0, O, C, C5, SMA, BAR, LB, DV, J, REC, XOK, GEX, HI, R1, VOL, VMED,
                 a = O[i, t]
                 if a > c * 1.05 or a < c * .85: continue
                 per = eq / slots
-                if p[15] == 1: per *= min(1.6, max(.5, VMED[s] / VOL[s, t]))
+                if p[15] == 1: per *= min(1.6, max(.5, VMED[s] / max(VOL[s, t], 1e-6)))
                 if p[17] == 1: per = min(per, .10 * eq)
                 pay = min(per, cash); px = a * (1 + slipf(DV[s, t])) * (1 + cost)
                 t_[np_] = t; u[np_] = pay / px; co[np_] = a; pk[np_] = C[i, t]; en[np_] = i; la[np_] = C[i, t]; np_ += 1; cash -= pay; ntr += 1
@@ -86,7 +86,7 @@ def book(p, i0, O, C, C5, SMA, BAR, LB, DV, J, REC, XOK, GEX, HI, R1, VOL, VMED,
     return ntr
 
 
-@nb.njit(parallel=True)
+@nb.njit(parallel=True, error_model="numpy")
 def many(PM, i0, me, ye, O, C, C5, SMA, BAR, LB, DV, J, REC, XOK, GEX, HI, R1, VOL, VMED, CALM, ORD, NEL, PR, DAYS, MON, YM, cost, M, DDn, NT):
     for b in nb.prange(len(PM)):
         W = np.ones(len(C)); NT[b] = book(PM[b], i0, O, C, C5, SMA, BAR, LB, DV, J, REC, XOK, GEX, HI, R1, VOL, VMED, CALM, ORD, NEL, PR, DAYS, MON, YM, cost, W)
