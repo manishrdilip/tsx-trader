@@ -120,7 +120,7 @@ def build(X, raw, adj, o, h, l, v, meta):
     if X.get("VIX") is not None:
         vc = X["VIX"].close.astype(float).reindex(idx).ffill(); vo = X["VIX"].open.astype(float).reindex(idx).fillna(vc)
         guard = guard | (vo >= 30).values | (vo / vc.shift(1) - 1 >= .20).values
-    D["GUARD"] = guard
+    D["DV"] = dv.values; D["GUARD"] = guard
     ret = lambda s: s.reindex(idx).ffill().pct_change()
     xr = xc.pct_change()
     if X.get("SPY") is not None:
