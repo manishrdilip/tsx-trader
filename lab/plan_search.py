@@ -65,7 +65,7 @@ def sim(sig, b, d0, d1, cost=.005, openonly=False, slip=False, recov=1.0, start=
         for t in list(pos):
             p = pos[t]
             if J[i, t] or i - LB[i, t] > 20:
-                gone = not J[i, t]; cash += p["u"] * p["last"] * (1 - cost) * (recov if gone else 1.0); dead += gone; del pos[t]; block[t] = 10 ** 9
+                gone = not J[i, t]; cash += p["u"] * p["last"] * (1 - cost) * ((D["REC"][t] if recov == "real" else recov) if gone else 1.0); dead += gone; del pos[t]; block[t] = 10 ** 9
         for t, p in pos.items():
             if np.isfinite(C5[s, t]): p["last"] = C5[s, t]
             if BAR[s, t] and s >= p["i"]: p["pk"] = max(p["pk"], C[s, t])
