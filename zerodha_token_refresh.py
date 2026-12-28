@@ -66,8 +66,9 @@ async def get_request_token() -> str:
         page.on("framenavigated", lambda fr: _grab(fr.url))
 
         # Navigate to Kite login
-        await page.goto(KITE_LOGIN_URL)
-        await page.wait_for_load_state("networkidle")
+        # "networkidle" can hang on Kite's login page (background polling); wait for the form instead
+        await page.goto(KITE_LOGIN_URL, wait_until="domcontentloaded", timeout=60000)
+        await page.wait_for_selector('input[type="password"]', timeout=45000)
 
         # Fill user ID and password
         await page.fill('input[type="text"]', USER_ID)
@@ -152,7 +153,15 @@ def push_github_secret(secret_name: str, secret_value: str):
 
 async def main():
     try:
-        request_token = await get_request_token()
+        for attempt in range(1, 4):
+            try:
+                request_token = await get_request_token()
+                break
+            except Exception as e:
+                if attempt == 3:
+                    raise
+                log.warning("Login attempt %d failed (%s); retrying in 60s", attempt, e)
+                await asyncio.sleep(60)
         access_token  = generate_access_token(request_token)
         TOKEN_FILE.write_text(access_token, encoding="utf-8")
         log.info("Saved token to %s", TOKEN_FILE.name)
