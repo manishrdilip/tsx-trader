@@ -40,8 +40,8 @@ def plan(monkeypatch, tmp_path):
         monkeypatch.setattr(p, "market_guard", lambda: list(guard or []))
         if state is not None:
             json.dump(state, open(tmp_path / "state.json", "w"))
-        def run(positions, cash, open_orders=None, buying_power=None):
-            snap = {"positions": [{"symbol": t.replace(".TO", ""), "units": u} for t, u in positions.items()],
+        def run(positions, cash, open_orders=None, buying_power=None, costs=None):
+            snap = {"positions": [{"symbol": t.replace(".TO", ""), "units": u, "avg_cost": (costs or {}).get(t)} for t, u in positions.items()],
                     "cash_cad": cash, "open_orders": open_orders or []}
             if buying_power is not None:
                 snap["buying_power_cad"] = buying_power
@@ -269,3 +269,143 @@ def test_calm_filter_keeps_calm_strong_names():
     assert 0 < len(out) <= 4
     assert all(t in {"S0.TO", "S1.TO", "S2.TO", "S3.TO"} for t in out.index)
     assert list(out.index) == [t for t in ranked.index if t in out.index]
+
+
+# ---------- profit exit ----------
+ON = {"VMM_PROFIT_EXIT": "true"}
+SLOW = {"VMM_MODE": "slow", "VMM_MAX_SLOTS": "8", "VMM_MIN_HOLD_DAYS": "182"}
+OLD = "2020-01-01"  # held since before the price history starts
+
+
+def held(u=10, **extra):
+    return {"ledger": {"S29.TO": u}, "entry": {"S29.TO": OLD}, **extra}
+
+
+def last_close(C, t="S29.TO"):
+    return float(C[t].iloc[-1])
+
+
+def test_profit_exit_is_off_by_default(plan):
+    C, V = make_prices()
+    p, run = plan(prices=(C, V), state=held())
+    out = run({"S29.TO": 10}, 0, costs={"S29.TO": last_close(C) / 1.6})
+    assert p.PROFIT_ON is False and not sells(out) and not out["alerts"]
+    assert out["holdings"][0]["gain_pct"] == 60.0  # still shown in the report
+
+
+def test_profit_exit_sells_everything_at_target_not_before(plan):
+    C, V = make_prices()
+    _, run = plan(env=ON, prices=(C, V), state=held())
+    out = run({"S29.TO": 10}, 0, costs={"S29.TO": last_close(C) / 1.2501})
+    s = [o for o in out["orders"] if o["action"] == "SELL"]
+    assert len(s) == 1 and s[0]["units"] == 10 and "profit exit" in s[0]["reason"]
+    _, run = plan(env=ON, prices=(C, V), state=held())
+    assert not sells(run({"S29.TO": 10}, 0, costs={"S29.TO": last_close(C) / 1.249}))
+
+
+def test_profit_exit_works_with_one_share(plan):
+    C, V = make_prices()
+    _, run = plan(env=ON, prices=(C, V), state=held(1))
+    out = run({"S29.TO": 1}, 0, costs={"S29.TO": last_close(C) / 1.3})
+    assert [o["units"] for o in out["orders"] if o["action"] == "SELL"] == [1]
+
+
+def test_profit_exit_runs_in_slow_mode_inside_min_hold_and_between_reviews(plan):
+    C, V = make_prices(); C.loc[C.index[-3:], "S29.TO"] *= 1.4  # jumped 40% just after the purchase
+    st = {"ledger": {"S29.TO": 10}, "entry": {"S29.TO": (TODAY - dt.timedelta(days=10)).isoformat()},
+          "last_review_month": C.index[-1].strftime("%Y-%m")}
+    cost = {"S29.TO": float(C["S29.TO"].iloc[-4])}
+    _, run = plan(env={**SLOW, **ON}, prices=(C, V), state=st)
+    assert "S29.TO" in sells(run({"S29.TO": 10}, 0, costs=cost))
+    _, run = plan(env=SLOW, prices=(C, V), state=st)
+    assert not sells(run({"S29.TO": 10}, 0, costs=cost))  # rule off: today's behaviour
+
+
+def test_profit_exit_never_buys_the_stock_back(plan):
+    C, V = make_prices(); cost = {"S29.TO": last_close(C) / 1.3}
+    _, run = plan(env=ON, prices=(C, V), state=held())
+    out = run({"S29.TO": 10}, 5000, costs=cost)
+    assert "S29.TO" in sells(out) and buys(out) and "S29.TO" not in {o["ticker"] for o in buys(out)}
+    _, run2 = plan(env=ON, prices=(C, V), state=out["new_state"])  # sold; next run has cash, S29 is still rank 1
+    out2 = run2({}, 5000)
+    assert buys(out2) and "S29.TO" not in {o["ticker"] for o in buys(out2)}
+    assert "S29.TO" in out2["new_state"]["profit_blocks"]
+
+
+def test_profit_exit_missing_buy_price_skips_and_warns_but_other_rules_run(plan):
+    C, V = make_prices()
+    _, run = plan(env=ON, prices=(C, V), state=held())
+    out = run({"S29.TO": 10}, 0)
+    assert not sells(out) and any("S29.TO" in a and "no average buy price" in a for a in out["alerts"])
+    _, run = plan(env=ON, prices=make_prices(crash={"S29.TO": 0.5}), state=held())
+    assert "S29.TO" in sells(run({"S29.TO": 10}, 0))
+
+
+def test_profit_exit_saves_buy_price_and_uses_it_only_for_the_same_share_count(plan):
+    C, V = make_prices(); cost = round(last_close(C) / 1.3, 4)
+    _, run = plan(prices=(C, V), state=held())
+    ns = run({"S29.TO": 10}, 0, costs={"S29.TO": cost})["new_state"]
+    assert ns["avg_cost"]["S29.TO"] == {"cost": cost, "units": 10}
+    _, run = plan(env=ON, prices=(C, V), state=ns)
+    assert "S29.TO" in sells(run({"S29.TO": 10}, 0))  # broker blank today: saved price used
+    _, run = plan(env=ON, prices=(C, V), state=ns)
+    out = run({"S29.TO": 12}, 0)                       # share count changed: do not guess
+    assert not sells(out) and out["alerts"]
+
+
+def test_profit_exit_ignores_a_fake_gain_from_a_split(plan):
+    C, V = make_prices()  # 1:10 share consolidation: price x10, broker still shows the old buy price
+    _, run = plan(env=ON, prices=(C, V), state=held())
+    out = run({"S29.TO": 10}, 0, costs={"S29.TO": last_close(C) / 10})
+    assert not sells(out) and any("split" in a for a in out["alerts"])
+
+
+def test_profit_exit_no_second_order_when_one_is_open(plan):
+    C, V = make_prices()
+    _, run = plan(env=ON, prices=(C, V), state=held())
+    out = run({"S29.TO": 10}, 0, costs={"S29.TO": last_close(C) / 1.3},
+              open_orders=[{"symbol": "S29", "action": "SELL", "units": 10}])
+    assert not sells(out)
+
+
+def test_profit_exit_retries_missing_price_then_alerts(plan, monkeypatch):
+    C, V = make_prices(); good = C.copy(); C.loc[C.index[-1], "S29.TO"] = np.nan
+    cost = {"S29.TO": last_close(good) / 1.3}
+    for fixed in (True, False):
+        p, run = plan(env=ON, prices=(C, V), state=held())
+        monkeypatch.setattr(p, "RETRY_WAIT", 0)
+        calls = []
+        def fake(tick):
+            calls.append(tick)
+            return (C, V) if len(calls) < 3 or not fixed else (good, V)  # first try and first retry fail
+        monkeypatch.setattr(p, "prices", fake)
+        out = run({"S29.TO": 10}, 0, costs=cost)
+        if fixed: assert "S29.TO" in sells(out) and not out["alerts"] and calls[1:] == [["S29.TO"]] * 2
+        else: assert not sells(out) and any("No price for S29.TO" in a for a in out["alerts"]) and len(calls) == 4
+
+
+def test_profit_exit_never_in_index_mode(plan):
+    _, run = plan(env={"VMM_MODE": "index", "VMM_PARK_TICKER": "VFV.TO", **ON}, prices=_with_park(), state=held())
+    assert not sells(run({"S29.TO": 10}, 0, costs={"S29.TO": 1.0}))
+
+
+def test_switched_off_orders_match_a_run_without_buy_prices(plan):
+    C, V = make_prices(crash={"S20.TO": 0.5}); st = {"ledger": {"S29.TO": 10, "S20.TO": 5}, "entry": {"S29.TO": OLD, "S20.TO": OLD}}
+    _, run = plan(prices=(C, V), state=st); a = run({"S29.TO": 10, "S20.TO": 5}, 3000)
+    _, run = plan(prices=(C, V), state=st); b = run({"S29.TO": 10, "S20.TO": 5}, 3000, costs={"S29.TO": 1.0, "S20.TO": 1.0})
+    assert a["orders"] == b["orders"] and sells(a) == {"S20.TO"}
+
+
+def test_report_shows_buy_price_gain_and_profit_price(plan, tmp_path, monkeypatch):
+    C, V = make_prices(); c = last_close(C)
+    _, run = plan(env=ON, prices=(C, V), state=held())
+    out = run({"S29.TO": 10}, 0, costs={"S29.TO": c / 1.1})
+    out["alerts"] = ["test alert"]; json.dump(out, open(tmp_path / "plan.json", "w"))
+    sys.modules.pop("report", None); r = importlib.import_module("report")
+    sent = []
+    monkeypatch.setattr(r, "OUT", str(tmp_path)); monkeypatch.setattr(r, "send_telegram", lambda m: None)
+    monkeypatch.setattr(r, "push", lambda *a, **k: sent.append(a))
+    r.main(str(tmp_path / "plan.json"), str(tmp_path / "none.json"))
+    md = (tmp_path / "report.md").read_text()
+    assert "Profit sell (+25%)" in md and f"| {round(c / 1.1, 2)} | 10.0 | {round(c / 1.1 * 1.25, 2)} |" in md
+    assert "ALERT: test alert" in md and "ALERT: test alert" in sent[0][1] and sent[0][2] == "high"

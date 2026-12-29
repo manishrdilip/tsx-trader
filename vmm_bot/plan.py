@@ -13,7 +13,7 @@ Rules (VMM v1):
   Small account: momentum budget < $2,000 -> no new momentum buys; slots 5..20 at ~$400 each.
 Usage: python plan.py snapshot.json orders.json
 """
-import json, math, os, re, sys, datetime as dt
+import json, math, os, re, sys, time, datetime as dt
 import numpy as np, pandas as pd, yfinance as yf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -113,6 +113,49 @@ TRAIL_PCT = float(os.environ.get("VMM_TRAIL_PCT", "28") or 0)
 # 100 = never buy back (tested 18 Nov 2026 on real delisted data: 25.6%/yr vs 21.7% with 10; claude/vmm-trail-timing-and-rebuy-test-2026-11-18.md)
 REBUY_DROP = float(os.environ.get("VMM_REBUY_DROP_PCT", "100") or 0)
 
+# Profit exit (tested 24 Dec 2026, results/profit_exit/): sell the whole holding once the close is this % above the
+# broker's average buy price. Checked every run, also in slow mode and inside the minimum hold. 0 / OFF by default.
+# A stock sold this way is never bought back (every shorter wait tested worse), same as the 28% rule.
+PROFIT_PCT = float(os.environ.get("VMM_PROFIT_EXIT_PCT", "25") or 0)
+PROFIT_ON = os.environ.get("VMM_PROFIT_EXIT", "false").strip().lower() == "true" and PROFIT_PCT > 0
+RETRY_WAIT = 20  # seconds between price retries
+
+
+def retry_missing(C, V, tickers, tries=3):
+    """Re-download holdings whose newest close is blank. Returns (C, V, tickers still without a price)."""
+    blank = lambda: [t for t in tickers if t not in C or not np.isfinite(C[t].iloc[-1])]
+    for k in range(tries):
+        miss = blank()
+        if not miss:
+            break
+        time.sleep(RETRY_WAIT if k else 0)
+        try:
+            c, v = prices(miss)
+        except Exception as e:
+            print("price retry failed:", e); continue
+        C, V = C.copy(), V.copy()
+        for t in miss:
+            if t in c and C.index[-1] in c.index and np.isfinite(c[t].get(C.index[-1], np.nan)):
+                C[t] = c[t].reindex(C.index); V[t] = v[t].reindex(C.index)
+    return C, V, blank()
+
+
+def buy_price(t, broker_cost, units, saved, C, since):
+    """(average buy price, None) or (None, why it can't be trusted). Uses the broker's figure; the saved one only
+    when the broker's is blank and the share count has not changed. A price outside what the stock traded at since
+    the bot bought it means a split or a wrong figure, so it is refused rather than read as a huge gain."""
+    cost = broker_cost
+    if not cost and saved and saved.get("units") == units:
+        cost = saved.get("cost")
+    if not cost:
+        return None, "broker gives no average buy price"
+    if t not in C:
+        return None, "no price data"
+    seen = C[t][C.index >= pd.Timestamp(since) - pd.Timedelta(days=7)].dropna()
+    if len(seen) and not seen.min() * 0.85 <= cost <= seen.max() * 1.15:
+        return None, f"buy price {cost:.2f} does not fit its price history ({seen.min():.2f}-{seen.max():.2f}); split?"
+    return float(cost), None
+
 
 def market_guard():
     """Shock check on 15-minute bars: XIU intraday drop and the VIX fear index.
@@ -185,10 +228,11 @@ def prices(tickers):
 def main(snap_path, out_path):
     snap = json.load(open(snap_path))
     state = json.load(open(STATE)) if os.path.exists(STATE) else {}
-    actual = {}
+    actual, broker_cost = {}, {}
     for p in snap["positions"]:
         if p.get("symbol") and (p.get("units") or 0) > 0:
             actual[from_broker(p["symbol"])] = int(math.floor(p["units"]))
+            broker_cost[from_broker(p["symbol"])] = p.get("avg_cost")
     # Ledger: the bot only manages shares IT bought. Everything else in the account is ignored.
     ledger = {t: int(u) for t, u in state.get("ledger", {}).items()}
     open_now = {from_broker(o.get("symbol")) for o in snap.get("open_orders", []) if o.get("symbol")}
@@ -210,6 +254,11 @@ def main(snap_path, out_path):
     today_d = dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).date()
     if stale(C.index[-1].date(), today_d):
         raise SystemExit(f"STALE DATA: newest close is {C.index[-1].date()}, today {today_d}. No trading.")
+    alerts = []  # sent to the phone at high priority by report.py
+    if PROFIT_ON and MODE != "index":
+        C, V, no_price = retry_missing(C, V, [t for t in held if t != XIU])
+        if no_price:
+            alerts.append(f"No price for {', '.join(sorted(no_price))} after retries: sell rules could not be checked")
     last = C.index[-1]
     close = C.iloc[-1]
     sma = C.rolling(200).mean().iloc[-1]
@@ -283,20 +332,33 @@ def main(snap_path, out_path):
     review = MODE != "slow" or (state.get("last_review_month") != month_now
                                 and (not REVIEW_MONTHS or last.month in REVIEW_MONTHS))
     entry = {t: state.get("entry", {}).get(t, today_s.isoformat()) for t in mom_held}
+    # average buy prices: from the broker, saved in state (used by the profit exit and shown in the report)
+    costs, avg_cost = {}, {}
+    for t, u in (mom_held.items() if MODE != "index" else []):
+        saved = state.get("avg_cost", {}).get(t)
+        costs[t], bad = buy_price(t, broker_cost.get(t), actual.get(t, 0), saved, C, entry[t])
+        if costs[t]:
+            avg_cost[t] = {"cost": round(costs[t], 4), "units": actual.get(t, 0)}
+        else:
+            if saved: avg_cost[t] = saved
+            if PROFIT_ON: alerts.append(f"{t}: profit exit skipped, {bad}")
+    profit_blocks = dict(state.get("profit_blocks", {}))  # sold at a profit: never bought back
     if MODE == "slow":
-        notes.append("Slow mode: " + (("QUARTERLY" if REVIEW_MONTHS else "MONTHLY") + " REVIEW today" if review else "no review today (only the 28% emergency sell)"))
+        notes.append("Slow mode: " + (("QUARTERLY" if REVIEW_MONTHS else "MONTHLY") + " REVIEW today" if review else "no review today (only the 28% emergency sell" + (" and the profit exit)" if PROFIT_ON else ")")))
     # 1) sell rules for momentum holdings
     for t, u in (mom_held.items() if MODE != "index" else []):
         c, s, rr = close.get(t), sma.get(t), r12.get(t)
         if c is None or not np.isfinite(c):
             notes.append(f"{t}: no price data, left alone"); continue
         why = []
-        trail_hit = False
+        trail_hit = profit_hit = False
+        if PROFIT_ON and costs.get(t) and c >= costs[t] * (1 + PROFIT_PCT / 100):
+            why.append(f"profit exit: close {c:.2f} is {(c / costs[t] - 1) * 100:.0f}% above buy price {costs[t]:.2f}"); profit_hit = True
         if TRAIL_PCT > 0 and t in peaks and c <= peaks[t] * (1 - TRAIL_PCT / 100):
             why.append(f"close {c:.2f} is {TRAIL_PCT:.0f}%+ below its high {peaks[t]:.2f}"); trail_hit = True
         if np.isfinite(s) and c < s: why.append(f"close {c:.2f} < 200d {s:.2f}")
         if np.isfinite(rr) and rr < top40: why.append(f"12m {rr*100:.0f}% < top-40% cut {top40*100:.0f}%")
-        if MODE == "slow" and why and not trail_hit:
+        if MODE == "slow" and why and not (trail_hit or profit_hit):
             held_days = (today_s - dt.date.fromisoformat(entry[t])).days
             if not review or held_days < MIN_HOLD_DAYS:
                 notes.append(f"{t}: sell signal ({'; '.join(why)}) waits: " +
@@ -308,6 +370,8 @@ def main(snap_path, out_path):
             sells.add(t)
             if trail_hit and REBUY_DROP > 0:
                 blocks[t] = round(float(c), 4)  # re-buy only once it's REBUY_DROP% below this
+            if profit_hit:
+                profit_blocks[t] = {"date": today_s.isoformat(), "close": round(float(c), 4)}
             orders.append({"action": "SELL", "ticker": t, "broker_symbol": to_broker(t), "units": u,
                            "limit": round(c * SELL_LIMIT_DN, 2), "reason": "; ".join(why)})
 
@@ -367,7 +431,7 @@ def main(snap_path, out_path):
         free = MAX_SLOTS - len(keep)  # keep buying the next-ranked stocks until free cash is used (max 20 stocks)
         for t in ranked.index:
             if free <= 0: break
-            if t in keep or t in sells or t in EXCLUDE or t in open_syms: continue
+            if t in keep or t in sells or t in EXCLUDE or t in open_syms or t in profit_blocks: continue
             if t in blocks:
                 if float(close[t]) > blocks[t] * (1 - REBUY_DROP / 100):
                     continue  # sold by the 28% rule; wait for a further dip before buying back
@@ -385,7 +449,7 @@ def main(snap_path, out_path):
 
         # 5) not enough cash for the remaining picks: sell VEQT to raise it (buys happen next run)
         funded = float(state.get("funded_cad", 0.0))
-        want = [t for t in ranked.index if t not in keep and t not in sells and t not in EXCLUDE
+        want = [t for t in ranked.index if t not in keep and t not in sells and t not in EXCLUDE and t not in profit_blocks
                 and t not in open_syms and actual.get(t, 0) == 0
                 and t not in {o["ticker"] for o in orders}][:max(0, free)]
         fpx = float(close.get(FUND_TICKER, np.nan)) if FUND_TICKER else float("nan")
@@ -425,9 +489,13 @@ def main(snap_path, out_path):
     for w in watch:
         if w["ticker"] in peaks:
             w["high"] = round(peaks[w["ticker"]], 2); w["trail_line"] = round(peaks[w["ticker"]] * (1 - TRAIL_PCT / 100), 2)
+        if costs.get(w["ticker"]):
+            b = costs[w["ticker"]]
+            w["buy"] = round(b, 2); w["gain_pct"] = round((float(close[w["ticker"]]) / b - 1) * 100, 1)
+            w["profit_line"] = round(b * (1 + PROFIT_PCT / 100), 2)
     fund_sold = sum(o["units"] * o["limit"] for o in orders if o["ticker"] == FUND_TICKER)
     idle = max(0.0, cash_avail - sum(o["units"] * o["limit"] for o in orders if o["action"] == "BUY"))
-    plan = {"guard": guard, "idle_cash": round(idle, 2), "run_slot": RUN_SLOT, "signal_date": str(last.date()), "equity_cad": round(equity, 2), "cash_cad": snap["cash_cad"],
+    plan = {"guard": guard, "alerts": alerts, "profit_exit": PROFIT_PCT if PROFIT_ON else 0, "idle_cash": round(idle, 2), "run_slot": RUN_SLOT, "signal_date": str(last.date()), "equity_cad": round(equity, 2), "cash_cad": snap["cash_cad"],
             "xiu_ok": xiu_ok, "mom_share": round(share, 3), "top40_cut_pct": round(float(top40) * 100, 1),
             "orders": orders, "holdings": watch, "notes": notes,
             "budget_cad": BUDGET, "order_cap": round(order_cap, 2), "bot_ledger": ledger,
@@ -444,6 +512,8 @@ def main(snap_path, out_path):
                           # (peaks/entry are only built for tickers still in the ledger).
                           "peaks": dict(peaks),
                           "rebuy_blocks": blocks,
+                          "profit_blocks": profit_blocks,
+                          "avg_cost": avg_cost,
                           "equity_hist": eq_hist,
                           "entry": {**entry,
                                     **{o["ticker"]: today_s.isoformat() for o in orders if o["action"] == "BUY"}},
