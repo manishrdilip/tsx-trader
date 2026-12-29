@@ -144,6 +144,13 @@ def test_stale_data_stops_run(plan):
         run({}, 1000)
 
 
+def test_stale_skips_tsx_holidays(plan):
+    p, _ = plan()
+    # 24 Dec 2026 close, run on 29 Dec: 25 Dec and 28 Dec are TSX holidays -> only 1 trading day gap
+    assert not p.stale(dt.date(2026, 12, 24), dt.date(2026, 12, 29))
+    assert p.stale(dt.date(2026, 12, 21), dt.date(2026, 12, 29))
+
+
 def test_protected_ticker_never_traded(plan):
     _, run = plan(env={"VMM_PROTECTED": "S29.TO,S28.TO"}, prices=make_prices(crash={"S29.TO": 0.5}),
                   state={"ledger": {"S29.TO": 10}})
