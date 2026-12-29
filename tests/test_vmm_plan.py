@@ -269,3 +269,11 @@ def test_calm_filter_keeps_calm_strong_names():
     assert 0 < len(out) <= 4
     assert all(t in {"S0.TO", "S1.TO", "S2.TO", "S3.TO"} for t in out.index)
     assert list(out.index) == [t for t in ranked.index if t in out.index]
+
+
+def test_stale_skips_tsx_holidays(plan):
+    import datetime as dt
+    p, _ = plan()
+    # 24 Dec 2026 close, 25 + 28 Dec are TSX holidays -> 29 Dec run is not stale
+    assert not p.stale(dt.date(2026, 12, 24), dt.date(2026, 12, 29))
+    assert p.stale(dt.date(2026, 12, 21), dt.date(2026, 12, 29))
