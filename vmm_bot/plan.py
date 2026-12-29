@@ -91,9 +91,20 @@ def calm_filter(C, ranked, xiu="XIU.TO"):
     return ranked[keep.reindex(ranked.index).fillna(False).astype(bool)]
 
 
+# TSX market holidays (closed days that are weekdays), so the stale check
+# does not count them as missed trading days (e.g. Christmas + Boxing Day observed).
+TSX_HOLIDAYS = [
+    "2026-01-01", "2026-01-02", "2026-02-16", "2026-04-03", "2026-05-18", "2026-07-01",
+    "2026-08-03", "2026-09-07", "2026-10-12", "2026-12-25", "2026-12-28",
+    "2027-01-01", "2027-02-15", "2027-03-26", "2027-05-24", "2027-07-01", "2027-08-02",
+    "2027-09-06", "2027-10-11", "2027-12-27", "2027-12-28",
+]
+
+
 def stale(last_date, today):
-    """True when the newest close is too old (e.g. Yahoo stopped updating)."""
-    return int(np.busday_count(last_date, today)) > STALE_BDAYS
+    """True when the newest close is too old (e.g. Yahoo stopped updating).
+    Counts TSX trading days only (weekends and TSX_HOLIDAYS skipped)."""
+    return int(np.busday_count(last_date, today, holidays=TSX_HOLIDAYS)) > STALE_BDAYS
 
 
 def loss_halt(eq_hist, equity, today, pct=None):
