@@ -1,4 +1,4 @@
-# VMM bot — 2026-12-25 (LIVE)
+# VMM bot — 2026-12-29 (LIVE)
 Signals from close of 2026-12-24. Account equity $720.48, cash $150.55.
 XIU above 200-day: yes. Momentum share 100%.
 
