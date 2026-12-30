@@ -33,6 +33,9 @@ MAX_SLOTS = int(os.environ.get("VMM_MAX_SLOTS", "20"))
 # "index" = FHSA: no stock trading at all; every deposit is simply bought into VMM_PARK_TICKER and held.
 MODE = os.environ.get("VMM_MODE", "daily").strip().lower()
 MIN_HOLD_DAYS = int(os.environ.get("VMM_MIN_HOLD_DAYS", "91"))
+# false = never buy a new momentum stock (TFSA, 30 Dec 2026): holdings stay on the normal sell rules and all
+# cash (deposits + sale proceeds) goes into VMM_PARK_TICKER.
+NEW_STOCKS = os.environ.get("VMM_NEW_STOCKS", "true").strip().lower() != "false"
 DEPOSIT_BUY_CAD = float(os.environ.get("VMM_DEPOSIT_BUY_CAD", "300"))
 # Slow mode review months, e.g. "1,4,7,10" = quarterly (TFSA, Nov 2026). Empty = every month.
 REVIEW_MONTHS = {int(m) for m in os.environ.get("VMM_REVIEW_MONTHS", "").replace(" ", "").split(",") if m.strip().isdigit()}
@@ -362,6 +365,8 @@ def main(snap_path, out_path):
     keep = [t for t in mom_held if t not in sells]
     if MODE == "index":
         notes.append(f"Index mode (FHSA): no stock trading; new cash goes into {PARK_TICKER}")
+    elif not NEW_STOCKS:
+        notes.append(f"New stock buys are OFF: cash goes into {PARK_TICKER}; sell rules still active")
     elif guard:
         pass
     elif MODE == "slow" and not review and cash_avail < DEPOSIT_BUY_CAD:
