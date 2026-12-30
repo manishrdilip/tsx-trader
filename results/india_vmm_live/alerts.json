@@ -7,7 +7,8 @@
     "order:2138128083796926464:COMPLETE",
     "order:2138128083964698624:COMPLETE",
     "ai:CUPID.NS",
-    "ai:TFCILTD.NS"
+    "ai:TFCILTD.NS",
+    "ai:SBC.NS"
   ],
   "seen_orders": {
     "2138128083796926464": "COMPLETE",
@@ -41,12 +42,17 @@
     {
       "time": "10:00",
       "text": "India VMM AI drop check: TFCILTD -12.19% vs Nifty 0.68% (-5.31 sigma).\nKEEP - no agreement or AI error, so KEEP (bot's own rules stay in charge) Error: HTTPError: HTTP Error 400: Bad Request\nNo action: the bot keeps it under its normal rules."
+    },
+    {
+      "time": "10:05",
+      "text": "India VMM AI drop check: SBC -16.67% vs Nifty 0.68% (-7.36 sigma).\nKEEP - no agreement or AI error, so KEEP (bot's own rules stay in charge) Error: HTTPError: HTTP Error 400: Bad Request\nNo action: the bot keeps it under its normal rules."
     }
   ],
   "ai_seen": {
     "GCSL.NS:ai": "2026-12-30",
     "SHREEJISPG.NS:ai": "2026-12-30",
     "CUPID.NS:ai": "2026-12-30",
-    "TFCILTD.NS:ai": "2026-12-30"
+    "TFCILTD.NS:ai": "2026-12-30",
+    "SBC.NS:ai": "2026-12-30"
   }
 }
