@@ -1,13 +1,6 @@
 {
-  "date": "2026-12-29",
-  "sent": [
-    "broker-error"
-  ],
+  "date": "2026-12-30",
+  "sent": [],
   "seen_orders": {},
-  "log": [
-    {
-      "time": "09:05",
-      "text": "India VMM watch: cannot reach Zerodha (Incorrect `api_key` or `access_token`.). Token refresh or IP problem?"
-    }
-  ]
+  "log": []
 }
