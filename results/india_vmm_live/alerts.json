@@ -3,9 +3,14 @@
   "sent": [
     "below:GCSL.NS",
     "ai:GCSL.NS",
-    "ai:SHREEJISPG.NS"
+    "ai:SHREEJISPG.NS",
+    "order:2138128083796926464:COMPLETE",
+    "order:2138128083964698624:COMPLETE"
   ],
-  "seen_orders": {},
+  "seen_orders": {
+    "2138128083796926464": "COMPLETE",
+    "2138128083964698624": "COMPLETE"
+  },
   "log": [
     {
       "time": "09:15",
@@ -18,6 +23,14 @@
     {
       "time": "09:20",
       "text": "India VMM AI drop check: SHREEJISPG -13.55% vs Nifty 0.56% (-5.93 sigma).\nKEEP - no agreement or AI error, so KEEP (bot's own rules stay in charge) Error: HTTPError: HTTP Error 400: Bad Request\nNo action: the bot keeps it under its normal rules."
+    },
+    {
+      "time": "09:55",
+      "text": "India VMM order COMPLETE: BUY 1 CUPID @ 359.3"
+    },
+    {
+      "time": "09:55",
+      "text": "India VMM order COMPLETE: BUY 1 INDSWFTLAB @ 287.55"
     }
   ],
   "ai_seen": {
