@@ -47,6 +47,9 @@ jobs:
       VMM_MODE: ${{ matrix.acct == 'rrsp' && 'daily' || matrix.acct == 'fhsa' && 'index' || 'slow' }}
       VMM_MAX_SLOTS: ${{ matrix.acct == 'rrsp' && '20' || '8' }}
       # TFSA trades less (Nov 2026): reviews only in Jan/Apr/Jul/Oct and a 6-month minimum hold. RRSP = daily bot.
+      # TFSA buys no new stocks (Dilip, 30 Dec 2026): it keeps its stocks on the sell rules; deposits + sale money go to VFV.
+      # To allow TFSA stock buys again: repo variable VMM_TFSA_NEW_STOCKS=true. RRSP is not affected.
+      VMM_NEW_STOCKS: ${{ matrix.acct == 'tfsa' && (vars.VMM_TFSA_NEW_STOCKS || 'false') || 'true' }}
       VMM_REVIEW_MONTHS: ${{ matrix.acct == 'tfsa' && (vars.VMM_TFSA_REVIEW_MONTHS || '1,4,7,10') || '' }}
       VMM_MIN_HOLD_DAYS: ${{ matrix.acct == 'tfsa' && (vars.VMM_TFSA_MIN_HOLD_DAYS || '182') || (vars.VMM_MIN_HOLD_DAYS || '91') }}
       SNAPTRADE_CLIENT_ID: ${{ secrets.SNAPTRADE_CLIENT_ID }}

@@ -276,3 +276,26 @@ def test_calm_filter_keeps_calm_strong_names():
     assert 0 < len(out) <= 4
     assert all(t in {"S0.TO", "S1.TO", "S2.TO", "S3.TO"} for t in out.index)
     assert list(out.index) == [t for t in ranked.index if t in out.index]
+
+
+TFSA_NO_NEW = {"VMM_MODE": "slow", "VMM_MAX_SLOTS": "8", "VMM_NEW_STOCKS": "false", "VMM_PARK_TICKER": "VFV.TO"}
+
+
+@pytest.mark.parametrize("review", [True, False])
+def test_no_new_stocks_all_cash_goes_to_park_etf(plan, review):
+    """Review day or not, deposit-sized cash and 8 free slots: only the long-term ETF is bought."""
+    C, _ = _with_park()
+    month = C.index[-1].month if review else C.index[-1].month % 12 + 1
+    env = {**TFSA_NO_NEW, "VMM_REVIEW_MONTHS": str(month)}
+    _, run = plan(env={**env, "VMM_NEW_STOCKS": "true"}, prices=_with_park())
+    assert any(o["ticker"] != "VFV.TO" for o in buys(run({}, 700)))  # same setup buys stocks when allowed
+    _, run = plan(env=env, prices=_with_park(), state={})
+    out = run({}, 700)
+    assert [o["ticker"] for o in buys(out)] == ["VFV.TO"]
+
+
+def test_no_new_stocks_keeps_sell_rules(plan):
+    st = {"ledger": {"S29.TO": 10, "S28.TO": 10}, "peaks": {"S29.TO": 1000.0}}
+    _, run = plan(env=TFSA_NO_NEW, prices=_with_park(), state=st)
+    out = run({"S29.TO": 10, "S28.TO": 10}, 0)
+    assert sells(out) == {"S29.TO"} and not buys(out)
