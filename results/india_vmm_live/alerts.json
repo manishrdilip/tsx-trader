@@ -5,7 +5,9 @@
     "ai:GCSL.NS",
     "ai:SHREEJISPG.NS",
     "order:2138128083796926464:COMPLETE",
-    "order:2138128083964698624:COMPLETE"
+    "order:2138128083964698624:COMPLETE",
+    "ai:CUPID.NS",
+    "ai:TFCILTD.NS"
   ],
   "seen_orders": {
     "2138128083796926464": "COMPLETE",
@@ -31,10 +33,20 @@
     {
       "time": "09:55",
       "text": "India VMM order COMPLETE: BUY 1 INDSWFTLAB @ 287.55"
+    },
+    {
+      "time": "10:00",
+      "text": "India VMM AI drop check: CUPID -9.93% vs Nifty 0.68% (-3.09 sigma).\nKEEP - no agreement or AI error, so KEEP (bot's own rules stay in charge) Error: HTTPError: HTTP Error 400: Bad Request\nNo action: the bot keeps it under its normal rules."
+    },
+    {
+      "time": "10:00",
+      "text": "India VMM AI drop check: TFCILTD -12.19% vs Nifty 0.68% (-5.31 sigma).\nKEEP - no agreement or AI error, so KEEP (bot's own rules stay in charge) Error: HTTPError: HTTP Error 400: Bad Request\nNo action: the bot keeps it under its normal rules."
     }
   ],
   "ai_seen": {
     "GCSL.NS:ai": "2026-12-30",
-    "SHREEJISPG.NS:ai": "2026-12-30"
+    "SHREEJISPG.NS:ai": "2026-12-30",
+    "CUPID.NS:ai": "2026-12-30",
+    "TFCILTD.NS:ai": "2026-12-30"
   }
 }
