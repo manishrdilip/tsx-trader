@@ -8,11 +8,15 @@
     "order:2138128083964698624:COMPLETE",
     "ai:CUPID.NS",
     "ai:TFCILTD.NS",
-    "ai:SBC.NS"
+    "ai:SBC.NS",
+    "order:2138204681405505536:COMPLETE",
+    "order:2138204681573277696:COMPLETE"
   ],
   "seen_orders": {
     "2138128083796926464": "COMPLETE",
-    "2138128083964698624": "COMPLETE"
+    "2138128083964698624": "COMPLETE",
+    "2138204681405505536": "COMPLETE",
+    "2138204681573277696": "COMPLETE"
   },
   "log": [
     {
@@ -46,6 +50,14 @@
     {
       "time": "10:05",
       "text": "India VMM AI drop check: SBC -16.67% vs Nifty 0.68% (-7.36 sigma).\nKEEP - no agreement or AI error, so KEEP (bot's own rules stay in charge) Error: HTTPError: HTTP Error 400: Bad Request\nNo action: the bot keeps it under its normal rules."
+    },
+    {
+      "time": "14:55",
+      "text": "India VMM order COMPLETE: BUY 2 GCSL @ 506.25"
+    },
+    {
+      "time": "14:55",
+      "text": "India VMM order COMPLETE: BUY 1 SHREEJISPG @ 722.05"
     }
   ],
   "ai_seen": {
