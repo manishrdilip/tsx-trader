@@ -3,7 +3,9 @@
   "sent": [
     "below:GCSL.NS",
     "ai:GCSL.NS",
-    "ai:SHREEJISPG.NS"
+    "ai:SHREEJISPG.NS",
+    "below:TFCILTD.NS",
+    "ai:TFCILTD.NS"
   ],
   "seen_orders": {},
   "log": [
@@ -18,10 +20,19 @@
     {
       "time": "09:20",
       "text": "India VMM AI drop check: SHREEJISPG -9.75% vs Nifty -0.04% (-3.67 sigma).\nKEEP - no agreement or AI error, so KEEP (bot's own rules stay in charge) Error: HTTPError: HTTP Error 400: Bad Request\nNo action: the bot keeps it under its normal rules."
+    },
+    {
+      "time": "09:25",
+      "text": "India VMM: TFCILTD 99.90 is BELOW its 200-day line 112.67. Likely sold at the next run if it closes there."
+    },
+    {
+      "time": "09:25",
+      "text": "India VMM AI drop check: TFCILTD -20.0% vs Nifty 0.03% (-5.83 sigma).\nKEEP - no agreement or AI error, so KEEP (bot's own rules stay in charge) Error: HTTPError: HTTP Error 400: Bad Request\nNo action: the bot keeps it under its normal rules."
     }
   ],
   "ai_seen": {
     "GCSL.NS:ai": "2026-12-31",
-    "SHREEJISPG.NS:ai": "2026-12-31"
+    "SHREEJISPG.NS:ai": "2026-12-31",
+    "TFCILTD.NS:ai": "2026-12-31"
   }
 }
