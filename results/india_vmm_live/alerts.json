@@ -1,6 +1,13 @@
 {
   "date": "2026-12-31",
-  "sent": [],
+  "sent": [
+    "below:GCSL.NS"
+  ],
   "seen_orders": {},
-  "log": []
+  "log": [
+    {
+      "time": "09:15",
+      "text": "India VMM: GCSL 456.00 is BELOW its 200-day line 555.57. Likely sold at the next run if it closes there."
+    }
+  ]
 }
