@@ -6,7 +6,8 @@
     "ai:SHREEJISPG.NS",
     "below:TFCILTD.NS",
     "ai:TFCILTD.NS",
-    "ai:CUPID.NS"
+    "ai:CUPID.NS",
+    "below:CUPID.NS"
   ],
   "seen_orders": {},
   "log": [
@@ -33,6 +34,10 @@
     {
       "time": "09:35",
       "text": "India VMM AI drop check: CUPID -14.14% vs Nifty 0.16% (-3.28 sigma).\nKEEP - no agreement or AI error, so KEEP (bot's own rules stay in charge) Error: HTTPError: HTTP Error 400: Bad Request\nNo action: the bot keeps it under its normal rules."
+    },
+    {
+      "time": "10:50",
+      "text": "India VMM: CUPID 236.00 is BELOW its 200-day line 238.66. Likely sold at the next run if it closes there."
     }
   ],
   "ai_seen": {
