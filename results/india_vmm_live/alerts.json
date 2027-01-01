@@ -1,6 +1,28 @@
 {
   "date": "2027-01-01",
-  "sent": [],
+  "sent": [
+    "below:CUPID.NS",
+    "below:GCSL.NS",
+    "near:SHREEJISPG.NS",
+    "below:TFCILTD.NS"
+  ],
   "seen_orders": {},
-  "log": []
+  "log": [
+    {
+      "time": "09:15",
+      "text": "India VMM: CUPID 180.35 is BELOW its 200-day line 239.72. Likely sold at the next run if it closes there."
+    },
+    {
+      "time": "09:15",
+      "text": "India VMM: GCSL 410.10 is BELOW its 200-day line 556.29. Likely sold at the next run if it closes there."
+    },
+    {
+      "time": "09:15",
+      "text": "India VMM: SHREEJISPG 651.70 is 4.4% above its 200-day line 624.29."
+    },
+    {
+      "time": "09:15",
+      "text": "India VMM: TFCILTD 89.91 is BELOW its 200-day line 112.97. Likely sold at the next run if it closes there."
+    }
+  ]
 }
