@@ -83,3 +83,19 @@ def price_check(orders, live, band=None):
             warns.append(f"{o['symbol']}: SELL kept, live {p} vs data {ref:.2f} ({off * 100:.0f}% apart)")
         keep.append(o)
     return keep, warns
+
+
+def circuit_retry_limit(order, err):
+    """Kite rejects a limit outside the day's price band ("...lower circuit limit ... of 200.15").
+    For a SELL below the lower band (or a BUY above the upper band) return the band price to retry at,
+    else None. The band price is still inside Kite's allowed range, so the retry can go through."""
+    import re
+    msg = str(err).lower()
+    side = "lower" if order["action"] == "SELL" else "upper"
+    if side + " circuit" not in msg and not (side == "upper" and "higher circuit" in msg):
+        return None
+    m = re.search(r"circuit limit.*? of ([0-9]+(?:\.[0-9]+)?)", msg)
+    if not m:
+        return None
+    px = float(m.group(1))
+    return px if px > 0 and px != order["limit"] else None

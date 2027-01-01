@@ -323,6 +323,19 @@ def main():
                 pending_new[o["ticker"]] = {"units": o["qty"], "pre_units": actual.get(o["ticker"], 0),
                                             "order_id": str(oid)}
         except Exception as e:  # keep going; the failed order is reported
+            retry = safety.circuit_retry_limit(o, e)
+            if retry is not None:  # limit was outside the day's circuit band: retry once at the band price
+                try:
+                    o["limit"] = retry
+                    oid = broker.place(o)
+                    print(f"  placed {o['action']} {o['symbol']} x{o['qty']} @ circuit {retry} -> order {oid}")
+                    placed[o["ticker"]] = "PLACED"
+                    if o["action"] == "BUY":
+                        pending_new[o["ticker"]] = {"units": o["qty"], "pre_units": actual.get(o["ticker"], 0),
+                                                    "order_id": str(oid)}
+                    continue
+                except Exception as e2:
+                    e = e2
             print(f"  FAILED {o['action']} {o['symbol']}: {e}")
             placed[o["ticker"]] = f"FAILED ({e})"[:80]
     finish({**state, "ledger": ledger, "pending": pending_new,
