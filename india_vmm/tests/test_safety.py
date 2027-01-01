@@ -89,3 +89,13 @@ class TestLossHaltAndPriceCheck(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CircuitRetryTest(__import__("unittest").TestCase):
+    def test_sell_below_lower_circuit(self):
+        from india_vmm import safety
+        err = ("Your order price is lower than the current [lower circuit limit](https://support.zerodha.com/x) "
+               "of 200.15. You can place an order within the range")
+        self.assertEqual(safety.circuit_retry_limit({"action": "SELL", "limit": 192.2}, err), 200.15)
+        self.assertIsNone(safety.circuit_retry_limit({"action": "BUY", "limit": 192.2}, err))
+        self.assertIsNone(safety.circuit_retry_limit({"action": "SELL", "limit": 192.2}, "Insufficient funds"))
